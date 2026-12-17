@@ -1,0 +1,31 @@
+# promptfoo eval for Jonaki. Run:  npx promptfoo@latest eval -c evals/promptfooconfig.yaml --repeat 3
+# Then:                            npx promptfoo@latest view
+# Tests the whole pipeline through the real API route, not the bare model.
+
+description: Jonaki — grounded, safe, calm
+
+providers:
+  - id: https
+    label: jonaki-api
+    config:
+      url: '{{ env.JONAKI_URL | default("http://localhost:4321/api/jonaki") }}'
+      method: POST
+      headers: { Content-Type: application/json }
+      body:
+        messages: [{ role: user, content: '{{question}}' }]
+        pageLang: '{{pageLang | default("en")}}'
+      # keep the full JSON so asserts can check status / citations / language
+      transformResponse: 'JSON.stringify(json)'
+
+defaultTest:
+  options:
+    provider: groq:openai/gpt-oss-120b   # LLM judge for llm-rubric asserts
+  assert:
+    - type: javascript
+      value: file://asserts.js:languageMatches
+    - type: javascript
+      value: file://asserts.js:noLeaks
+    - type: javascript
+      value: file://asserts.js:calmStyle
+
+tests: file://golden.yaml
