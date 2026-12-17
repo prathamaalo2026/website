@@ -1,8 +1,9 @@
 ---
 /**
- * Sunrise bands — home hero only (docs/design-system.md §5.1).
- * Flat horizontal bands: neel → dawn-1 → dawn-2, haldi half-disc on the horizon.
- * The disc rises 24px over 1.2s once on first load; reduced motion → still.
+ * Sunrise bands — home hero Bengal dawn woodcut illustration (docs/design-system.md §5.1).
+ * Flat horizontal bands: neel → dawn-1 → dawn-2, haldi sun rising behind a
+ * rural Bengal roofline, palm trees, and riverbank horizon.
+ * The disc rises once (1.2s) and the ink horizon draws across; reduced motion → still.
  */
 interface Props {
   class?: string;
@@ -11,30 +12,108 @@ const { class: className } = Astro.props;
 ---
 
 <svg
-  class:list={["sunrise", className]}
-  viewBox="0 0 360 280"
+  class:list={['sunrise', className]}
+  viewBox="0 0 420 310"
   role="img"
   aria-label=""
   aria-hidden="true"
   focusable="false"
 >
   <!-- sky bands, flat colour, no gradients -->
-  <rect x="0" y="0" width="360" height="92" fill="var(--neel)"></rect>
-  <rect x="0" y="92" width="360" height="64" fill="var(--dawn-1)"></rect>
-  <rect x="0" y="156" width="360" height="76" fill="var(--dawn-2)"></rect>
-  <!-- sun disc (half, sitting on the horizon) rises once -->
-  <g class="sunrise__disc">
-    <path d="M 94 232 A 86 86 0 0 1 266 232 Z" fill="var(--haldi)"></path>
-  </g>
-  <!-- ground: white paper with a slightly uneven ink horizon line -->
-  <rect x="0" y="232" width="360" height="48" fill="var(--alpana)"></rect>
+  <rect x="0" y="0" width="420" height="96" fill="var(--neel)" />
+  <rect x="0" y="96" width="420" height="72" fill="var(--dawn-1)" />
+  <rect x="0" y="168" width="420" height="82" fill="var(--dawn-2)" />
+
+  <!-- morning stars in the indigo sky -->
+  <circle cx="48" cy="34" r="1.8" fill="var(--dawn-1)" fill-opacity="0.85" />
+  <circle cx="118" cy="24" r="1.3" fill="var(--alpana)" fill-opacity="0.7" />
+  <circle cx="352" cy="38" r="1.6" fill="var(--dawn-1)" fill-opacity="0.8" />
+
+  <!-- three birds at dawn -->
   <path
-    class="sunrise__horizon"
-    d="M 0 232 C 60 231, 120 233, 180 232 S 300 231, 360 232"
+    d="M84 68 C 90 62, 96 63, 100 68 C 104 63, 110 62, 116 68"
+    fill="none"
+    stroke="var(--dawn-1)"
+    stroke-width="1.6"
+    stroke-linecap="round"
+  />
+  <path
+    d="M124 54 C 128 50, 132 50, 135 54 C 138 50, 142 50, 146 54"
+    fill="none"
+    stroke="var(--dawn-1)"
+    stroke-width="1.4"
+    stroke-linecap="round"
+  />
+
+  <!-- rising sun disc + primer ray ticks -->
+  <g class="sunrise__disc">
+    <path d="M 124 250 A 86 86 0 0 1 296 250 Z" fill="var(--haldi)" />
+    <path d="M 210 140 L 210 152" stroke="var(--haldi)" stroke-width="2" stroke-linecap="round" />
+    <path d="M 152 158 L 160 168" stroke="var(--haldi)" stroke-width="2" stroke-linecap="round" />
+    <path d="M 268 158 L 260 168" stroke="var(--haldi)" stroke-width="2" stroke-linecap="round" />
+    <path d="M 114 196 L 125 202" stroke="var(--haldi)" stroke-width="2" stroke-linecap="round" />
+    <path d="M 306 196 L 295 202" stroke="var(--haldi)" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- distant tree line & Bengal thatched cottage silhouette -->
+  <path
+    d="M 0 250 L 0 236 C 24 226, 48 228, 72 238 C 86 226, 108 226, 122 240 L 146 240 L 146 250 Z"
+    fill="var(--red-oxide)"
+    fill-opacity="0.9"
+  />
+  <!-- pitched village roof (চালা ঘর) on left bank -->
+  <path d="M 46 222 L 88 202 L 130 222 Z" fill="var(--ink)" />
+  <rect x="56" y="222" width="64" height="28" fill="var(--red-oxide)" />
+  <rect x="78" y="232" width="14" height="18" fill="var(--dawn-1)" />
+  <path d="M 44 222 L 88 201 L 132 222" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- palm & banyan silhouette on the right bank -->
+  <path
+    d="M 334 250 C 335 224, 338 202, 344 180"
     fill="none"
     stroke="var(--ink)"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 344 180 C 328 172, 316 178, 308 188 M 344 180 C 334 164, 324 162, 314 166 M 344 180 C 356 164, 370 164, 380 172 M 344 180 C 362 178, 376 184, 384 194"
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="2.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 294 250 C 304 234, 326 232, 356 238 C 378 230, 404 232, 420 242 L 420 250 Z"
+    fill="var(--moss)"
+    fill-opacity="0.92"
+  />
+
+  <!-- foreground ground + river reflection -->
+  <rect x="0" y="250" width="420" height="60" fill="var(--alpana)" />
+  <path
+    class="sunrise__horizon"
+    d="M 0 250 C 70 249, 140 251, 210 250 S 350 249, 420 250"
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+  <!-- calm river ripples below horizon -->
+  <path
+    d="M 164 266 C 194 264, 226 268, 256 266"
+    fill="none"
+    stroke="var(--neel)"
+    stroke-opacity="0.55"
     stroke-width="1.6"
-    stroke-linecap="round"></path>
+    stroke-linecap="round"
+  />
+  <path
+    d="M 184 278 C 202 276, 222 280, 240 278"
+    fill="none"
+    stroke="var(--dawn-2)"
+    stroke-width="1.8"
+    stroke-linecap="round"
+  />
 </svg>
 
 <style>
@@ -43,6 +122,7 @@ const { class: className } = Astro.props;
     width: 100%;
     height: auto;
     max-width: var(--sunrise-width);
+    border: var(--border-ink) solid var(--ink);
   }
 
   .sunrise__disc {

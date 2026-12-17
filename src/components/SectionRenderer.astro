@@ -385,7 +385,7 @@ void _exhaustive;
       </div>
     </section>
   ) : s.kind === 'fieldNote' ? (
-    <article class="page-section field-note" id={s.id} aria-labelledby={titleId}>
+    <article class="page-section field-note" id={s.id} aria-labelledby={titleId} data-note-tag={s.tag}>
       <div class="container grid">
         <div class="col-title">
           <p class="field-note__tag small-label">{s.tag}</p>

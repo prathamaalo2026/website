@@ -25,6 +25,7 @@ import GamchhaRule from '../components/motifs/GamchhaRule.astro';
 import Lamp from '../components/motifs/Lamp.astro';
 import PathDots from '../components/motifs/PathDots.astro';
 import DoorIcon from '../components/motifs/DoorIcon.astro';
+import BrandMark from '../components/motifs/BrandMark.astro';
 import { getPage, getPhases, type PageData, type Section } from '../lib/content';
 
 function section<K extends Section['kind']>(data: PageData, kind: K): Extract<Section, { kind: K }> {
@@ -293,6 +294,10 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
         <figure class="sys-motif">
           <GamchhaRule />
           <figcaption><strong>Gamchha check rule</strong> — red-oxide / white woven check above the footer.</figcaption>
+        </figure>
+        <figure class="sys-motif sys-motif--center">
+          <BrandMark size="lg" />
+          <figcaption><strong>Brand mark</strong> — rising dawn disc behind an open primer horizon, crowned by a flame. Header, footer, and favicon.</figcaption>
         </figure>
         <figure class="sys-motif sys-motif--center">
           <Lamp title="প্রদীপ — clay lamp" />

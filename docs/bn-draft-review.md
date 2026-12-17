@@ -26,7 +26,8 @@ at 360px.
 | `formButton.membership` / `formButton.place` | তথ্য পাঠান / জায়গার খবর পাঠান | Send details / Send place details | `<FormHandoff>` submit buttons |
 | `forms.*` | পাঠানো হচ্ছে… / ধন্যবাদ… / ঘরটি পূরণ করুন… | Form field labels, validation errors, sending/saved banners | `<FormHandoff>` on `/bn/join` and `/bn/find-a-place` |
 | `pageNames.notes` | মাঠের খাতা | Field notes | Footer nav, mobile menu, Field Notes page title |
-| `hero.*` / `nextStep.*` / `notes.*` | আমাদের ভাবনা পড়ুন / এর পর কী করতে পারেন / সব মাঠের খাতা পড়ুন… | Hero secondary CTA, trust line, reading-page NextStep bridge, Field Notes links | Home hero, reading pages, Field Notes preview |
+| `hero.*` / `nextStep.*` / `notes.*` | আমাদের ভাবনা পড়ুন / এর পর কী করতে পারেন / সব মাঠের খাতা পড়ুন… | Hero secondary CTA, reading-page NextStep bridge, Field Notes links & filters | Home hero, reading pages, Field Notes |
+| `phasesExploreHint` / `trustStrip` / `learning.*` / `jonakiInvite.*` | কোনো ধাপে ক্লিক করে সেই সময়ের কাজ দেখুন / অবস্থা · অঞ্চল · ভাষা · উত্তর / শিশুরা কীভাবে শিখবে / মনে কোনো প্রশ্ন আছে?… | Interactive phase hint, 4-column trust strip, pedagogy switcher, inline Jonaki card | Redesigned Home page |
 | `model.source` | উৎস | Source | `<ModelCard>` source link label |
 | `mailtoSubject` | ওয়েবসাইট থেকে চিঠি | Hello from the website | Email link subject |
 | `notFound.title` | পাতা খুঁজে পাওয়া যায়নি | Page not found | 404 tab title (`NotFound.astro` also has this string) |

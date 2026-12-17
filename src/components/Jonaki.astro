@@ -493,6 +493,12 @@ const config = JSON.stringify({
       void start().then((api) => api.open());
     });
 
+    window.addEventListener('pa:ask-jonaki', (event) => {
+      const detail = (event as CustomEvent<{ question?: string }>).detail;
+      const question = typeof detail?.question === 'string' ? detail.question : '';
+      void start().then((api) => (question ? api.ask(question) : api.open()));
+    });
+
     // Load (but do not open) the widget after 5 s, so the first click is instant.
     const idleLoad = () => {
       window.setTimeout(() => {

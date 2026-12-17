@@ -5,10 +5,13 @@
  */
 import BaseLayout from './BaseLayout.astro';
 import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import LearningShowcase from '../components/LearningShowcase.astro';
+import JonakiInvite from '../components/JonakiInvite.astro';
 import SectionRenderer from '../components/SectionRenderer.astro';
 import AlpanaBorder from '../components/motifs/AlpanaBorder.astro';
 import TodoBlock from '../components/TodoBlock.astro';
-import { getPage, getPhases, metaDescription } from '../lib/content';
+import { getHands, getPage, getPhases, metaDescription } from '../lib/content';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -17,8 +20,12 @@ interface Props {
 const { lang } = Astro.props;
 const { data } = await getPage(lang, 'home');
 const phases = await getPhases(lang);
+const hands = await getHands(lang);
 const description = metaDescription(data);
 if (!data.hero) throw new Error(`home.${lang} is missing its hero block`);
+const whereWeAre = data.sections.find((s) => s.id === 'where-we-are');
+const doors = data.sections.find((s) => s.id === 'doors');
+const fieldNotes = data.sections.find((s) => s.id === 'field-notes');
 ---
 
 <BaseLayout
@@ -30,11 +37,19 @@ if (!data.hero) throw new Error(`home.${lang} is missing its hero block`);
 >
   <AlpanaBorder />
   <Hero wordmark={data.hero.wordmark} sub={data.hero.sub} line={data.hero.line} lang={lang} />
-  {
-    data.sections.map((section) => (
-      <SectionRenderer section={section} lang={lang} slug="home" phases={phases} />
-    ))
-  }
+  <TrustStrip lang={lang} />
+  {whereWeAre && <SectionRenderer section={whereWeAre} lang={lang} slug="home" phases={phases} />}
+  <LearningShowcase items={hands} lang={lang} />
+  {doors && (
+    <>
+      <div class="container">
+        <hr class="stitch-rule" />
+      </div>
+      <SectionRenderer section={doors} lang={lang} slug="home" />
+    </>
+  )}
+  {fieldNotes && <SectionRenderer section={fieldNotes} lang={lang} slug="home" />}
+  <JonakiInvite lang={lang} />
   <div class="container">
     <TodoBlock text={data.teamNote} lang={lang} />
   </div>

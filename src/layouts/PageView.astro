@@ -8,7 +8,7 @@ import SectionRenderer from '../components/SectionRenderer.astro';
 import TodoBlock from '../components/TodoBlock.astro';
 import NextStep from '../components/NextStep.astro';
 import { getPage, metaDescription } from '../lib/content';
-import type { Lang, PageSlug } from '../i18n/ui';
+import { ui, type Lang, type PageSlug } from '../i18n/ui';
 
 const NEXT_STEP_PAGES = new Set<PageSlug>(['philosophy', 'the-school', 'learning-from', 'roadmap', 'notes']);
 
@@ -20,6 +20,17 @@ interface Props {
 const { lang, slug } = Astro.props;
 const { data } = await getPage(lang, slug);
 const description = metaDescription(data);
+const t = ui[lang];
+const noteTags =
+  slug === 'notes'
+    ? Array.from(
+        new Set(
+          data.sections
+            .filter((s): s is Extract<(typeof data.sections)[number], { kind: 'fieldNote' }> => s.kind === 'fieldNote')
+            .map((s) => s.tag),
+        ),
+      )
+    : [];
 ---
 
 <BaseLayout lang={lang} slug={slug} title={data.title} description={description}>
@@ -28,6 +39,20 @@ const description = metaDescription(data);
       <h1 class="page-title">{data.title}</h1>
       {data.lede && <p class="lede page-lede">{data.lede}</p>}
       <TodoBlock text={data.teamNote} lang={lang} />
+      {
+        noteTags.length > 0 && (
+          <div class="notes-filter" role="group" aria-label={t.notes.filterLabel} data-pa-notes-filter>
+            <button type="button" class="notes-filter__btn" data-filter-value="all" aria-pressed="true">
+              {t.notes.filterAll}
+            </button>
+            {noteTags.map((tag) => (
+              <button type="button" class="notes-filter__btn" data-filter-value={tag} aria-pressed="false">
+                {tag}
+              </button>
+            ))}
+          </div>
+        )
+      }
     </div>
   </div>
 
@@ -47,6 +72,10 @@ const description = metaDescription(data);
   {NEXT_STEP_PAGES.has(slug) && <NextStep lang={lang} slug={slug} />}
 </BaseLayout>
 
+<script>
+  import '../scripts/pa-interactive.ts';
+</script>
+
 <style>
   .page-head {
     padding-top: var(--space-7);
@@ -60,5 +89,39 @@ const description = metaDescription(data);
 
   .page-lede {
     margin-top: var(--space-4);
+  }
+
+  .notes-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+
+  .notes-filter__btn {
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-4);
+    background: var(--alpana);
+    color: var(--ink);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-1);
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition:
+      background-color var(--motion-fast) var(--ease-calm),
+      border-color var(--motion-fast) var(--ease-calm),
+      color var(--motion-fast) var(--ease-calm);
+  }
+
+  .notes-filter__btn:hover {
+    background: var(--mati); /* unslop-ignore: mud-wall filter hover, sampled from sun-dried mud walls */
+  }
+
+  .notes-filter__btn[aria-pressed='true'] {
+    background: var(--red-oxide);
+    border-color: var(--red-oxide);
+    color: var(--on-red-oxide);
   }
 </style>

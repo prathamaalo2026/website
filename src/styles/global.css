@@ -319,6 +319,31 @@ ol {
   animation-timing-function: var(--ease-calm);
 }
 
+/* Editorial scroll reading-progress hairline (zero JS, progressive enhancement) */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--progress-height);
+    background: var(--red-oxide);
+    transform-origin: left center;
+    transform: scaleX(0);
+    z-index: calc(var(--header-z) + 5);
+    pointer-events: none;
+    animation: reading-progress linear both;
+    animation-timeline: scroll();
+  }
+
+  @keyframes reading-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
 /* ------------------------------------------------------------------
  * Long-form prose (Prose component content)
  * ------------------------------------------------------------------ */

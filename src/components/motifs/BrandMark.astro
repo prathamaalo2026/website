@@ -1,0 +1,79 @@
+---
+/**
+ * BrandMark — Pratham Aalo's hand-drawn emblem: a rising dawn disc behind
+ * an open primer horizon, crowned by a small flame.
+ * Flat token colours, uneven hand-drawn strokes, works from 24px to 64px.
+ */
+interface Props {
+  class?: string;
+  size?: 'sm' | 'md' | 'lg';
+  onDark?: boolean;
+}
+const { class: className, size = 'md', onDark = false } = Astro.props;
+---
+
+<svg
+  class:list={['brand-mark', `brand-mark--${size}`, onDark && 'brand-mark--on-dark', className]}
+  viewBox="0 0 44 44"
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- rising dawn sun -->
+  <path
+    d="M11 26 A 11 11 0 0 1 33 26 Z"
+    fill="var(--dawn-1)"
+  />
+  <path
+    d="M14.5 26 A 7.5 7.5 0 0 1 29.5 26 Z"
+    fill="var(--haldi)"
+  />
+  <!-- flame at the crest -->
+  <path
+    d="M22 6 C 24 9.5, 25.4 11.8, 24.5 14.2 C 23.9 15.6, 22.8 16.4, 22 16.6 C 21.1 16.3, 20.1 15.5, 19.6 14.1 C 18.9 11.9, 20.2 9.6, 22 6 Z"
+    fill="var(--red-oxide)"
+  />
+  <!-- open primer pages / horizon cradle -->
+  <path
+    d="M6 27.5 C 12.5 25.5, 18.5 27, 22 30.2 C 25.5 27, 31.5 25.5, 38 27.5"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.1"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M8.5 32.5 C 14 31, 18.5 32.2, 22 35 C 25.5 32.2, 30 31, 35.5 32.5"
+    fill="none"
+    stroke="var(--red-oxide)"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- three quiet sun rays -->
+  <path d="M12.5 14.5 L10 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M31.5 14.5 L34 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+</svg>
+
+<style>
+  .brand-mark {
+    display: block;
+    flex: none;
+    width: var(--brand-mark-size);
+    height: var(--brand-mark-size);
+    color: var(--ink);
+  }
+
+  .brand-mark--sm {
+    width: var(--lamp-size-sm);
+    height: var(--lamp-size-sm);
+  }
+
+  .brand-mark--lg {
+    width: var(--lamp-size-lg);
+    height: var(--lamp-size-lg);
+  }
+
+  .brand-mark--on-dark {
+    color: var(--on-neel);
+  }
+</style>

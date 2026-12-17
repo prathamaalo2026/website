@@ -123,6 +123,16 @@ export async function getPhases(lang: Lang) {
   return phasesSection.items;
 }
 
+/** Applied-learning 3-step items shared with the home page's interactive switcher. */
+export async function getHands(lang: Lang) {
+  const school = await getPage(lang, 'the-school');
+  const handsSection = school.data.sections.find((s) => s.kind === 'hands');
+  if (!handsSection || handsSection.kind !== 'hands') {
+    throw new Error(`the-school.${lang} is missing its hands section`);
+  }
+  return handsSection.items;
+}
+
 export function hasTodo(value: unknown): boolean {
   if (value == null) return false;
   if (typeof value === 'string') return value.includes('TODO(team)');

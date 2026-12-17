@@ -54,7 +54,6 @@ const HeroRoot = headingLevel === 1 ? 'section' : 'div';
                 {t.hero.secondaryCta}
               </ActionLink>
             </div>
-            <p class="hero__trust">{t.hero.trustNote}</p>
           </div>
         )
       }
@@ -122,13 +121,6 @@ const HeroRoot = headingLevel === 1 ? 'section' : 'div';
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3);
-  }
-
-  .hero__trust {
-    margin-top: var(--space-3);
-    font-size: var(--step--1);
-    line-height: var(--leading-body);
-    color: var(--ink-soft);
   }
 
   .hero__art {

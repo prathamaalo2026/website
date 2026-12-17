@@ -124,6 +124,22 @@ export interface UiStrings {
   notes: {
     allNotesLink: string;
     readMore: string;
+    filterLabel: string;
+    filterAll: string;
+  };
+  phasesExploreHint: string;
+  trustStrip: { label: string; value: string }[];
+  learning: {
+    heading: string;
+    lead: string;
+    linkLabel: string;
+    tabListLabel: string;
+  };
+  jonakiInvite: {
+    eyebrow: string;
+    heading: string;
+    body: string;
+    ctaLabel: string;
   };
   notFound: {
     title: string;
@@ -253,6 +269,27 @@ export const ui: Record<Lang, UiStrings> = {
     notes: {
       allNotesLink: 'Read all Field Notes',
       readMore: 'Read note',
+      filterLabel: 'Filter notes by topic',
+      filterAll: 'All',
+    },
+    phasesExploreHint: 'Select a phase to inspect what happens there',
+    trustStrip: [
+      { label: 'Status', value: 'Volunteer group · no money taken' },
+      { label: 'Region', value: 'Rural West Bengal' },
+      { label: 'Medium', value: 'Bengali & home language' },
+      { label: 'Replies', value: 'Within 72 hours' },
+    ],
+    learning: {
+      heading: 'How children will learn',
+      lead: 'A gradual path from making things with hands to skilled work and earning with dignity.',
+      linkLabel: 'Read the full school vision',
+      tabListLabel: 'Applied learning stages',
+    },
+    jonakiInvite: {
+      eyebrow: 'Website companion',
+      heading: 'Still have a question? Ask Jonaki.',
+      body: 'Jonaki answers strictly from what is written on this site — and says plainly when something is still undecided.',
+      ctaLabel: 'Open Jonaki',
     },
     notFound: {
       title: 'Page not found',
@@ -380,6 +417,27 @@ export const ui: Record<Lang, UiStrings> = {
     notes: {
       allNotesLink: 'সব মাঠের খাতা পড়ুন', // drafted
       readMore: 'পুরোটা পড়ুন', // drafted
+      filterLabel: 'বিষয় অনুযায়ী বেছে নিন', // drafted
+      filterAll: 'সব', // drafted
+    },
+    phasesExploreHint: 'কোনো ধাপে ক্লিক করে সেই সময়ের কাজ দেখুন', // drafted
+    trustStrip: [
+      { label: 'অবস্থা', value: 'স্বেচ্ছাসেবী দল · টাকা নেওয়া হয় না' }, // drafted
+      { label: 'অঞ্চল', value: 'গ্রামবাংলা (পশ্চিমবঙ্গ)' }, // drafted
+      { label: 'ভাষা', value: 'বাংলা ও ঘরের ভাষা' }, // drafted
+      { label: 'উত্তর', value: '৭২ ঘণ্টার মধ্যে' }, // drafted
+    ],
+    learning: {
+      heading: 'শিশুরা কীভাবে শিখবে', // drafted
+      lead: 'হাতে বানিয়ে শেখা থেকে সমান মর্যাদার দক্ষতা আর রোজগারের ধাপ।', // drafted
+      linkLabel: 'স্কুলের পুরো ভাবনা পড়ুন', // drafted
+      tabListLabel: 'শেখার ধাপগুলো', // drafted
+    },
+    jonakiInvite: {
+      eyebrow: 'ওয়েবসাইটের সহায়', // drafted
+      heading: 'মনে কোনো প্রশ্ন আছে? জোনাকিকে জিজ্ঞেস করুন।', // drafted
+      body: 'এই ওয়েবসাইটে যা লেখা আছে, জোনাকি শুধু তা থেকেই উত্তর দেয় — কোনো কিছু ঠিক না হলে সরাসরি তা বলে।', // drafted
+      ctaLabel: 'জোনাকি খুলুন', // drafted
     },
     notFound: {
       title: 'পাতা খুঁজে পাওয়া যায়নি', // drafted

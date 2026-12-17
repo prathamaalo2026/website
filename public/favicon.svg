@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pratham Aalo lamp">
-  <rect width="64" height="64" fill="#ffffff"/>
-  <path d="M32 6 C 36.5 13.5, 41 19, 39.4 25.6 C 38.4 29.8, 35.2 33, 32 33.4 C 28.6 33, 25.4 29.9, 24.6 25.6 C 23.6 19.4, 28.2 13.6, 32 6 Z" fill="#e3a224"/>
-  <path d="M32 20 C 34 23.6, 35.4 25.9, 34.4 28.2 C 33.7 29.8, 32.6 30.6, 32 30.8 C 31 30.4, 29.8 29.2, 29.6 27.2 C 29.4 24.8, 30.6 22.4, 32 20 Z" fill="#f7d9a8"/>
-  <path d="M32 37 L32 33" fill="none" stroke="#1f1a17" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M9 36.4 C 18 40, 46 40, 55 36.4 L 50.4 49.4 C 44 54.2, 20 54.2, 13.6 49.4 Z" fill="#7a2e22"/>
-  <path d="M8.4 36.4 C 18 40.2, 46 40.2, 55.6 36.4" fill="none" stroke="#1f1a17" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M24 55 L40 55 L 37.2 61 C 34 62.2, 30 62.2, 26.8 61 Z" fill="#1f1a17"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-label="Pratham Aalo dawn emblem">
+  <rect width="44" height="44" rx="6" fill="#ffffff"/>
+  <path d="M11 26 A 11 11 0 0 1 33 26 Z" fill="#f7d9a8"/>
+  <path d="M14.5 26 A 7.5 7.5 0 0 1 29.5 26 Z" fill="#e3a224"/>
+  <path d="M22 6 C 24 9.5, 25.4 11.8, 24.5 14.2 C 23.9 15.6, 22.8 16.4, 22 16.6 C 21.1 16.3, 20.1 15.5, 19.6 14.1 C 18.9 11.9, 20.2 9.6, 22 6 Z" fill="#7a2e22"/>
+  <path d="M6 27.5 C 12.5 25.5, 18.5 27, 22 30.2 C 25.5 27, 31.5 25.5, 38 27.5" fill="none" stroke="#1f1a17" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.5 32.5 C 14 31, 18.5 32.2, 22 35 C 25.5 32.2, 30 31, 35.5 32.5" fill="none" stroke="#7a2e22" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.5 14.5 L10 12" fill="none" stroke="#1f1a17" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M31.5 14.5 L34 12" fill="none" stroke="#1f1a17" stroke-width="1.7" stroke-linecap="round"/>
 </svg>

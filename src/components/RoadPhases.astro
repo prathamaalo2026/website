@@ -28,6 +28,8 @@ interface Props {
 const { phases, variant, lang, headingId, headingLevel = 2 } = Astro.props;
 const PhaseTitle = (headingLevel === 2 ? 'h2' : headingLevel === 3 ? 'h3' : 'h4') as 'h2' | 'h3' | 'h4';
 const t = ui[lang];
+const uid = `rp-${lang}-${Math.random().toString(36).slice(2, 7)}`;
+const defaultIndex = Math.max(0, phases.findIndex((p) => p.here));
 ---
 
 {
@@ -60,24 +62,70 @@ const t = ui[lang];
       </ol>
     </div>
   ) : (
-    <div class="road-phase-mini">
+    <div class="road-phase-mini" data-pa-tabs>
       <div class="road-phase-mini__track" aria-hidden="true">
         <PathDots orientation="horizontal" />
       </div>
-      <ol class="road-phase-mini__list" aria-labelledby={headingId}>
-        {phases.map((phase, i) => (
-          <li class:list={['road-phase-mini__item', phase.here && 'is-here']} aria-current={phase.here ? 'step' : undefined}>
-            <span class="road-phase-mini__num" aria-hidden="true">
-              {digits(lang, i + 1)}
-            </span>
-            <span class="road-phase-mini__title">{phase.title}</span>
-            {phase.here && <span class="road-phase-mini__here">{t.here}</span>}
-          </li>
-        ))}
-      </ol>
+      <div class="road-phase-mini__list" role="tablist" aria-labelledby={headingId}>
+        {phases.map((phase, i) => {
+          const selected = i === defaultIndex;
+          const tabId = `${uid}-tab-${i}`;
+          const panelId = `${uid}-panel-${i}`;
+          return (
+            <button
+              id={tabId}
+              type="button"
+              role="tab"
+              aria-selected={selected ? 'true' : 'false'}
+              aria-controls={panelId}
+              tabindex={selected ? 0 : -1}
+              data-pa-tab-item
+              class:list={['road-phase-mini__item', phase.here && 'is-here', selected && 'is-selected']}
+            >
+              <span class="road-phase-mini__num" aria-hidden="true">
+                {digits(lang, i + 1)}
+              </span>
+              <span class="road-phase-mini__title">{phase.title}</span>
+              {phase.here && <span class="road-phase-mini__here">{t.here}</span>}
+            </button>
+          );
+        })}
+      </div>
+      <p class="road-phase-mini__hint">{t.phasesExploreHint}</p>
+      <div class="road-phase-mini__panels">
+        {phases.map((phase, i) => {
+          const selected = i === defaultIndex;
+          const tabId = `${uid}-tab-${i}`;
+          const panelId = `${uid}-panel-${i}`;
+          return (
+            <div
+              id={panelId}
+              role="tabpanel"
+              aria-labelledby={tabId}
+              class="road-phase-mini__panel"
+              hidden={!selected}
+            >
+              <div class="road-phase-mini__panel-head">
+                <span class="road-phase-mini__years small-label">{phase.years}</span>
+                {phase.here && (
+                  <span class="road-phase-mini__badge">
+                    <Lamp class="road-phase-mini__lamp" />
+                    <span>{t.here}</span>
+                  </span>
+                )}
+              </div>
+              <p class="road-phase-mini__detail">{phase.text}</p>
+            </div>
+          );
+        })}
+      </div>
     </div>
   )
 }
+
+<script>
+  import '../scripts/pa-interactive.ts';
+</script>
 
 <style>
   /* ---------- full (roadmap) ---------- */
@@ -207,6 +255,23 @@ const t = ui[lang];
     align-items: flex-start;
     gap: var(--space-1);
     min-width: 0;
+    min-height: var(--touch-min);
+    padding: 0 0 var(--space-2);
+    background: transparent;
+    border: 0;
+    border-bottom: var(--border-ink) solid transparent;
+    font-family: var(--font-text);
+    text-align: start;
+    cursor: pointer;
+    transition: border-bottom-color var(--motion-fast) var(--ease-calm);
+  }
+
+  .road-phase-mini__item:hover {
+    border-bottom-color: var(--ink);
+  }
+
+  .road-phase-mini__item.is-selected {
+    border-bottom-color: var(--red-oxide);
   }
 
   .road-phase-mini__num {
@@ -222,9 +287,20 @@ const t = ui[lang];
     font-size: var(--step-0);
     line-height: 1;
     color: var(--ink);
+    transition:
+      background-color var(--motion-fast) var(--ease-calm),
+      border-color var(--motion-fast) var(--ease-calm),
+      color var(--motion-fast) var(--ease-calm);
   }
 
-  .road-phase-mini__item.is-here .road-phase-mini__num {
+  .road-phase-mini__item.is-selected .road-phase-mini__num {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--alpana);
+  }
+
+  .road-phase-mini__item.is-here .road-phase-mini__num,
+  .road-phase-mini__item.is-here.is-selected .road-phase-mini__num {
     border-color: var(--red-oxide);
     background: var(--red-oxide);
     color: var(--on-red-oxide);
@@ -237,7 +313,8 @@ const t = ui[lang];
     color: var(--ink);
   }
 
-  .road-phase-mini__item.is-here .road-phase-mini__title {
+  .road-phase-mini__item.is-here .road-phase-mini__title,
+  .road-phase-mini__item.is-selected .road-phase-mini__title {
     color: var(--red-oxide);
   }
 
@@ -246,5 +323,73 @@ const t = ui[lang];
     line-height: var(--leading-heading);
     color: var(--red-oxide);
     font-weight: var(--font-weight-semibold);
+  }
+
+  .road-phase-mini__hint {
+    margin: var(--space-3) 0 0;
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .road-phase-mini__panels {
+    margin-top: var(--space-3);
+  }
+
+  .road-phase-mini__panel {
+    padding: var(--space-4);
+    background: var(--alpana);
+    border: var(--border-ink) solid var(--ink);
+    border-left: var(--border-accent);
+  }
+
+  .road-phase-mini__panel[hidden] {
+    display: none;
+  }
+
+  .road-phase-mini__panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-2);
+  }
+
+  .road-phase-mini__years {
+    color: var(--ink-soft);
+  }
+
+  :lang(bn) .road-phase-mini__years {
+    letter-spacing: normal;
+  }
+
+  .road-phase-mini__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    color: var(--red-oxide);
+  }
+
+  .road-phase-mini__lamp {
+    width: var(--lamp-size-sm);
+    height: auto;
+  }
+
+  .road-phase-mini__detail {
+    margin: 0;
+    max-width: var(--measure);
+    color: var(--ink);
+  }
+
+  @media (max-width: 36rem) {
+    .road-phase-mini__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4) var(--space-3);
+    }
+
+    .road-phase-mini__track {
+      display: none;
+    }
   }
 </style>

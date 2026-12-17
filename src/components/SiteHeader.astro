@@ -6,6 +6,7 @@
  */
 import { NAV_ITEMS, FOOTER_PAGES, pagePath, ui, type Lang, type PageSlug } from '../i18n/ui';
 import LangToggle from './LangToggle.astro';
+import BrandMark from './motifs/BrandMark.astro';
 
 interface Props {
   lang: Lang;
@@ -24,8 +25,11 @@ const home = pagePath(lang, 'home');
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="wordmark" href={home}>
-      <span class="wordmark__bn" lang="bn">প্রথম আলো</span>
-      <span class="wordmark__sub" lang="en">Pratham Aalo · Dawn</span>
+      <BrandMark size="md" />
+      <span class="wordmark__text">
+        <span class="wordmark__bn" lang="bn">প্রথম আলো</span>
+        <span class="wordmark__sub" lang="en">Pratham Aalo · Dawn</span>
+      </span>
     </a>
 
     <nav class="site-nav" aria-label={t.primaryNav}>
@@ -119,13 +123,19 @@ const home = pagePath(lang, 'home');
 
   .wordmark {
     display: inline-flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
     min-height: var(--touch-min);
     padding-block: var(--space-2);
     color: var(--ink);
     text-decoration: none;
     line-height: var(--leading-tight);
+  }
+
+  .wordmark__text {
+    display: flex;
+    flex-direction: column;
   }
 
   .wordmark__bn {
@@ -167,6 +177,9 @@ const home = pagePath(lang, 'home');
     color: var(--ink);
     text-decoration: none;
     border-bottom: var(--border-ink) solid transparent;
+    transition:
+      color var(--motion-fast) var(--ease-calm),
+      border-bottom-color var(--motion-fast) var(--ease-calm);
   }
 
   .site-nav__link:hover {

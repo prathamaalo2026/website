@@ -43,6 +43,7 @@ interface HistoryTurn {
 export interface JonakiApi {
   open(): void;
   close(): void;
+  ask(question: string): void;
 }
 
 const instances = new WeakMap<HTMLElement, JonakiApi>();
@@ -100,7 +101,7 @@ export function initJonaki(root: HTMLElement): JonakiApi {
 
   if (!panel || !launcher || !log || !form || !input || !sendBtn) {
     // Markup is incomplete — keep the launcher inert instead of throwing.
-    const noop: JonakiApi = { open() {}, close() {} };
+    const noop: JonakiApi = { open() {}, close() {}, ask() {} };
     instances.set(root, noop);
     return noop;
   }
@@ -348,7 +349,13 @@ export function initJonaki(root: HTMLElement): JonakiApi {
 
   updateCounter();
 
-  const api: JonakiApi = { open, close };
+  const ask = (question: string) => {
+    open();
+    const clean = question.trim();
+    if (clean && !busy) void send(clean);
+  };
+
+  const api: JonakiApi = { open, close, ask };
   instances.set(root, api);
   return api;
 }

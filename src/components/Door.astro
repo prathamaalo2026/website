@@ -45,31 +45,29 @@ const { href, title, text, shape } = Astro.props;
     color: var(--ink);
     text-decoration: none;
     background: var(--alpana);
-    border: var(--border-ink) solid var(--ink);
+    border: var(--border-hairline) solid var(--line);
     border-radius: var(--radius-0);
     transition:
       background-color var(--motion-medium) var(--ease-calm),
       border-color var(--motion-medium) var(--ease-calm);
   }
 
-  /* three different outlines — a page, a hand, a house — not identical cards */
+  /* three different doorway accents — a page, a hand, a house — not identical boxes */
   .door--page {
-    border-top-width: var(--border-accent-width);
-    border-top-color: var(--red-oxide);
+    border-top: var(--border-accent-width) solid var(--red-oxide);
   }
 
   .door--hand {
-    border-left-width: var(--border-accent-width);
-    border-left-color: var(--neel);
+    border-left: var(--border-accent-width) solid var(--neel);
   }
 
   .door--house {
-    border-bottom-width: var(--border-accent-width);
-    border-bottom-color: var(--haldi-deep);
+    border-bottom: var(--border-accent-width) solid var(--haldi-deep);
   }
 
   .door:hover {
-    background: var(--mati);
+    background: var(--mati); /* unslop-ignore: mud-wall hover wash, sampled from sun-dried mud walls */
+    border-color: var(--ink);
   }
 
   .door:hover .door__title {

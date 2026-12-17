@@ -7,6 +7,7 @@
 import { FOOTER_PAGES, pagePath, ui, formatDate, type Lang, type PageSlug } from '../i18n/ui';
 import { SITE } from '../config';
 import GamchhaRule from './motifs/GamchhaRule.astro';
+import BrandMark from './motifs/BrandMark.astro';
 
 interface Props {
   lang: Lang;
@@ -24,10 +25,13 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
-      <p class="site-footer__wordmark">
-        <span class="site-footer__bn" lang="bn">প্রথম আলো</span>
-        <span class="site-footer__sub" lang="en">Pratham Aalo · Dawn</span>
-      </p>
+      <div class="site-footer__lockup">
+        <BrandMark size="sm" onDark />
+        <p class="site-footer__wordmark">
+          <span class="site-footer__bn" lang="bn">প্রথম আলো</span>
+          <span class="site-footer__sub" lang="en">Pratham Aalo · Dawn</span>
+        </p>
+      </div>
       <p class="site-footer__tagline">{t.footer.tagline}</p>
     </div>
 
@@ -78,10 +82,17 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
     min-width: 0;
   }
 
+  .site-footer__lockup {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
   .site-footer__wordmark {
     display: flex;
     flex-direction: column;
-    margin: 0 0 var(--space-2);
+    margin: 0;
     line-height: var(--leading-tight);
   }
 

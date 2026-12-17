@@ -1,0 +1,318 @@
+---
+/**
+ * LearningShowcase — interactive 3-stage Applied Learning switcher on Home,
+ * pulling the exact items from src/content/pages/{lang}/the-school.yaml.
+ * Each stage displays a bespoke hand-drawn craft SVG motif.
+ */
+import { digits, pagePath, ui, type Lang } from '../i18n/ui';
+import { mdInline } from '../lib/markdown';
+
+interface HandItem {
+  lead: string;
+  text: string;
+}
+
+interface Props {
+  items: HandItem[];
+  lang: Lang;
+}
+
+const { items, lang } = Astro.props;
+const t = ui[lang];
+const uid = `learn-${lang}-${Math.random().toString(36).slice(2, 7)}`;
+---
+
+<section class="page-section learning-showcase" aria-labelledby={`${uid}-heading`}>
+  <div class="container">
+    <div class="learning-showcase__head">
+      <div>
+        <h2 class="section-title" id={`${uid}-heading`}>{t.learning.heading}</h2>
+        <p class="learning-showcase__lead">{t.learning.lead}</p>
+      </div>
+      <a class="learning-showcase__link" href={`${pagePath(lang, 'the-school')}#hands-first`}>
+        {t.learning.linkLabel} →
+      </a>
+    </div>
+
+    <div class="learning-showcase__box" data-pa-tabs>
+      <div class="learning-showcase__tabs" role="tablist" aria-label={t.learning.tabListLabel}>
+        {
+          items.map((item, idx) => {
+            const tabId = `${uid}-tab-${idx}`;
+            const panelId = `${uid}-panel-${idx}`;
+            const selected = idx === 0;
+            return (
+              <button
+                id={tabId}
+                type="button"
+                role="tab"
+                class="learning-showcase__tab"
+                aria-selected={selected ? 'true' : 'false'}
+                aria-controls={panelId}
+                tabindex={selected ? 0 : -1}
+              >
+                <span class="learning-showcase__num" aria-hidden="true">
+                  {digits(lang, idx + 1)}
+                </span>
+                <span class="learning-showcase__tab-label">{item.lead}</span>
+              </button>
+            );
+          })
+        }
+      </div>
+
+      <div class="learning-showcase__stage">
+        {
+          items.map((item, idx) => {
+            const tabId = `${uid}-tab-${idx}`;
+            const panelId = `${uid}-panel-${idx}`;
+            return (
+              <div
+                id={panelId}
+                role="tabpanel"
+                aria-labelledby={tabId}
+                class="learning-showcase__panel"
+                hidden={idx !== 0}
+              >
+                <div class="learning-showcase__art" aria-hidden="true">
+                  {idx === 0 ? (
+                    /* Stage 1: Clay pot & sprouting leaf (Hands first) */
+                    <svg viewBox="0 0 120 96" focusable="false">
+                      <path
+                        d="M36 52 C 32 66, 38 80, 60 80 C 82 80, 88 66, 84 52 Z"
+                        fill="var(--dawn-1)"
+                        stroke="var(--ink)"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M32 52 C 46 47, 74 47, 88 52"
+                        fill="none"
+                        stroke="var(--red-oxide)"
+                        stroke-width="2.4"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M60 49 L 60 24 M60 36 C 50 32, 46 24, 50 18 C 56 20, 60 28, 60 36 M60 30 C 70 26, 76 18, 72 12 C 65 14, 60 22, 60 30"
+                        fill="none"
+                        stroke="var(--moss)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  ) : idx === 1 ? (
+                    /* Stage 2: Open book + carpenter square (Skills with equal dignity) */
+                    <svg viewBox="0 0 120 96" focusable="false">
+                      <path
+                        d="M18 30 L56 36 L56 76 L18 70 Z"
+                        fill="var(--mati)"
+                        stroke="var(--ink)"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M102 30 L64 36 L64 76 L102 70 Z"
+                        fill="var(--dawn-1)"
+                        stroke="var(--ink)"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M26 44 L48 48 M26 54 L48 58 M72 48 L94 44 M72 58 L94 54" stroke="var(--neel)" stroke-width="2" stroke-linecap="round" />
+                      <path d="M44 18 L76 18 L76 28" fill="none" stroke="var(--red-oxide)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  ) : (
+                    /* Stage 3: Handloom shuttle & rising sun (Earning while learning) */
+                    <svg viewBox="0 0 120 96" focusable="false">
+                      <path d="M26 62 A 34 34 0 0 1 94 62 Z" fill="var(--haldi)" />
+                      <path
+                        d="M18 62 L102 62 M24 72 L96 72 M36 52 L36 78 M60 44 L60 78 M84 52 L84 78"
+                        fill="none"
+                        stroke="var(--ink)"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M28 67 C 48 61, 72 61, 92 67 C 72 73, 48 73, 28 67 Z"
+                        fill="var(--red-oxide)"
+                        stroke="var(--ink)"
+                        stroke-width="1.8"
+                      />
+                    </svg>
+                  )}
+                </div>
+                <div class="learning-showcase__copy">
+                  <p class="learning-showcase__step small-label">
+                    {digits(lang, idx + 1)} / {digits(lang, items.length)}
+                  </p>
+                  <h3 class="learning-showcase__title">{item.lead}</h3>
+                  <p class="learning-showcase__text" set:html={mdInline(item.text)} />
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/pa-interactive.ts';
+</script>
+
+<style>
+  .learning-showcase__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+
+  .learning-showcase__lead {
+    margin-top: var(--space-2);
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+
+  .learning-showcase__link {
+    font-weight: var(--font-weight-semibold);
+    color: var(--red-oxide);
+  }
+
+  .learning-showcase__box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border: var(--border-ink) solid var(--ink);
+    background: var(--alpana);
+  }
+
+  .learning-showcase__tabs {
+    display: flex;
+    flex-direction: column;
+    border-bottom: var(--border-ink) solid var(--ink);
+  }
+
+  .learning-showcase__tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--button-min-h);
+    padding: var(--space-3) var(--space-4);
+    background: var(--alpana);
+    color: var(--ink);
+    border: 0;
+    border-bottom: var(--border-stitch);
+    border-left: var(--border-accent-width) solid transparent;
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--motion-fast) var(--ease-calm),
+      border-left-color var(--motion-fast) var(--ease-calm),
+      color var(--motion-fast) var(--ease-calm);
+  }
+
+  .learning-showcase__tab:last-child {
+    border-bottom: 0;
+  }
+
+  .learning-showcase__tab:hover {
+    background: var(--mati); /* unslop-ignore: mud-wall hover wash, sampled from sun-dried mud walls */
+  }
+
+  .learning-showcase__tab[aria-selected='true'] {
+    background: var(--mati); /* unslop-ignore: active stage tint on mud-wall band */
+    border-left-color: var(--red-oxide);
+    color: var(--red-oxide);
+  }
+
+  .learning-showcase__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--lamp-size-sm);
+    height: var(--lamp-size-sm);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-round);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    line-height: 1;
+    background: var(--alpana);
+    color: var(--ink);
+  }
+
+  .learning-showcase__tab[aria-selected='true'] .learning-showcase__num {
+    background: var(--red-oxide);
+    border-color: var(--red-oxide);
+    color: var(--on-red-oxide);
+  }
+
+  .learning-showcase__stage {
+    padding: var(--card-pad);
+  }
+
+  .learning-showcase__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .learning-showcase__panel[hidden] {
+    display: none;
+  }
+
+  .learning-showcase__art {
+    width: 7.5rem;
+    max-width: 100%;
+  }
+
+  .learning-showcase__step {
+    color: var(--haldi-deep);
+  }
+
+  :lang(bn) .learning-showcase__step {
+    letter-spacing: normal;
+  }
+
+  .learning-showcase__title {
+    margin-top: var(--space-2);
+    font-size: var(--step-3);
+    line-height: var(--leading-heading);
+  }
+
+  .learning-showcase__text {
+    margin-top: var(--space-3);
+    max-width: var(--measure);
+    font-size: var(--step-1);
+    line-height: var(--leading-body);
+    color: var(--ink);
+  }
+
+  @media (min-width: 56rem) {
+    .learning-showcase__box {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+
+    .learning-showcase__tabs {
+      border-bottom: 0;
+      border-right: var(--border-ink) solid var(--ink);
+    }
+
+    .learning-showcase__stage {
+      padding: var(--card-pad-lg);
+    }
+
+    .learning-showcase__panel {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+  }
+</style>

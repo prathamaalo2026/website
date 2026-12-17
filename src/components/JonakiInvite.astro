@@ -1,0 +1,146 @@
+---
+/**
+ * JonakiInvite — calm editorial band near the end of Home inviting visitors to
+ * click a real question or open the Jonaki lamp helper.
+ */
+import { ui, type Lang } from '../i18n/ui';
+import Lamp from './motifs/Lamp.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="page-section jonaki-invite" aria-labelledby={`jonaki-invite-${lang}`}>
+  <div class="container">
+    <div class="jonaki-invite__card">
+      <div class="jonaki-invite__intro">
+        <div class="jonaki-invite__head">
+          <Lamp class="jonaki-invite__lamp" />
+          <p class="jonaki-invite__eyebrow small-label">{t.jonakiInvite.eyebrow}</p>
+        </div>
+        <h2 class="jonaki-invite__title" id={`jonaki-invite-${lang}`}>{t.jonakiInvite.heading}</h2>
+        <p class="jonaki-invite__body">{t.jonakiInvite.body}</p>
+      </div>
+
+      <div class="jonaki-invite__actions">
+        <div class="jonaki-invite__prompts">
+          {
+            t.jonaki.suggested.map((q) => (
+              <button type="button" class="jonaki-invite__prompt" data-pa-ask={q}>
+                <span>{q}</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            ))
+          }
+        </div>
+        <button type="button" class="btn btn--primary" data-pa-ask="">
+          <span>{t.jonakiInvite.ctaLabel}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/pa-interactive.ts';
+</script>
+
+<style>
+  .jonaki-invite {
+    padding-top: 0;
+  }
+
+  .jonaki-invite__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    padding: var(--card-pad);
+    background: var(--alpana);
+    border: var(--border-ink) solid var(--ink);
+    border-left: var(--border-accent-width) solid var(--neel);
+  }
+
+  .jonaki-invite__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .jonaki-invite__lamp {
+    width: var(--lamp-size-sm);
+  }
+
+  .jonaki-invite__eyebrow {
+    color: var(--neel);
+  }
+
+  :lang(bn) .jonaki-invite__eyebrow {
+    letter-spacing: normal;
+  }
+
+  .jonaki-invite__title {
+    font-size: var(--step-3);
+    line-height: var(--leading-heading);
+  }
+
+  .jonaki-invite__body {
+    margin-top: var(--space-3);
+    max-width: var(--measure);
+    color: var(--ink-soft);
+  }
+
+  .jonaki-invite__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .jonaki-invite__prompts {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: var(--space-2);
+  }
+
+  .jonaki-invite__prompt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-4);
+    background: var(--alpana);
+    color: var(--ink);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-1);
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    text-align: start;
+    cursor: pointer;
+    transition:
+      background-color var(--motion-fast) var(--ease-calm),
+      color var(--motion-fast) var(--ease-calm);
+  }
+
+  .jonaki-invite__prompt:hover {
+    background: var(--mati); /* unslop-ignore: mud-wall hover wash, sampled from sun-dried mud walls */
+    color: var(--red-oxide);
+  }
+
+  @media (min-width: 56rem) {
+    .jonaki-invite__card {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: var(--grid-gap);
+      align-items: center;
+      padding: var(--card-pad-lg);
+    }
+  }
+</style>

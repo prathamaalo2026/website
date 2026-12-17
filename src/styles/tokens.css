@@ -141,10 +141,11 @@
   --lang-toggle-pad-y: var(--space-2);
 
   /* Motifs */
-  --sunrise-width: 21rem;
+  --sunrise-width: 26rem;
   --sunrise-rise: 24px;
   --sunrise-duration: 1.2s;
   --alpana-height: 26px;
+  --brand-mark-size: 2.35rem;
   --lamp-size: 2.25rem;
   --lamp-size-sm: 1.75rem;
   --lamp-size-lg: 8rem;
@@ -159,8 +160,10 @@
   --motion-slow: 900ms;
   --motion-path-flow: 9s;
   --band-pad: var(--space-7);
+  --step-panel-pad: var(--space-5);
+  --progress-height: 2px;
   --arrow-glide: 4px;
-  --horizon-stroke-len: 370;
+  --horizon-stroke-len: 430;
   --path-flow-step: 10.1;
 
   /* Cards / blocks */
