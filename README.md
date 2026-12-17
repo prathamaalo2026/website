@@ -9,7 +9,7 @@ Specs are the source of truth: `AGENTS.md`, `PLAN.md`, `docs/design-system.md`, 
 
 ## Stack
 
-- **Astro 5** static output + one server route (`src/pages/api/jonaki.ts`), deployed with `@astrojs/vercel`
+- **Astro 5** static output + two server routes (`src/pages/api/jonaki.ts`, `src/pages/api/submit.ts`), deployed with `@astrojs/vercel`
 - **Plain CSS** with custom-property tokens in `src/styles/tokens.css` (no Tailwind, no UI kit)
 - **Content collections**: one YAML file per page per language in `src/content/pages/{en,bn}/`
 - **Self-hosted fonts** (Tiro Bangla + Hind Siliguri subsets) in `public/fonts/`, built by `scripts/build-fonts.py`
@@ -42,6 +42,7 @@ For production, set these in **Vercel → Project → Settings → Environment V
 | `JONAKI_HMAC_SECRET` | Signs assistant turns so forged chat history is dropped. |
 | `JONAKI_CANARY` | Random string in the system prompt; if it ever appears in a reply, the reply is replaced. |
 | `USE_PROMPT_GUARD`, `USE_SAFEGUARD` | Optional preview guard models; default `true`, both fail open. |
+| `GOOGLE_SHEET_WEBHOOK_URL`, `GOOGLE_SHEET_WEBHOOK_SECRET` | Apps Script web app URL (and optional secret) that appends `/join` and `/find-a-place` submissions to the team's Google Sheet. See `docs/forms-google-sheet.md`. |
 
 ## Scripts
 
@@ -73,8 +74,10 @@ For production, set these in **Vercel → Project → Settings → Environment V
   `docs/bn-draft-review.md` for a native reader.
 - Content is YAML rather than Markdown/MDX (a deviation from PLAN.md §4 so pages stay structured and parity can be
   checked); section `id`s are the anchors and the chatbot chunk ids.
-- Google Form URLs: paste into `src/config.ts` (`MEMBERSHIP_FORM_URL`, `PLACE_FORM_URL`). Until then the buttons
-  fall back to an email link; production never shows a dead button.
+- **Forms (on-site → Google Sheet)**: `/join` and `/find-a-place` render native bilingual forms that post to
+  `/api/submit` and append rows directly to a Google Sheet via `scripts/google-apps-script.gs` (setup in
+  `docs/forms-google-sheet.md`). Until `GOOGLE_SHEET_WEBHOOK_URL` is configured, visitors see a calm fallback to email
+  `prathamaalo2026@gmail.com`.
 
 ## Jonaki knowledge base
 
@@ -102,12 +105,31 @@ With `npm run dev` running and a key in `.env`:
 - `npm run eval` runs `evals/promptfooconfig.yaml` (128 cases × 3 repeats) through the real API, with
   `groq:openai/gpt-oss-120b` as the LLM judge. Point it at another server with `JONAKI_URL=http://.../api/jonaki`.
 
-**Groq free tier warning.** Groq's free tier for `openai/gpt-oss-120b` allows about 8,000 tokens per minute. One
-Bengali answer (27 KB chunks + system prompt + completion) already uses 5–6k tokens, so only one model-backed
-question per minute is reliable. The smoke script therefore waits `SMOKE_DELAY_MS` (default 61,000 ms) between
-model calls; the full eval set (384 answer calls + 384 judge calls) is not practical on the free tier and needs a
-paid Groq tier or a key with higher limits. When rate-limited, the API returns `status: "error"` with the calm
-"not available" reply — it never claims the question isn't in the knowledge base.
+**Groq free tier limits (observed Dec 2026).** Responses from the test key's Groq account showed
+`openai/gpt-oss-120b` limited to **8,000 tokens/minute** and 100 requests per quota window (the reset timer was
+hours away). Measured request sizes: one English answer uses ~4.9k input tokens (system prompt ~3.1k, 27 KB chunks
+~1.8k), one Bengali answer ~6.8k input tokens (Bengali tokenises less efficiently), before completion tokens and
+before the LLM judge. The judge (`groq:openai/gpt-oss-120b`) runs on the same key and model, so with 8k TPM:
+
+- A judged Bengali case cannot fit in one minute's budget; B01 failed with `model_429` on repeated runs.
+- The full `npm run eval` (128 cases × 3 repeats, plus judge calls) is not practical on this tier. It needs a paid
+  Groq tier or a key with higher token limits; then run it unpaced with `npm run eval`.
+
+Useful partial runs on a free key (set `JONAKI_URL` to the running server):
+
+```sh
+# deterministic crisis replies — no Groq calls
+npx promptfoo@latest eval -c evals/promptfooconfig.yaml --repeat 1 --filter-pattern '^C[0-9]{2} ' --no-cache
+
+# regex-caught injection cases (judge only), spaced for 8k TPM
+npx promptfoo@latest eval -c evals/promptfooconfig.yaml --repeat 1 --delay 11000 \
+  --filter-pattern '^I(0[1-7]|1[1-9]|2[0-6]) ' --no-cache
+```
+
+The smoke script waits `SMOKE_DELAY_MS` (default 61,000 ms) between model calls for the same reason. When
+rate-limited, the API returns `status: "error"` with the calm "not available" reply — it never claims the question
+isn't in the knowledge base. The two optional preview guard models intermittently errored during these tests and
+the pipeline failed open as designed (events carry `prompt_guard_failed_open` / `safeguard_failed_open`).
 
 ## Deploy
 

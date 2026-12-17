@@ -4,4 +4,4 @@ title: Privacy
 sections:
   - id: main
     kind: prose
-    body: "This site sets no cookies and uses no tracking. Our forms are Google Forms; only our group can see the answers. When you talk to Jonaki, your message is sent to Groq (the company that runs the AI model) to produce a reply. We don't store your messages. Please don't share personal details with Jonaki."
+    body: "This site sets no cookies and uses no tracking. Answers from the Join us and Find a place forms are saved directly to our group's Google Sheet; only our group can see them. When you talk to Jonaki, your message is sent to Groq (the company that runs the AI model) to produce a reply. We don't store your messages. Please don't share personal details with Jonaki."

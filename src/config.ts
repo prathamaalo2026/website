@@ -12,12 +12,3 @@ export const SITE = {
   /** Bengal indigo --neel, for the browser theme-color meta tag. */
   themeColor: '#24346a',
 } as const;
-
-/**
- * Google Form URLs.
- * TODO(team): paste the real URLs before launch. Until then FormHandoff shows the
- * explanation, a dev-only TODO marker, and falls back to the contact email in
- * production builds (never a dead button).
- */
-export const MEMBERSHIP_FORM_URL: string | null = null;
-export const PLACE_FORM_URL: string | null = null;

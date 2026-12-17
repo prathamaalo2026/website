@@ -1,14 +1,13 @@
 ---
 /**
- * FormHandoff — explains what the Google Form asks and what happens next,
- * then hands off to the form (docs/design-system.md §6, docs/content.md).
- * The form URLs live in src/config.ts. Until the team pastes them, the button
- * falls back to email so it is never a dead end; dev builds show a TODO block.
+ * FormHandoff — renders the bilingual on-site form (/join, /find-a-place) with
+ * what it asks, accessible inline validation, and an email fallback.
+ * Submissions post to POST /api/submit and save to a Google Sheet via Apps Script.
  */
-import { MEMBERSHIP_FORM_URL, PLACE_FORM_URL, SITE } from '../config';
+import { SITE } from '../config';
 import { ui, type Lang } from '../i18n/ui';
+import { hasSheetWebhook } from '../lib/forms/submit';
 import { mdInline } from '../lib/markdown';
-import ActionLink from './ActionLink.astro';
 import TodoBlock from './TodoBlock.astro';
 
 interface Props {
@@ -20,40 +19,137 @@ interface Props {
 
 const { body, form, todo, lang } = Astro.props;
 const t = ui[lang];
-const url = form === 'membership' ? MEMBERSHIP_FORM_URL : PLACE_FORM_URL;
-const label = t.formButton[form];
-const subject = encodeURIComponent(t.mailtoSubject);
-const mailto = `mailto:${SITE.email}?subject=${subject}`;
+const uid = `${form}-${lang}-${Math.random().toString(36).slice(2, 7)}`;
+const webhookConfigured = hasSheetWebhook();
+const mailto = `mailto:${SITE.email}?subject=${encodeURIComponent(t.mailtoSubject)}`;
+
+type FieldSpec = {
+  name: string;
+  label: string;
+  kind: 'text' | 'textarea';
+  maxLength: number;
+  required: boolean;
+  autocomplete?: string;
+};
+
+const fields: FieldSpec[] =
+  form === 'membership'
+    ? [
+        { name: 'name', label: t.forms.membershipFields.name, kind: 'text', maxLength: 120, required: true, autocomplete: 'name' },
+        { name: 'contact', label: t.forms.membershipFields.contact, kind: 'text', maxLength: 160, required: true },
+        { name: 'city', label: t.forms.membershipFields.city, kind: 'text', maxLength: 120, required: true, autocomplete: 'address-level2' },
+        { name: 'languages', label: t.forms.membershipFields.languages, kind: 'text', maxLength: 200, required: true },
+        { name: 'hours', label: t.forms.membershipFields.hours, kind: 'text', maxLength: 80, required: true },
+        { name: 'role', label: t.forms.membershipFields.role, kind: 'textarea', maxLength: 1200, required: true },
+      ]
+    : [
+        { name: 'location', label: t.forms.placeFields.location, kind: 'text', maxLength: 200, required: true },
+        { name: 'placeType', label: t.forms.placeFields.placeType, kind: 'text', maxLength: 200, required: true },
+        { name: 'owner', label: t.forms.placeFields.owner, kind: 'text', maxLength: 160, required: true },
+        { name: 'relation', label: t.forms.placeFields.relation, kind: 'text', maxLength: 160, required: true },
+        { name: 'contact', label: t.forms.placeFields.contact, kind: 'text', maxLength: 160, required: true },
+        { name: 'notes', label: t.forms.placeFields.notes, kind: 'textarea', maxLength: 1200, required: false },
+      ];
+
+const clientConfig = JSON.stringify({
+  form,
+  lang,
+  email: SITE.email,
+  mailtoSubject: t.mailtoSubject,
+  sending: t.forms.sending,
+  saved: form === 'membership' ? t.forms.savedMembership : t.forms.savedPlace,
+  invalid: t.forms.invalid,
+  requiredField: t.forms.requiredField,
+  tooLongField: t.forms.tooLongField,
+  rateLimited: t.forms.rateLimited,
+  error: t.forms.error,
+});
 ---
 
 <div class="form-handoff">
   <p class="form-handoff__body" set:html={mdInline(body)} />
   <TodoBlock text={todo} lang={lang} />
-  {
-    url ? (
-      <div class="form-handoff__action">
-        <ActionLink href={url} external lang={lang} arrow>
-          {label}
-        </ActionLink>
-        <p class="form-handoff__note small-label">{t.formOpensNewTab}</p>
-      </div>
-    ) : (
-      <div class="form-handoff__action">
-        <ActionLink href={mailto} lang={lang} arrow>
-          {label}
-        </ActionLink>
-        <TodoBlock text={t.formUrlMissing} lang={lang} />
-      </div>
-    )
-  }
+
+  <form
+    class="pa-form"
+    method="post"
+    action="/api/submit"
+    novalidate
+    data-pa-form
+    data-pa-form-config={clientConfig}
+  >
+    <input type="hidden" name="form" value={form} />
+    <input type="hidden" name="lang" value={lang} />
+
+    <div class="visually-hidden" aria-hidden="true">
+      <label for={`${uid}-website`}>{t.forms.honeypotLabel}</label>
+      <input id={`${uid}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    {
+      fields.map((field) => {
+        const inputId = `${uid}-${field.name}`;
+        const errId = `${uid}-${field.name}-err`;
+        return (
+          <div class="pa-form__field">
+            <label class="pa-form__label" for={inputId}>
+              {field.label}
+            </label>
+            {field.kind === 'textarea' ? (
+              <textarea
+                id={inputId}
+                class="pa-form__control pa-form__textarea"
+                name={field.name}
+                rows={4}
+                maxlength={field.maxLength}
+                required={field.required}
+                aria-required={field.required ? 'true' : undefined}
+                aria-describedby={errId}
+              />
+            ) : (
+              <input
+                id={inputId}
+                class="pa-form__control"
+                type="text"
+                name={field.name}
+                maxlength={field.maxLength}
+                required={field.required}
+                aria-required={field.required ? 'true' : undefined}
+                autocomplete={field.autocomplete}
+                aria-describedby={errId}
+              />
+            )}
+            <p id={errId} class="pa-form__field-error" data-field-error={field.name} hidden />
+          </div>
+        );
+      })
+    }
+
+    <div class="pa-form__actions">
+      <button type="submit" class="btn btn--primary" data-pa-submit>
+        {t.formButton[form]}
+      </button>
+      <p class="pa-form__alt">
+        {t.forms.emailAlternative}: <a href={mailto}>{SITE.email}</a>
+      </p>
+    </div>
+
+    <div class="pa-form__status" role="status" aria-live="polite" data-pa-status hidden />
+  </form>
+
+  {!webhookConfigured && <TodoBlock text={t.forms.unconfiguredDev} lang={lang} />}
 </div>
+
+<script>
+  import '../scripts/pa-form.ts';
+</script>
 
 <style>
   .form-handoff {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-4);
+    align-items: stretch;
+    gap: var(--space-5);
     padding: var(--form-pad);
     background: var(--alpana);
     border: var(--border-ink) solid var(--ink);
@@ -66,17 +162,96 @@ const mailto = `mailto:${SITE.email}?subject=${subject}`;
     color: var(--ink);
   }
 
-  .form-handoff__action {
+  .pa-form {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .pa-form__field {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-2);
   }
 
-  .form-handoff__note {
+  .pa-form__label {
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-body);
+    color: var(--ink);
+  }
+
+  .pa-form__control {
+    width: 100%;
+    min-height: var(--input-min-h);
+    padding: var(--space-3);
+    background: var(--alpana);
+    color: var(--ink);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-1);
+    font-family: var(--font-text);
+    font-size: var(--step-1);
+    line-height: var(--leading-body);
+  }
+
+  .pa-form__control[aria-invalid='true'] {
+    border-color: var(--red-oxide);
+  }
+
+  .pa-form__textarea {
+    resize: vertical;
+  }
+
+  .pa-form__field-error {
     margin: 0;
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    color: var(--red-oxide);
+  }
+
+  .pa-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  .pa-form__alt {
+    margin: 0;
+    font-size: var(--step-0);
     color: var(--ink-soft);
-    letter-spacing: normal;
-    font-weight: var(--font-weight-regular);
+  }
+
+  .pa-form__alt a {
+    color: var(--red-oxide);
+  }
+
+  .pa-form__status {
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-1);
+    font-size: var(--step-0);
+    color: var(--ink);
+    background: var(--alpana);
+  }
+
+  .pa-form__status[hidden] {
+    display: none;
+  }
+
+  .pa-form__status[data-state='saved'] {
+    border-color: var(--moss);
+    color: var(--moss);
+  }
+
+  .pa-form__status[data-state='error'] {
+    border-color: var(--red-oxide);
+    color: var(--red-oxide);
+  }
+
+  .pa-form__status a {
+    color: var(--red-oxide);
+    font-weight: var(--font-weight-semibold);
   }
 </style>
