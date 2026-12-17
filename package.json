@@ -23,7 +23,8 @@
     "check:lighthouse": "node scripts/check-lighthouse.mjs",
     "check:models": "node --import tsx scripts/check-models.mjs",
     "build:fonts": "python3 scripts/build-fonts.py",
-    "check:all": "npm run check && npm test && npm run check:parity && npm run check:links && npm run check:unslop && npm run check:a11y && npm run check:lighthouse"
+    "check:all": "npm run check && npm test && npm run check:parity && npm run check:links && npm run check:unslop && npm run check:a11y && npm run check:lighthouse",
+    "smoke": "node scripts/smoke-jonaki.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",

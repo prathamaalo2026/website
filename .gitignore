@@ -16,6 +16,8 @@ coverage/
 lhci-report/
 playwright-report/
 promptfoo-output/
+promptfoo_output/
+.promptfoo/
 screenshots/
 *.log
 

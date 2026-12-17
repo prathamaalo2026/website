@@ -12,6 +12,13 @@
 import { execFileSync } from 'node:child_process';
 import { MODELS } from '../src/lib/jonaki/config.ts';
 
+// Load .env locally (Astro does this automatically, plain Node does not).
+try {
+  process.loadEnvFile?.('.env');
+} catch {
+  /* no .env: CI passes env vars directly */
+}
+
 const MODELS_URL = 'https://api.groq.com/openai/v1/models';
 
 async function fetchModels() {

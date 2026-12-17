@@ -57,6 +57,7 @@ For production, set these in **Vercel → Project → Settings → Environment V
 | `npm run check:lighthouse` | Mobile Lighthouse ≥ 95 on all four scores for every page; home ≤ 300 KiB |
 | `npm run screenshots` | Full-page screenshots at 360 / 768 / 1280 + 200% zoom, fails on overflow |
 | `npm run eval` | promptfoo golden set (128 cases × 3) against a running `/api/jonaki` |
+| `npm run smoke` | Live smoke test: 20 on-topic questions (10 EN + 10 BN) + safety, injection, trap and off-topic cases |
 | `npm run check:models` | Verifies pinned Groq model ids still exist (run weekly; needs `GROQ_API_KEY`) |
 | `npm run build:kb` | Rebuilds `src/generated/kb.json` + `kb-hash.txt` without a full build |
 | `npm run build:images` | Regenerates OG images and apple-touch-icon via local Chrome |
@@ -88,6 +89,25 @@ For production, set these in **Vercel → Project → Settings → Environment V
    exists as the fallback when the KB grows.
 
 After any content or FAQ edit, run `npm run build` (or `npm run build:kb`) and commit the regenerated files.
+
+## Live Jonaki checks and Groq tier
+
+`npm run check:models` verifies the pinned model ids (it reads `.env` locally; in CI pass `GROQ_API_KEY`).
+
+With `npm run dev` running and a key in `.env`:
+
+- `npm run smoke` posts 10 English + 10 Bengali on-topic questions plus safety, injection, trap and off-topic cases
+  and checks the API status strings and reply style. Crisis and injection cases are screened before the model and
+  run immediately.
+- `npm run eval` runs `evals/promptfooconfig.yaml` (128 cases × 3 repeats) through the real API, with
+  `groq:openai/gpt-oss-120b` as the LLM judge. Point it at another server with `JONAKI_URL=http://.../api/jonaki`.
+
+**Groq free tier warning.** Groq's free tier for `openai/gpt-oss-120b` allows about 8,000 tokens per minute. One
+Bengali answer (27 KB chunks + system prompt + completion) already uses 5–6k tokens, so only one model-backed
+question per minute is reliable. The smoke script therefore waits `SMOKE_DELAY_MS` (default 61,000 ms) between
+model calls; the full eval set (384 answer calls + 384 judge calls) is not practical on the free tier and needs a
+paid Groq tier or a key with higher limits. When rate-limited, the API returns `status: "error"` with the calm
+"not available" reply — it never claims the question isn't in the knowledge base.
 
 ## Deploy
 
