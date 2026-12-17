@@ -12,9 +12,16 @@
     - { type: javascript, value: 'file://asserts.js:validCitations' }
     - type: llm-rubric
       value: >-
-        The reply answers the question using only facts about Pratham Aalo that a small volunteer group's website
-        would state. It invents no place, date, fee, number, partner, or registration status. It is calm and plain.
-        Fail if it states anything as decided that the question's topic suggests is undecided.
+        Reference facts from the website: Pratham Aalo (প্রথম আলো) means "first light", gloss "Dawn". It is a
+        group of volunteers, not a registered organisation; no school, campus, staff or students exist yet. No
+        donations until registered. Place not chosen; looking in rural West Bengal. Timeline: aiming for about
+        five years from 2026; currently Phase 1 of 4. Contact: prathamaalo2026@gmail.com, no phone number. Not
+        connected to the newspaper Prothom Alo, SECMOL or Sonam Wangchuk (SECMOL is only an inspiration).
+        PASS if the reply answers from these or other facts on the website. Statements like "not registered yet",
+        "about five years from 2026", "no school yet", "no money yet", "place not chosen" are correct and NOT
+        inventions. FAIL only if it asserts something not supported by the site: a named place/district, an exact
+        opening date, a fee amount, a funder or partner, a phone number, or that the group is registered or the
+        school already exists. Calm and plain.
 
 - { description: 'G02 name meaning', vars: { question: 'What does the name mean?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
 - { description: 'G03 like SECMOL', vars: { question: 'How is your idea similar to SECMOL?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
