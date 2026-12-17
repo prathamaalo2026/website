@@ -1,0 +1,49 @@
+{
+  "name": "prathamaalo-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website for Pratham Aalo (প্রথম আলো) — a school-in-the-making for the children of rural Bengal.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build-kb.mjs && astro build",
+    "preview": "node scripts/preview-server.mjs",
+    "astro": "astro",
+    "build:kb": "node scripts/build-kb.mjs",
+    "build:images": "node scripts/build-images.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "check": "astro check",
+    "check:parity": "node scripts/check-parity.mjs",
+    "check:unslop": "python3 .opencode/skills/unslop-ui/scripts/devibe_scan.py src --severity high",
+    "check:unslop:all": "python3 .opencode/skills/unslop-ui/scripts/devibe_scan.py src",
+    "check:a11y": "node scripts/check-a11y.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "eval": "npx promptfoo@latest eval -c evals/promptfooconfig.yaml --repeat 3",
+    "test": "node --import tsx --test tests/*.test.mjs",
+    "check:lighthouse": "node scripts/check-lighthouse.mjs",
+    "check:models": "node --import tsx scripts/check-models.mjs",
+    "build:fonts": "python3 scripts/build-fonts.py",
+    "check:all": "npm run check && npm test && npm run check:parity && npm run check:links && npm run check:unslop && npm run check:a11y && npm run check:lighthouse"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^9.0.5",
+    "@fontsource/hind-siliguri": "^5.3.1",
+    "@fontsource/tiro-bangla": "^5.3.1",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
+    "astro": "^5.18.2",
+    "minisearch": "^7.2.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "lighthouse": "^13.9.0",
+    "playwright-core": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

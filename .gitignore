@@ -1,0 +1,23 @@
+# build output
+dist/
+.vercel/
+.astro/
+
+# dependencies
+node_modules/
+
+# env & secrets — never commit the Groq key or any token
+.env
+.env.*
+!.env.example
+
+# local reports
+coverage/
+lhci-report/
+playwright-report/
+promptfoo-output/
+screenshots/
+*.log
+
+# macOS
+.DS_Store

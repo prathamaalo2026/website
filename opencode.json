@@ -1,0 +1,6 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-opus-5-5",
+  "small_model": "anthropic/claude-sonnet-5-5",
+  "instructions": ["AGENTS.md", "PLAN.md", "docs/design-system.md", "docs/chatbot-jonaki.md"]
+}
