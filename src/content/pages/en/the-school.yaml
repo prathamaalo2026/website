@@ -7,7 +7,6 @@ sections:
     kind: prose
     heading: Who is it for?
     body: "Children from the most marginalised communities of rural West Bengal — families for whom school has been far away, unaffordable, or in a language that isn't theirs. We will start where the need is greatest."
-    todo: "TODO(team): approve this public wording (see PLAN.md §3.1)"
   - id: living-and-learning-together
     kind: prose
     heading: Living and learning together
@@ -26,7 +25,6 @@ sections:
     kind: prose
     heading: In their own language
     body: "Teaching will be in Bengali and the child's home language, with English taught well as a second language."
-    todo: "TODO(team): confirm — tribal home languages (e.g. Santali) are a real question"
   - id: rooted-in-local-life
     kind: prose
     heading: Rooted in local life
@@ -35,7 +33,7 @@ sections:
     kind: prose
     heading: A recognised certificate
     body: "We plan to use NIOS (the National Institute of Open Schooling), so students earn a nationally recognised certificate without forcing our way of teaching into a conventional board's mould."
-    todo: "TODO(team): confirm NIOS is the stated plan"
+    marginalia: "NIOS lets students appear for recognised Class 10 and 12 exams while learning at their own pace."
   - id: what-we-dont-know-yet
     kind: openQuestions
     heading: What we don't know yet

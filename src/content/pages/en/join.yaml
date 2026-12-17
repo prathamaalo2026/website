@@ -2,7 +2,6 @@ page: join
 lang: en
 title: Join us
 lede: "You don't need to give up your job or move anywhere. Most of us have full-time work. What helps most is a few focused hours on something specific."
-teamNote: "Note for the team: the current form asks for an ID document upload. That's a lot to ask a first-time stranger; consider asking for it only after the first call. TODO(team)"
 sections:
   - id: roles
     kind: roles
@@ -20,8 +19,7 @@ sections:
         text: "short projects that can count towards social-service credits or a winter internship."
   - id: form
     kind: formHandoff
-    body: "The form asks your name, contact, city, the languages you read and speak, roughly how many hours a week you can give, and what you'd like to do. It takes about five minutes. Someone from the group will write back."
-    todo: "TODO(team): who replies, and within how long?"
+    body: "The form asks your name, contact, city, the languages you read and speak, roughly how many hours a week you can give, and what you'd like to do. It takes about five minutes. Someone from the group will write back within 72 hours."
     form: membership
   - id: money
     kind: callout

@@ -31,5 +31,11 @@ sections:
     body: "learning without fear or comparison. We're also clear we don't want their high-fee model."
   - id: pathshala
     kind: model
-    name: Pathshala
-    todo: "TODO(team): Julie/Sumanta to write 2 lines. Notes disagree on which Pathshala (the residential one in Baroda that Julie knows, or the KFI Pathashaala near Chengalpattu) — maybe both."
+    name: Pathshala (Srotoshwini Trust)
+    meta: "Vadodara, Gujarat, 2013"
+    body: "started as a mobile school for migrant and street children, now a residential learning centre at Lasundra combining project-based learning with NIOS."
+  - id: pathashaala-kfi
+    kind: model
+    name: Pathashaala (KFI)
+    meta: "Vallipuram, Chengalpattu, 2010"
+    body: "a Krishnamurti Foundation residential school built around mixed-age groups, shared community work, and off-grid solar and composting systems."

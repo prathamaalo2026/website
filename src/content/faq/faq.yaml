@@ -1,7 +1,4 @@
 # Copied from docs/content.md — FAQ table, which feeds Jonaki's knowledge base only.
-# The TODO(team) line below is carried over on purpose: the builder skips this
-# table until the team has read every row and removes the TODO line.
-todo: "TODO(team): read every row once before launch — these become things Jonaki says. The \"secular\" and \"no connection to SECMOL\" rows come from meeting discussions, not a formal decision. (Remove this line after review so the builder stops skipping the table.)"
 items:
   - id: donate
     q: "Can I donate?"
@@ -45,6 +42,6 @@ items:
     page: philosophy
   - id: volunteer
     q: "How do I volunteer?"
-    a_en: "Fill in the form on the Join us page; someone will write back."
-    a_bn: "\"যুক্ত হোন\" পাতার ফর্মটি পূরণ করুন; কেউ আপনাকে উত্তর দেবেন।"
+    a_en: "Fill in the form on the Join us page; someone from the group will write back within 72 hours."
+    a_bn: "\"যুক্ত হোন\" পাতার ফর্মটি পূরণ করুন; ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
     page: join

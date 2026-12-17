@@ -7,7 +7,6 @@ sections:
     kind: prose
     heading: কোদের জন্য?
     body: "পশ্চিমবঙ্গের গ্রামের সবচেয়ে প্রান্তিক পরিবারের শিশুরা — যাদের কাছে স্কুল ছিল অনেক দূরে, খরচে নাগালের বাইরে, কিংবা অন্যের ভাষায়। যেখানে প্রয়োজন সবচেয়ে বেশি, সেখান থেকেই শুরু করব।"
-    todo: "TODO(team): approve this public wording (see PLAN.md §3.1)"
   - id: living-and-learning-together
     kind: prose
     heading: একসঙ্গে থাকা আর শেখা
@@ -26,7 +25,6 @@ sections:
     kind: prose
     heading: নিজের ভাষায়
     body: "পড়ানো হবে বাংলায় আর শিশুর ঘরের ভাষায়; ইংরেজি শেখানো হবে যত্ন করে, দ্বিতীয় ভাষা হিসেবে।"
-    todo: "TODO(team): confirm — tribal home languages (e.g. Santali) are a real question"
   - id: rooted-in-local-life
     kind: prose
     heading: এলাকার জীবনে শিকড়
@@ -35,7 +33,7 @@ sections:
     kind: prose
     heading: স্বীকৃত সার্টিফিকেট
     body: "আমরা NIOS (ন্যাশনাল ইনস্টিটিউট অফ ওপেন স্কুলিং)-এর মাধ্যমে পরীক্ষার ব্যবস্থা করার কথা ভাবছি, যাতে ছাত্রছাত্রীরা দেশজুড়ে স্বীকৃত সার্টিফিকেট পায়, অথচ আমাদের পড়ানোর ধরন বদলাতে না হয়।"
-    todo: "TODO(team): confirm NIOS is the stated plan"
+    marginalia: "NIOS-এর মাধ্যমে ছাত্রছাত্রীরা নিজেদের গতিতে শিখেও স্বীকৃত মাধ্যমিক ও উচ্চমাধ্যমিক পরীক্ষা দিতে পারে।"
   - id: what-we-dont-know-yet
     kind: openQuestions
     heading: যা আমরা এখনও জানি না

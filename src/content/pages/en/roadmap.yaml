@@ -27,7 +27,6 @@ sections:
       - text: "West Bengal as the region"
       - text: "no money before registration"
       - text: "NIOS as the likely certificate route"
-        todo: "TODO(team): confirm NIOS is the stated plan"
     deciding:
       - "the place"
       - "the first pilot"

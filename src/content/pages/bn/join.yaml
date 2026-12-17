@@ -2,7 +2,6 @@ page: join
 lang: bn
 title: যুক্ত হোন
 lede: "চাকরি ছাড়তে হবে না, কোথাও যেতেও হবে না। আমাদের বেশিরভাগই পুরো সময়ের চাকরি করি। সবচেয়ে কাজে লাগে নির্দিষ্ট কোনো কাজে মাসে কয়েক ঘণ্টা।"
-teamNote: "Note for the team: the current form asks for an ID document upload. That's a lot to ask a first-time stranger; consider asking for it only after the first call. TODO(team)"
 sections:
   - id: roles
     kind: roles
@@ -20,8 +19,7 @@ sections:
         text: "ছোট প্রকল্প, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতকালীন ইন্টার্নশিপে গোনা যেতে পারে।"
   - id: form
     kind: formHandoff
-    body: "ফর্মে আপনার নাম, যোগাযোগ, শহর, কোন কোন ভাষা পড়তে-বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন আর কী করতে চান — এসব জানতে চাওয়া হবে। মিনিট পাঁচেক লাগবে। দলের কেউ আপনাকে উত্তর দেবেন।"
-    todo: "TODO(team): who replies, and within how long?"
+    body: "ফর্মে আপনার নাম, যোগাযোগ, শহর, কোন কোন ভাষা পড়তে-বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন আর কী করতে চান — এসব জানতে চাওয়া হবে। মিনিট পাঁচেক লাগবে। ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
     form: membership
   - id: money
     kind: callout

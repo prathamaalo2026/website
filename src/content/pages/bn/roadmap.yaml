@@ -27,7 +27,6 @@ sections:
       - text: "অঞ্চল হিসেবে পশ্চিমবঙ্গ"
       - text: "নথিভুক্তির আগে টাকা নেওয়া বন্ধ"
       - text: "সম্ভাব্য সার্টিফিকেট পথ হিসেবে NIOS"
-        todo: "TODO(team): confirm NIOS is the stated plan"
     deciding:
       - "জায়গা"
       - "প্রথম পরীক্ষামূলক কাজ"

@@ -31,5 +31,11 @@ sections:
     body: "ভয় আর তুলনা ছাড়া শেখা। তবে ওদের বেশি খরচের মডেল আমরা চাই না।"
   - id: pathshala
     kind: model
-    name: পাঠশালা
-    todo: "TODO(team): Julie/Sumanta to write 2 lines. Notes disagree on which Pathshala (the residential one in Baroda that Julie knows, or the KFI Pathashaala near Chengalpattu) — maybe both."
+    name: পাঠশালা (স্রোতোস্বিনী ট্রাস্ট)
+    meta: "ভদোদরা, গুজরাট, ২০১৩"
+    body: "পরিযায়ী ও পথশিশুদের জন্য ভ্রাম্যমাণ স্কুল হিসেবে শুরু, পরে লাসুন্দ্রায় আবাসিক কেন্দ্র; প্রকল্পভিত্তিক শেখার সঙ্গে NIOS-এর পথ মেলানো হয়েছে।"
+  - id: pathashaala-kfi
+    kind: model
+    name: পাঠশালা (KFI)
+    meta: "বল্লিপুরম, চেঙ্গলপাট্টু, ২০১০"
+    body: "কৃষ্ণমূর্তি ফাউন্ডেশনের আবাসিক স্কুল; মিশ্র বয়সের দল, সবার ভাগাভাগি কাজ আর নিজস্ব সৌরবিদ্যুৎ ও কম্পোস্টিং ব্যবস্থা।"

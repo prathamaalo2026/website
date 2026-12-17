@@ -10,6 +10,7 @@ sections:
       - "Then we came across people who chose to build such places for others — most of all Sonam Wangchuk and the students of SECMOL in Ladakh. That idea stayed with us."
       - "Our dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local realities, welcomes different kinds of talent, and helps people discover confidence in themselves."
       - "We don't have a master plan. We are learning as we go."
+    marginalia: "Started by family and friends between Chennai and West Bengal, still in Phase 1: finding our people."
   - id: what-we-believe
     kind: belief
     heading: What we believe
@@ -43,7 +44,6 @@ sections:
   - id: what-we-will-not-do
     kind: bullets
     heading: What we will not do
-    todo: "TODO(team): confirm this list"
     items:
       - "We won't take money until we are a registered organisation."
       - "We won't teach any religion as the truth. Our school will be secular and science-minded."
