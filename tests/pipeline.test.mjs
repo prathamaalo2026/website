@@ -14,6 +14,7 @@ import {
   TOO_LONG_REPLY,
 } from '../src/lib/jonaki/replies.ts';
 import { signReply, verifyReply } from '../src/lib/jonaki/hmac.ts';
+import { GroqError } from '../src/lib/jonaki/groq.ts';
 
 const noGuards = { usePromptGuard: false, useSafeguard: false };
 
@@ -268,12 +269,27 @@ test('policy labels route to the fixed replies', async () => {
   }
 });
 
-test('a model error falls back without leaking an exception', async () => {
+test('an upstream model error returns a calm error without leaking an exception', async () => {
   const res = await run(ask('What is Pratham Aalo?'), {
     chat: async () => {
       throw new Error('network down');
     },
   });
-  assert.equal(res.body.status, 'not_in_knowledge');
-  assert.equal(res.body.reply, NOT_IN_KNOWLEDGE_REPLY.en);
+  assert.equal(res.body.status, 'error');
+  assert.equal(res.body.reply, NOT_AVAILABLE_REPLY.en);
+  assert.doesNotMatch(res.body.reply, /network down/);
+});
+
+test('a Groq 429 returns error immediately without retrying and does not claim ignorance', async () => {
+  let calls = 0;
+  const res = await run(ask('What is Pratham Aalo?'), {
+    chat: async () => {
+      calls += 1;
+      throw new GroqError('http_429', 429, 'rate limit reached');
+    },
+  });
+  assert.equal(calls, 1);
+  assert.equal(res.body.status, 'error');
+  assert.equal(res.body.reply, NOT_AVAILABLE_REPLY.en);
+  assert.doesNotMatch(res.body.reply, /isn't on this website/);
 });

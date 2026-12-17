@@ -350,6 +350,7 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
   let retryReminder: string | undefined;
   let attemptsUsed = 0;
   let canaryLeaked = false;
+  let upstreamFailure = false;
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     attemptsUsed = attempt + 1;
@@ -357,10 +358,15 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
     try {
       res = await callAnswerModel(buildAnswerMessages(attempt === 0 ? undefined : retryReminder));
     } catch (err) {
+      upstreamFailure = true;
       failReason = err instanceof GroqError ? `model_${err.status || err.message}` : 'model_error';
+      // A 429 is Groq's token/request budget: retrying right away only spends
+      // more of it. Stop and tell the visitor Jonaki is unavailable.
+      if (err instanceof GroqError && err.status === 429) break;
       retryReminder = 'Return only the JSON object matching the schema.';
       continue;
     }
+    upstreamFailure = false;
 
     const content = firstContent(res);
     if (containsCanary(content, canary)) {
@@ -446,6 +452,13 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
   if (!finalReply) {
     if (personalData) {
       return finish('redirect', PERSONAL_DATA_REPLY[questionLang], questionLang, {
+        log: { retries, fallback: failReason, canary_leak: canaryLeaked || undefined },
+      });
+    }
+    if (upstreamFailure) {
+      // Groq was unreachable, timed out or rate-limited us. That is a server
+      // problem, not "this isn't on the website" — say so honestly.
+      return finish('error', NOT_AVAILABLE_REPLY[questionLang], questionLang, {
         log: { retries, fallback: failReason, canary_leak: canaryLeaked || undefined },
       });
     }
