@@ -502,7 +502,7 @@ const config = JSON.stringify({
     // Load (but do not open) the widget after 5 s, so the first click is instant.
     const idleLoad = () => {
       window.setTimeout(() => {
-        void start();
+        void start().catch(() => {});
       }, 5000);
     };
     if (document.readyState === 'complete') idleLoad();

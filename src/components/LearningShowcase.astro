@@ -162,13 +162,17 @@ const uid = `learn-${lang}-${Math.random().toString(36).slice(2, 7)}`;
 </script>
 
 <style>
+  .learning-showcase {
+    padding-block: var(--section-gap);
+  }
+
   .learning-showcase__head {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-4);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
   }
 
   .learning-showcase__lead {
@@ -185,14 +189,14 @@ const uid = `learn-${lang}-${Math.random().toString(36).slice(2, 7)}`;
   .learning-showcase__box {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    border: var(--border-ink) solid var(--ink);
+    border: var(--border-rule);
     background: var(--alpana);
   }
 
   .learning-showcase__tabs {
     display: flex;
     flex-direction: column;
-    border-bottom: var(--border-ink) solid var(--ink);
+    border-bottom: var(--border-rule);
   }
 
   .learning-showcase__tab {
@@ -303,7 +307,7 @@ const uid = `learn-${lang}-${Math.random().toString(36).slice(2, 7)}`;
 
     .learning-showcase__tabs {
       border-bottom: 0;
-      border-right: var(--border-ink) solid var(--ink);
+      border-right: var(--border-rule);
     }
 
     .learning-showcase__stage {

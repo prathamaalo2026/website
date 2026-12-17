@@ -254,15 +254,15 @@ ol {
   min-height: var(--button-min-h);
   padding: var(--space-2) var(--space-5);
   font-family: var(--font-text);
-  font-size: var(--step-1);
+  font-size: var(--step-0);
   font-weight: var(--font-weight-semibold);
   line-height: var(--leading-tight);
   text-align: center;
   text-decoration: none;
   border-radius: var(--radius-1);
-  border: var(--border-ink) solid var(--ink);
+  border: var(--border-ink) solid var(--red-oxide);
   background: var(--alpana);
-  color: var(--ink);
+  color: var(--red-oxide);
   cursor: pointer;
   transition:
     background-color var(--motion-fast) var(--ease-calm),
@@ -271,9 +271,9 @@ ol {
 }
 
 .btn:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--alpana);
+  background: var(--mati); /* unslop-ignore: mud-wall hover wash, sampled from sun-dried mud walls */
+  border-color: var(--red-oxide-deep);
+  color: var(--red-oxide-deep);
   text-decoration: none;
 }
 
@@ -284,9 +284,9 @@ ol {
 }
 
 .btn--primary:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--alpana);
+  background: var(--red-oxide-deep);
+  border-color: var(--red-oxide-deep);
+  color: var(--on-red-oxide);
 }
 
 .btn__icon {

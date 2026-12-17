@@ -14,6 +14,7 @@
   --ink-soft: #4a413b;       /* old ink on newsprint   · secondary, caption  */
   --alpana: #ffffff;         /* rice-paste alpana      · the page itself     */
   --red-oxide: #7a2e22;      /* polished red-oxide floor · primary actions   */
+  --red-oxide-deep: #5e2118; /* deeper red-oxide         · primary hover     */
   --neel: #24346a;           /* Bengal indigo          · footer, sky, accents */
   --haldi: #e3a224;          /* turmeric               · sun, focus ring     */
   --haldi-deep: #8a5a00;     /* dried turmeric root    · warm small labels   */
@@ -88,6 +89,7 @@
 
   --border-hairline: 1px;
   --border-ink: 1.5px;
+  --border-rule: var(--border-hairline) solid var(--line);
   --border-stitch: var(--border-hairline) dashed var(--line);
   --border-accent: 3px solid var(--red-oxide);
   --border-accent-haldi: 3px solid var(--haldi-deep);
@@ -115,8 +117,8 @@
   --col-title: 1 / span 9;
   --col-margin: 9 / span 3;
   --col-full: 1 / -1;
-  --section-gap: clamp(3rem, 7vw, 6rem);
-  --section-gap-small: var(--space-7);
+  --section-gap: clamp(3.5rem, 6.5vw, 5.5rem);
+  --section-gap-small: clamp(2.75rem, 5vw, 4.25rem);
   --stack-xs: var(--space-1);
   --stack-sm: var(--space-2);
   --stack-md: var(--space-4);
@@ -125,8 +127,8 @@
 
   /* Interactive targets — WCAG 2.2 AA, touch ≥ 44px */
   --touch-min: 44px;
-  --button-min-h: 48px;
-  --input-min-h: 52px;
+  --button-min-h: 46px;
+  --input-min-h: 50px;
   --header-bar-min-h: 4.5rem;
   --content-max: 46rem;
 
@@ -159,7 +161,7 @@
   --motion-medium: 260ms;
   --motion-slow: 900ms;
   --motion-path-flow: 9s;
-  --band-pad: var(--space-7);
+  --band-pad: clamp(3.25rem, 6vw, 5rem);
   --step-panel-pad: var(--space-5);
   --progress-height: 2px;
   --arrow-glide: 4px;
