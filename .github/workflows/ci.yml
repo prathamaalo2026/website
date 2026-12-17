@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Build, tests and quality gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type and Astro check
+        run: npm run check
+
+      - name: Unit tests (mocked, no network)
+        run: npm test
+
+      - name: Build (rebuilds Jonaki knowledge base first)
+        run: npm run build
+
+      - name: Knowledge base is committed and current
+        run: git diff --exit-code -- src/generated
+
+      - name: Language parity (EN + BN pages match)
+        run: npm run check:parity
+
+      - name: Internal links and anchors
+        run: npm run check:links
+
+      - name: Unslop UI scan (high severity gate)
+        run: npm run check:unslop
+
+      - name: Accessibility (axe, every route, desktop + 360px, dialog open)
+        run: npm run check:a11y
+
+      - name: Lighthouse mobile (>= 95 on all four scores; home <= 300 KiB)
+        run: npm run check:lighthouse
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lhci-report
+          path: lhci-report/
+          retention-days: 14
+
+      - name: Upload screenshots on failure
+        if: failure()
+        run: npm run screenshots
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshots
+          path: screenshots/
+          retention-days: 7
