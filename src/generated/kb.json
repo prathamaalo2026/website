@@ -1,0 +1,413 @@
+{
+  "builtAt": "2026-12-17T09:00:38.818Z",
+  "hash": "f6e7db4ea8c6ae2df41260cca955deb063340d955fcbafcbd3964a89c0138ddb",
+  "chunks": [
+    {
+      "id": "contact/main",
+      "lang": "bn",
+      "title": "যোগাযোগ",
+      "url": "/bn/contact#main",
+      "text": "আমাদের সঙ্গে যোগাযোগের সবচেয়ে ভালো উপায় ইমেল: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com)। আমরা স্বেচ্ছাসেবী, তাই উত্তর দিতে কয়েক দিন লাগতে পারে।"
+    },
+    {
+      "id": "find-a-place/form",
+      "lang": "bn",
+      "title": "ফর্মে কী জানতে চাওয়া হবে",
+      "url": "/bn/find-a-place#form",
+      "text": "ফর্মে কী জানতে চাওয়া হবে\nজেলা/ব্লক/গ্রাম, জায়গাটা কী, মালিক কে, আপনার সঙ্গে জায়গার সম্পর্ক কী, আর আপনাকে কীভাবে পৌঁছানো যাবে।"
+    },
+    {
+      "id": "find-a-place/next",
+      "lang": "bn",
+      "title": "এর পর কী হবে",
+      "url": "/bn/find-a-place#next",
+      "text": "এর পর কী হবে\nআমরা লিখে বা ফোন করে বিস্তারিত জানব, মিলে গেলে দু-তিনজন গিয়ে দেখব। এখনই কোনো কথা দিতে পারছি না — আমরা এখনও স্বেচ্ছাসেবীদের একটা দল।"
+    },
+    {
+      "id": "find-a-place/overview",
+      "lang": "bn",
+      "title": "জায়গার খোঁজে",
+      "url": "/bn/find-a-place",
+      "text": "স্কুলের একটা ঠিকানা চাই। পশ্চিমবঙ্গের গ্রামে খুঁজছি — জমি, পুরনো বাড়ি, কিংবা কোনো চালু স্কুলের সঙ্গে ভাগ করে নেওয়া জায়গা, সবই ভাবতে রাজি।"
+    },
+    {
+      "id": "home/doors",
+      "lang": "bn",
+      "title": "প্রথম আলো · Pratham Aalo",
+      "url": "/bn/#doors",
+      "text": "আমাদের ভাবনা\nআমাদের গল্প, আমাদের বিশ্বাস, আর যে স্কুলের স্বপ্ন দেখি।\nযুক্ত হোন\nপড়ানো, খোঁজখবর, লেখা, আঁকা, বা কাগজপত্রের কাজে হাত লাগান। মাসে কয়েক ঘণ্টাই যথেষ্ট।\nজায়গার খোঁজ দিন\nপশ্চিমবঙ্গের গ্রামে জমি বা বাড়ি খুঁজছি। আপনার জানা থাকলে জানান।"
+    },
+    {
+      "id": "home/overview",
+      "lang": "bn",
+      "title": "প্রথম আলো · Pratham Aalo",
+      "url": "/bn/",
+      "text": "আমরা কয়েকজন বন্ধু আর আত্মীয় মিলে গ্রামবাংলায় এমন একটা স্কুল গড়ার পথে হাঁটছি, যেখানে শিশুরা নিজের ভাষায়, হাতে-কলমে শিখবে, আর নিজেদের ওপর ভরসা নিয়ে বড় হবে।"
+    },
+    {
+      "id": "home/where-we-are",
+      "lang": "bn",
+      "title": "আমরা কোথায় আছি",
+      "url": "/bn/#where-we-are",
+      "text": "আমরা কোথায় আছি\nআমরা একেবারে শুরুতে আছি — নিজেদের মানুষ খুঁজছি। স্কুলটা তৈরি হতে এখনও প্রায় পাঁচ বছর।"
+    },
+    {
+      "id": "join/money",
+      "lang": "bn",
+      "title": "যুক্ত হোন",
+      "url": "/bn/join#money",
+      "text": "আমরা এখন টাকা নিচ্ছি না। নথিভুক্ত হলে এই পাতাতেই জানাব।"
+    },
+    {
+      "id": "join/overview",
+      "lang": "bn",
+      "title": "যুক্ত হোন",
+      "url": "/bn/join",
+      "text": "চাকরি ছাড়তে হবে না, কোথাও যেতেও হবে না। আমাদের বেশিরভাগই পুরো সময়ের চাকরি করি। সবচেয়ে কাজে লাগে নির্দিষ্ট কোনো কাজে মাসে কয়েক ঘণ্টা।"
+    },
+    {
+      "id": "join/roles",
+      "lang": "bn",
+      "title": "যুক্ত হোন",
+      "url": "/bn/join#roles",
+      "text": "আইনি ও নথিভুক্তির সাহায্য\nপশ্চিমবঙ্গে ট্রাস্ট বা সোসাইটি নিয়ে জানেন এমন কাউকে দরকার।\nএখন সবচেয়ে জরুরি।\nশিক্ষক ও শিক্ষাকর্মী\nআসল ক্লাসঘরে কী কাজ করে, আমাদের বলুন।\nগ্রামবাংলায় যোগাযোগ\nপরিবার, স্কুল আর সংগঠনের সঙ্গে আলাপ করিয়ে দিন।\nশেখার উপকরণ বানানো\nআঁকিয়ে, লেখক, ছবি-নির্মাতা, ম্যাজিক দিয়ে বিজ্ঞান বোঝাতে পারেন এমন কেউ।\nকলেজ পড়ুয়া\nছোট প্রকল্প, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতকালীন ইন্টার্নশিপে গোনা যেতে পারে।"
+    },
+    {
+      "id": "learning-from/barefoot-college",
+      "lang": "bn",
+      "title": "বেয়ারফুট কলেজ",
+      "url": "/bn/learning-from#barefoot-college",
+      "text": "বেয়ারফুট কলেজ\nতিলোনিয়া, রাজস্থান, ১৯৭২\nগ্রামের মানুষকেই সোলার ইঞ্জিনিয়ার, শিক্ষক আর কারিগর হিসেবে গড়ে তোলে; ক্যাম্পাসটাও ছাত্ররাই বানিয়েছে।"
+    },
+    {
+      "id": "learning-from/kfi",
+      "lang": "bn",
+      "title": "কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল",
+      "url": "/bn/learning-from#kfi",
+      "text": "কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল\nভয় আর তুলনা ছাড়া শেখা। তবে ওদের বেশি খরচের মডেল আমরা চাই না।"
+    },
+    {
+      "id": "learning-from/kiss",
+      "lang": "bn",
+      "title": "KISS",
+      "url": "/bn/learning-from#kiss",
+      "text": "KISS\nভুবনেশ্বর, ওড়িশা\nআদিবাসী শিশুদের জন্য আবাসিক পড়াশোনা আর হাতের কাজের প্রশিক্ষণ।"
+    },
+    {
+      "id": "learning-from/overview",
+      "lang": "bn",
+      "title": "যাঁদের থেকে শিখছি",
+      "url": "/bn/learning-from",
+      "text": "আমরা শূন্য থেকে কিছু আবিষ্কার করছি না। এঁদের কাছ থেকে আমরা শিখছি।"
+    },
+    {
+      "id": "learning-from/secmol",
+      "lang": "bn",
+      "title": "SECMOL, লাদাখ",
+      "url": "/bn/learning-from#secmol",
+      "text": "SECMOL, লাদাখ\n১৯৮৮ সালে সোনম ওয়াংচুক আর কয়েকজন তরুণ লাদাখি SECMOL শুরু করেন — কারণ লাদাখের বেশিরভাগ ছাত্রছাত্রী তখন দশম শ্রেণির পরীক্ষায় অকৃতকার্য হত। লেহ-র কাছে ফে গ্রামে তাদের ক্যাম্পাস কম খরচের প্রথাগত পদ্ধতিতে বানানো, রোদের তাপে গরম থাকে। প্রতি বছর প্রায় সত্তর জন তরুণ সেখানে থাকে, আর পালা করে দায়িত্ব নিয়ে নিজেরাই জায়গাটা চালায়। তাদের ফাউন্ডেশন ইয়ার এক বছরের আবাসিক কোর্স।\nছাত্রদের নিজেদের চালানো জীবন; মাটি আর আবহাওয়ার সঙ্গে জড়ানো শেখা; স্থানীয় ভাষা-সংস্কৃতির সম্মান।\nআমাদের শিশুরা আরও ছোট; বাংলার গরম, বন্যা আর নদীভাঙন লাদাখের ঠান্ডার মতো নয়; আমরা কাজ করব বাংলায়।"
+    },
+    {
+      "id": "learning-from/vigyan-ashram",
+      "lang": "bn",
+      "title": "বিজ্ঞান আশ্রম",
+      "url": "/bn/learning-from#vigyan-ashram",
+      "text": "বিজ্ঞান আশ্রম\nপাবাল, মহারাষ্ট্র\nগ্রামের আসল কাজ করতে করতে বিজ্ঞান আর প্রযুক্তি শেখা।"
+    },
+    {
+      "id": "people/overview",
+      "lang": "bn",
+      "title": "আমরা কারা",
+      "url": "/bn/people",
+      "text": "আমরা থাকি চেন্নাই, কলকাতা, মুর্শিদাবাদ আর অন্য নানা জায়গায়; প্রতি সপ্তাহে অনলাইনে বসি।"
+    },
+    {
+      "id": "philosophy/how-we-work-together",
+      "lang": "bn",
+      "title": "আমরা কীভাবে একসঙ্গে কাজ করি",
+      "url": "/bn/philosophy#how-we-work-together",
+      "text": "আমরা কীভাবে একসঙ্গে কাজ করি\nনিশ্চয়তার চেয়ে কৌতূহল\nউত্তরের মতোই প্রশ্নকেও আমরা মূল্য দিই।\nপদের আগে মানুষ\nমতভেদ চলবে, অসম্মান নয়।\nহাতে-কলমে শেখা\nকাজ করে, চেষ্টা করে, ভেবে দেখে।\nনিখুঁতের চেয়ে এগোনো\nবড় পরিকল্পনার চেয়ে ছোট আন্তরিক পদক্ষেপ।\nসবার মালিকানা\nযে-ই হাত লাগায়, এটা তারও।\nখোলামেলা থাকা\nযা শিখি আর যা ঠিক করি, সবার সঙ্গে ভাগ করি।\nপ্রতিযোগিতার বদলে সহযোগিতা\nবৈচিত্র্যকে সম্মান\nআলাদা আলাদা অভিজ্ঞতাই আমাদের জোর।\nভুল করার আর বেড়ে ওঠার জায়গা\nচেষ্টা করা, ভুল করা, আবার চেষ্টা করা নিরাপদ।\nউদ্দেশ্যে শিকড়\nআমাদের কাজ যেন আশপাশের মানুষ আর জায়গার ভালো করে।\nকৌতূহলী থাকুন। সদয় থাকুন। নিজে এগিয়ে আসুন। যা শিখলেন, ভাগ করুন। যেমন পেয়েছিলেন, তার চেয়ে ভালো করে রেখে যান।"
+    },
+    {
+      "id": "philosophy/our-story",
+      "lang": "bn",
+      "title": "আমাদের গল্প",
+      "url": "/bn/philosophy#our-story",
+      "text": "আমাদের গল্প\nবড় হতে হতে আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ আস্তে আস্তে নিজের ওপর বিশ্বাস হারিয়ে ফেলে। তাদের প্রতিভার অভাব ছিল না — অভাব ছিল সুযোগের, পথ দেখানোর মানুষের, উৎসাহের, কিংবা এমন একটা জায়গার যেখানে কেউ তাদের সত্যিই দেখে।\nতারপর আমরা এমন কিছু মানুষের কথা জানলাম, যাঁরা অন্যদের জন্য ঠিক এমন জায়গা তৈরি করেছেন — বিশেষ করে লাদাখে সোনম ওয়াংচুক আর SECMOL-এর ছাত্রছাত্রীরা। ভাবনাটা আমাদের মনে থেকে গেল।\nআমাদের স্বপ্ন সহজ। গ্রামবাংলার প্রত্যন্ত এলাকায় একটা অর্থবহ শেখার সমাজ কেমন হতে পারে, আমরা সেটা খুঁজে দেখতে চাই — যা মাটির বাস্তবতায় শিকড় গেড়ে থাকবে, নানা রকম প্রতিভাকে জায়গা দেবে, আর মানুষকে নিজের ওপর ভরসা খুঁজে পেতে সাহায্য করবে।\nআমাদের কোনো বাঁধাধরা নকশা নেই। চলতে চলতে শিখছি।"
+    },
+    {
+      "id": "philosophy/what-we-believe",
+      "lang": "bn",
+      "title": "আমরা যা বিশ্বাস করি",
+      "url": "/bn/philosophy#what-we-believe",
+      "text": "আমরা যা বিশ্বাস করি\nকেউ যেন অদৃশ্য না থাকে। কখনও কখনও একটা শিশুর শুধু দরকার একটা সুযোগ, পাশে কিছু মানুষ, আর শুরু করার মতো একটা জায়গা।\nআমরা এমন ভবিষ্যতের স্বপ্ন দেখি যেখানে শেখা জীবনের সঙ্গে জড়িয়ে থাকবে, সমাজ প্রতিভাকে লালন করবে, আর মানুষ অন্যের ঠিক করে দেওয়া পথে শুধু খাপ খাওয়ানোর বদলে নিজেকে চিনতে উৎসাহ পাবে। আমরা এমন জায়গা গড়তে চাই যেখানে শেখা, কাজ, সংস্কৃতি, প্রকৃতি আর সমাজ এক সঙ্গে মেলে।"
+    },
+    {
+      "id": "privacy/main",
+      "lang": "bn",
+      "title": "গোপনীয়তা",
+      "url": "/bn/privacy#main",
+      "text": "এই সাইট কোনো কুকি বা ট্র্যাকিং ব্যবহার করে না। আমাদের ফর্মগুলো গুগল ফর্ম; উত্তর শুধু আমাদের দল দেখতে পায়। জোনাকির সঙ্গে কথা বললে উত্তর তৈরির জন্য আপনার বার্তা Groq-এ (যে সংস্থা এআই মডেলটি চালায়) পাঠানো হয়। আমরা আপনার বার্তা জমিয়ে রাখি না। দয়া করে জোনাকিকে কোনো ব্যক্তিগত তথ্য দেবেন না।"
+    },
+    {
+      "id": "roadmap/phases",
+      "lang": "bn",
+      "title": "পথচলা",
+      "url": "/bn/roadmap#phases",
+      "text": "নিজেদের মানুষ খোঁজা\n০–১ বছর\nমূল দল গড়া, নিয়মিত বসা, পড়া আর ঘুরে দেখা, যা শিখছি লিখে রাখা।\nকাজের মধ্যে দিয়ে শেখা\n১–৩ বছর\nগ্রাম, স্কুল আর তরুণদের দলের সঙ্গে ছোট প্রকল্প; SECMOL আর বেয়ারফুট কলেজের মতো মডেল পড়া; অংশীদারিত্ব গড়া।\nশেখার জায়গা তৈরি\n৩–৫ বছর\nশেখার শিবির, পরীক্ষামূলক ক্লাস, স্থানীয় শেখার উপকরণ।\nটেকসই শেখার সমাজ\n৫–১০ বছর\nদরকার হলে আর যখন হবে, তখন সমাজের সঙ্গে মিলে চালানো একটা ক্যাম্পাস।\nআমরা তাড়াতাড়ি কিছু বানাতে চাইছি না। এমন কিছু বানাতে চাইছি যা টিকে থাকবে।"
+    },
+    {
+      "id": "the-school/hands-first",
+      "lang": "bn",
+      "title": "আগে হাত, তারপর দক্ষতা, তারপর রোজগার",
+      "url": "/bn/the-school#hands-first",
+      "text": "আগে হাত, তারপর দক্ষতা, তারপর রোজগার\nআগে হাত।\nছোটরা আগে হাতে বানিয়ে শিখবে — রান্না, গড়া, মাটির কাজ, সহজ বিজ্ঞান — তারপর বেশি পড়া-লেখা।\nতারপর দক্ষতা, সমান মর্যাদায়।\nহাতের কাজের পথ কোনো ছোট পথ নয়। বয়স দেখে নয়, আগ্রহ আর গতি দেখে শিশুরা পড়াশোনা আর হাতের কাজের মধ্যে যাতায়াত করবে।\nতারপর শিখতে শিখতে রোজগার।\nবড়রা সত্যিকারের কারিগরি আর পেশার কাজ শিখবে, আর তা থেকে আয়ও করতে পারবে।"
+    },
+    {
+      "id": "the-school/living-and-learning-together",
+      "lang": "bn",
+      "title": "একসঙ্গে থাকা আর শেখা",
+      "url": "/bn/the-school#living-and-learning-together",
+      "text": "একসঙ্গে থাকা আর শেখা\nআবাসিক স্কুল — কারণ একটা শিশুর বেড়ে ওঠার জন্য টানা সময়, খাবার আর একটা শান্ত জায়গা লাগে; আর SECMOL-এর মতো এখানেও ছাত্রছাত্রীরাই পালা করে অনেক কিছু চালাবে — রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখাশোনা।"
+    },
+    {
+      "id": "the-school/overview",
+      "lang": "bn",
+      "title": "যে স্কুলের স্বপ্ন দেখি",
+      "url": "/bn/the-school",
+      "text": "এর কিছুই এখনও তৈরি হয়নি। আমরা কোন দিকে এগোচ্ছি, এই পাতায় তা লিখলাম — যাতে কোথায় ভুল ভাবছি, আপনি বলতে পারেন।"
+    },
+    {
+      "id": "the-school/rooted-in-local-life",
+      "lang": "bn",
+      "title": "এলাকার জীবনে শিকড়",
+      "url": "/bn/the-school#rooted-in-local-life",
+      "text": "এলাকার জীবনে শিকড়\nএলাকার শিল্প, গান আর গল্প রুটিনেরই অংশ হবে — সাজসজ্জা হিসেবে নয়, জ্ঞান হিসেবে। সঙ্গে বিজ্ঞান, বিজ্ঞান দিয়ে ব্যাখ্যা করা ম্যাজিক, সিনেমা আর নাটক।"
+    },
+    {
+      "id": "the-school/what-we-dont-know-yet",
+      "lang": "bn",
+      "title": "যা আমরা এখনও জানি না",
+      "url": "/bn/the-school#what-we-dont-know-yet",
+      "text": "যা আমরা এখনও জানি না\nস্কুলটা কোথায় হবে।\nকত বছর বয়সে শিশুরা আসবে।\nটাকা কোথা থেকে আসবে, আর কীভাবে নথিভুক্ত হবে (ট্রাস্ট না সোসাইটি)।\nকীভাবে ছোট করে শুরু করব — হয়তো কোনো বাড়ি তৈরির আগেই এলাকার তরুণদের দিয়ে সন্ধ্যার ক্লাস।"
+    },
+    {
+      "id": "contact/main",
+      "lang": "en",
+      "title": "Contact",
+      "url": "/contact#main",
+      "text": "Email is the best way to reach us: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com). We're volunteers, so a reply may take a few days."
+    },
+    {
+      "id": "find-a-place/form",
+      "lang": "en",
+      "title": "What the form asks",
+      "url": "/find-a-place#form",
+      "text": "What the form asks\ndistrict/block/village, what the place is, who owns it, your relation to it, how to reach you."
+    },
+    {
+      "id": "find-a-place/next",
+      "lang": "en",
+      "title": "What happens next",
+      "url": "/find-a-place#next",
+      "text": "What happens next\nWe'll write or call to understand more, and if it fits, two or three of us will visit. We can't promise anything yet — we're still a group of volunteers."
+    },
+    {
+      "id": "find-a-place/overview",
+      "lang": "en",
+      "title": "Help us find a place",
+      "url": "/find-a-place",
+      "text": "The school needs a home. We're looking in rural West Bengal and we're open to land, an old building, or a place we could share with an existing school."
+    },
+    {
+      "id": "home/doors",
+      "lang": "en",
+      "title": "Pratham Aalo · প্রথম আলো",
+      "url": "/#doors",
+      "text": "What we believe\nOur story, our values, and the school we dream of.\nJoin us\nTeach, research, write, draw, or help us with the paperwork. A few hours a month is enough.\nKnow a place?\nWe're looking for land or a building in rural West Bengal. Tell us what you know."
+    },
+    {
+      "id": "home/overview",
+      "lang": "en",
+      "title": "Pratham Aalo · প্রথম আলো",
+      "url": "/",
+      "text": "We are a small group of friends and family working towards a school in rural Bengal where children learn with their hands, in their own language, and grow up confident in who they are."
+    },
+    {
+      "id": "home/where-we-are",
+      "lang": "en",
+      "title": "Where we are",
+      "url": "/#where-we-are",
+      "text": "Where we are\nWe are at the very beginning — finding our people. The school itself is about five years away."
+    },
+    {
+      "id": "join/money",
+      "lang": "en",
+      "title": "Join us",
+      "url": "/join#money",
+      "text": "We're not accepting money. When we're registered, this page will say so."
+    },
+    {
+      "id": "join/overview",
+      "lang": "en",
+      "title": "Join us",
+      "url": "/join",
+      "text": "You don't need to give up your job or move anywhere. Most of us have full-time work. What helps most is a few focused hours on something specific."
+    },
+    {
+      "id": "join/roles",
+      "lang": "en",
+      "title": "Join us",
+      "url": "/join#roles",
+      "text": "Legal and registration help\nwe need someone who understands trusts and societies in West Bengal.\nMost needed right now.\nTeachers and education people\ntell us what works in real classrooms.\nField contacts in rural Bengal\nhelp us meet families, schools and organisations.\nMakers of learning material\nillustrators, writers, film-makers, people who can explain science with a trick.\nCollege students\nshort projects that can count towards social-service credits or a winter internship."
+    },
+    {
+      "id": "learning-from/barefoot-college",
+      "lang": "en",
+      "title": "Barefoot College, Tilonia",
+      "url": "/learning-from#barefoot-college",
+      "text": "Barefoot College, Tilonia\nRajasthan, 1972\nrural people trained as solar engineers, teachers and builders; campus built by its own students."
+    },
+    {
+      "id": "learning-from/kfi",
+      "lang": "en",
+      "title": "Krishnamurti Foundation schools",
+      "url": "/learning-from#kfi",
+      "text": "Krishnamurti Foundation schools\nlearning without fear or comparison. We're also clear we don't want their high-fee model."
+    },
+    {
+      "id": "learning-from/kiss",
+      "lang": "en",
+      "title": "KISS, Bhubaneswar",
+      "url": "/learning-from#kiss",
+      "text": "KISS, Bhubaneswar\nOdisha\nresidential education with vocational training for tribal children."
+    },
+    {
+      "id": "learning-from/overview",
+      "lang": "en",
+      "title": "Who we're learning from",
+      "url": "/learning-from",
+      "text": "We are not inventing this from nothing. These are some of the people and places we are learning from."
+    },
+    {
+      "id": "learning-from/secmol",
+      "lang": "en",
+      "title": "SECMOL, Ladakh",
+      "url": "/learning-from#secmol",
+      "text": "SECMOL, Ladakh\nThe Students' Educational and Cultural Movement of Ladakh was started in 1988 by Sonam Wangchuk and a group of young Ladakhis who were frustrated that most students in Ladakh were failing their Class 10 exams. Its campus at Phey, near Leh, was built with low-cost traditional methods and is heated by the sun. Around seventy young people live there each year and run it themselves, with responsibilities that rotate. Its Foundation Year is a year-long residential course.\nstudent-run living; learning tied to the land and climate; respect for local language and culture.\nour children will be younger; Bengal's heat, floods and river erosion are not Ladakh's cold; we'll work in Bengali."
+    },
+    {
+      "id": "learning-from/vigyan-ashram",
+      "lang": "en",
+      "title": "Vigyan Ashram, Pabal",
+      "url": "/learning-from#vigyan-ashram",
+      "text": "Vigyan Ashram, Pabal\nMaharashtra\nlearning science and technology by doing real work for the village."
+    },
+    {
+      "id": "people/overview",
+      "lang": "en",
+      "title": "Who we are",
+      "url": "/people",
+      "text": "We live in Chennai, Kolkata, Murshidabad and elsewhere, and meet online every week."
+    },
+    {
+      "id": "philosophy/how-we-work-together",
+      "lang": "en",
+      "title": "How we work together",
+      "url": "/philosophy#how-we-work-together",
+      "text": "How we work together\nCuriosity over certainty\nwe value questions as much as answers.\nPeople before positions\ndisagreement is welcome; disrespect is not.\nLearning by doing\nthrough action, trying, reflecting.\nProgress over perfection\nsmall sincere steps over grand plans.\nShared ownership\nthis belongs to everyone who contributes.\nOpenness\nwe share what we learn and decide.\nCollaboration over competition\nRespect for diversity\ndifferent backgrounds are a strength.\nSpace to fail and grow\nit's safe to try, fail, and try again.\nRooted in purpose\nwhat we do should be good for people and places around us.\nBe curious. Be kind. Take initiative. Share what you learn. Leave things better than you found them."
+    },
+    {
+      "id": "philosophy/our-story",
+      "lang": "en",
+      "title": "Our story",
+      "url": "/philosophy#our-story",
+      "text": "Our story\nGrowing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. Not because they lacked talent, but because they lacked opportunities, guidance, encouragement, or simply a place where they felt seen and supported.\nThen we came across people who chose to build such places for others — most of all Sonam Wangchuk and the students of SECMOL in Ladakh. That idea stayed with us.\nOur dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local realities, welcomes different kinds of talent, and helps people discover confidence in themselves.\nWe don't have a master plan. We are learning as we go."
+    },
+    {
+      "id": "philosophy/what-we-believe",
+      "lang": "en",
+      "title": "What we believe",
+      "url": "/philosophy#what-we-believe",
+      "text": "What we believe\nNobody should feel invisible. Sometimes all a child needs is a chance, a community, and a place to begin.\nWe dream of a future where learning is connected to life, where communities nurture talent, and where people are encouraged to discover who they are rather than merely fit into paths decided for them. We hope to create places that bring together learning, work, culture, nature and community."
+    },
+    {
+      "id": "privacy/main",
+      "lang": "en",
+      "title": "Privacy",
+      "url": "/privacy#main",
+      "text": "This site sets no cookies and uses no tracking. Our forms are Google Forms; only our group can see the answers. When you talk to Jonaki, your message is sent to Groq (the company that runs the AI model) to produce a reply. We don't store your messages. Please don't share personal details with Jonaki."
+    },
+    {
+      "id": "roadmap/phases",
+      "lang": "en",
+      "title": "The road ahead",
+      "url": "/roadmap#phases",
+      "text": "Finding our people\nYear 0–1\nbuild a core group, meet regularly, read and visit, write down what we learn.\nLearning through action\nYears 1–3\nsmall projects with villages, schools and youth groups; study models like SECMOL and Barefoot College; build partnerships.\nCreating learning spaces\nYears 3–5\nlearning camps, pilot classes, local learning material.\nA lasting learning community\nYears 5–10\na campus, if and when it's needed, run with the community.\nWe are not trying to build something quickly. We are trying to build something that lasts."
+    },
+    {
+      "id": "the-school/hands-first",
+      "lang": "en",
+      "title": "Hands first, then skills, then earning",
+      "url": "/the-school#hands-first",
+      "text": "Hands first, then skills, then earning\nHands first.\nYounger children learn by making — cooking, building, clay, simple science — before heavy reading and writing.\nThen skills, with equal dignity.\nA practical path is not a lesser path. Children move between more academic and more hands-on work by interest and pace, not by a fixed age.\nThen earning while learning.\nOlder students practise real crafts and trades and can earn from them."
+    },
+    {
+      "id": "the-school/living-and-learning-together",
+      "lang": "en",
+      "title": "Living and learning together",
+      "url": "/the-school#living-and-learning-together",
+      "text": "Living and learning together\nA residential school, because a child needs steady time, food, and a calm place to grow — and because, as at SECMOL, children can run much of the place themselves: cooking, keeping accounts, looking after the garden and the buildings, taking turns."
+    },
+    {
+      "id": "the-school/overview",
+      "lang": "en",
+      "title": "The school we dream of",
+      "url": "/the-school",
+      "text": "None of this exists yet. This page describes what we are working towards, so you can tell us where we're wrong."
+    },
+    {
+      "id": "the-school/rooted-in-local-life",
+      "lang": "en",
+      "title": "Rooted in local life",
+      "url": "/the-school#rooted-in-local-life",
+      "text": "Rooted in local life\nLocal crafts, songs and stories belong in the timetable — not as decoration but as knowledge. Science, magic tricks explained by science, films, and theatre too."
+    },
+    {
+      "id": "the-school/what-we-dont-know-yet",
+      "lang": "en",
+      "title": "What we don't know yet",
+      "url": "/the-school#what-we-dont-know-yet",
+      "text": "What we don't know yet\nWhere the school will be.\nAt what age children will join.\nHow it will be funded and registered (trust or society).\nHow we will start small — perhaps with evening classes run by local young people before any building exists."
+    }
+  ],
+  "coreFacts": {
+    "en": {
+      "id": "core-facts",
+      "lang": "en",
+      "title": "Core facts",
+      "url": "/",
+      "text": "Name: Pratham Aalo (প্রথম আলো); means \"first light\"; English gloss \"Dawn\".\nStatus: a group of volunteers, not a registered organisation. No school, campus, staff, or students exist yet.\nMoney: no donations accepted until registered.\nPlace: not chosen; looking in rural West Bengal.\nTimeline: aiming for about five years from 2026; currently Phase 1 of 4.\nContact: prathamaalo2026@gmail.com. No phone number is published.\nNot connected to the newspaper Prothom Alo, to SECMOL, or to Sonam Wangchuk."
+    },
+    "bn": {
+      "id": "core-facts",
+      "lang": "bn",
+      "title": "মূল তথ্য",
+      "url": "/bn/",
+      "text": "নাম: প্রথম আলো (Pratham Aalo); অর্থ \"প্রথম আলো\"; ইংরেজি প্রতিশব্দ \"Dawn\".\nঅবস্থা: স্বেচ্ছাসেবীদের একটি দল, নথিভুক্ত সংস্থা নয়। এখনও কোনো স্কুল, ক্যাম্পাস, কর্মী বা ছাত্রছাত্রী নেই।\nটাকা: নথিভুক্ত না হওয়া পর্যন্ত কোনো দান নেওয়া হয় না।\nজায়গা: এখনও ঠিক হয়নি; পশ্চিমবঙ্গের গ্রামে খোঁজা হচ্ছে।\nসময়সীমা: ২০২৬ থেকে মোটামুটি পাঁচ বছরের লক্ষ্য; এখন ৪টি ধাপের মধ্যে ১ম ধাপে আছি।\nযোগাযোগ: prathamaalo2026@gmail.com। কোনো ফোন নম্বর প্রকাশ করা নেই।\nপ্রথম আলো পত্রিকা, SECMOL বা সোনম ওয়াংচুকের সঙ্গে এর কোনো সম্পর্ক নেই।"
+    }
+  },
+  "stats": {
+    "tokens": {
+      "en": 2040,
+      "bn": 3407
+    },
+    "chunkCount": {
+      "en": 27,
+      "bn": 27
+    },
+    "mode": "all",
+    "tokenLimitForAll": 6000,
+    "faqIncluded": false
+  }
+}
