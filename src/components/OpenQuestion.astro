@@ -1,0 +1,77 @@
+---
+/**
+ * OpenQuestion — an honest "we don't know yet" block (docs/design-system.md §6).
+ * Carries the question and who to talk to (the team's email).
+ */
+import { SITE } from '../config';
+import { ui, type Lang } from '../i18n/ui';
+import { mdInline } from '../lib/markdown';
+
+interface Props {
+  question: string;
+  lang: Lang;
+}
+
+const { question, lang } = Astro.props;
+const t = ui[lang];
+const subject = encodeURIComponent(t.mailtoSubject);
+---
+
+<div class="open-question">
+  <span class="open-question__mark" aria-hidden="true">?</span>
+  <div class="open-question__body">
+    <p class="open-question__q" set:html={mdInline(question)} />
+    <p class="open-question__hint">
+      {t.openQuestionHint}:
+      <a href={`mailto:${SITE.email}?subject=${subject}`}>{SITE.email}</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  .open-question {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--open-question-pad);
+    background: var(--alpana);
+    border: var(--border-stitch);
+    border-left: var(--border-accent-haldi);
+  }
+
+  .open-question__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--decision-mark-size);
+    height: var(--decision-mark-size);
+    border: var(--border-ink) solid var(--haldi-deep);
+    border-radius: var(--radius-round);
+    color: var(--haldi-deep);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+  }
+
+  .open-question__body {
+    min-width: 0;
+  }
+
+  .open-question__q {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+  }
+
+  .open-question__hint {
+    margin: var(--space-2) 0 0;
+    font-size: var(--step-0);
+    color: var(--ink-soft);
+  }
+
+  .open-question__hint a {
+    color: var(--red-oxide);
+    overflow-wrap: anywhere;
+  }
+</style>

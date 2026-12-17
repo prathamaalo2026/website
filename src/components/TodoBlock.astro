@@ -1,0 +1,41 @@
+---
+/**
+ * TODO(team) block. Shown ONLY in dev builds (`npm run dev`) so the team can
+ * see what is still missing; production builds render nothing. The knowledge
+ * base builder skips any block containing a TODO marker in every build.
+ */
+interface Props {
+  text?: string;
+  lang?: 'en' | 'bn';
+  class?: string;
+}
+
+const { text, lang = 'en', class: className } = Astro.props;
+const show = import.meta.env.DEV && Boolean(text && text.includes('TODO(team)'));
+---
+
+{
+  show && (
+    <p class:list={['todo-block', className]} lang={lang}>
+      <span class="todo-block__label">TODO(team)</span> {text!.replace('TODO(team):', '').replace('TODO(team)', '').trim()}
+    </p>
+  )
+}
+
+<style>
+  .todo-block {
+    margin: var(--space-3) 0 0;
+    padding: var(--space-2) var(--space-3);
+    background: var(--dawn-1);
+    color: var(--on-dawn-1);
+    border: var(--border-stitch);
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    line-height: var(--leading-body);
+  }
+
+  .todo-block__label {
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+  }
+</style>

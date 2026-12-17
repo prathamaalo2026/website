@@ -1,0 +1,60 @@
+---
+/**
+ * The language toggle (docs/design-system.md §6, PLAN.md §6).
+ * A real link to the same page in the other language — never a JS text swap.
+ * It shows the OTHER language in its own script and carries hreflang + lang.
+ * The companion script in BaseLayout remembers the choice in localStorage (pa-lang).
+ */
+import { otherLang, pagePath, ui, type Lang, type PageSlug } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  slug?: PageSlug;
+  /** Explicit target for pages without a translated twin (404). */
+  href?: string;
+  targetLang?: Lang;
+}
+
+const { lang, slug, href, targetLang } = Astro.props;
+const target: Lang = targetLang ?? otherLang(lang);
+const strings = ui[lang];
+const targetPath = href ?? (slug ? pagePath(target, slug) : pagePath(target, 'home'));
+---
+
+<a
+  class="lang-toggle"
+  href={targetPath}
+  hreflang={target}
+  lang={target}
+  data-pa-lang-link={target}
+>
+  {strings.toggleLabel}
+</a>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--touch-min);
+    min-width: var(--touch-min);
+    padding: var(--lang-toggle-pad-y) var(--lang-toggle-pad-x);
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-tight);
+    color: var(--red-oxide);
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
+    border: var(--border-ink) solid transparent;
+    border-radius: var(--radius-1);
+    white-space: nowrap;
+  }
+
+  .lang-toggle:hover {
+    background: var(--red-oxide);
+    color: var(--on-red-oxide);
+    text-decoration: none;
+  }
+</style>

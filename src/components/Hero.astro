@@ -1,0 +1,108 @@
+---
+/**
+ * Home hero: text left, sun right — never centred (docs/design-system.md §6, Hero).
+ * Wordmark in Tiro Bangla + "Pratham Aalo · Dawn" beneath; one-line vision;
+ * the sunrise motif is the only motion on the site (once, 1.2 s).
+ */
+import Sunrise from './motifs/Sunrise.astro';
+
+interface Props {
+  wordmark: string;
+  sub: string;
+  line: string;
+  /** The home page uses the single h1; component samples nest lower. */
+  headingLevel?: 1 | 2 | 3 | 4;
+  headingId?: string;
+}
+
+const { wordmark, sub, line, headingLevel = 1, headingId = 'hero-title' } = Astro.props;
+const HeroHeading = (`h${headingLevel}`) as 'h1' | 'h2' | 'h3' | 'h4';
+// Only the page hero is a labelled section landmark; samples on /system are plain wrappers
+// (both languages show the same wordmark, so two named landmarks would collide).
+const HeroRoot = headingLevel === 1 ? 'section' : 'div';
+---
+
+<HeroRoot class="hero" aria-labelledby={headingLevel === 1 ? headingId : undefined}>
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <HeroHeading class="hero__wordmark" id={headingId}>
+        <span class="hero__bn" lang="bn">{wordmark}</span>
+        <span class="hero__sub" lang="en">{sub}</span>
+      </HeroHeading>
+      <p class="hero__line">{line}</p>
+    </div>
+    <div class="hero__art">
+      <Sunrise />
+    </div>
+  </div>
+</HeroRoot>
+
+<style>
+  .hero {
+    padding-block: var(--space-7) var(--space-6);
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .hero__text {
+    min-width: 0;
+  }
+
+  .hero__wordmark {
+    margin: 0;
+    line-height: var(--leading-tight);
+  }
+
+  .hero__bn {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--step-5);
+    font-weight: var(--font-weight-regular);
+    color: var(--ink);
+    line-height: var(--leading-tight);
+  }
+
+  .hero__sub {
+    display: block;
+    margin-top: var(--space-2);
+    font-family: var(--font-text);
+    font-size: var(--step-1);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wordmark);
+    color: var(--ink-soft);
+  }
+
+  .hero__line {
+    margin-top: var(--space-5);
+    max-width: var(--measure);
+    font-size: var(--step-2);
+    line-height: var(--leading-body);
+    color: var(--ink);
+  }
+
+  .hero__art {
+    display: flex;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  @media (min-width: 56rem) {
+    .hero {
+      padding-block: var(--space-8) var(--space-7);
+    }
+
+    .hero__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--space-7);
+    }
+
+    .hero__art {
+      justify-content: flex-end;
+    }
+  }
+</style>

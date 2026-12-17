@@ -1,0 +1,132 @@
+---
+/**
+ * Door — one of the three entry links on the home page.
+ * Each door has a different shape and a different outline icon (a page, a hand,
+ * a house) so they never look like three identical cards (docs/design-system.md §6).
+ */
+import DoorIcon from './motifs/DoorIcon.astro';
+import { mdInline } from '../lib/markdown';
+
+interface Props {
+  href: string;
+  title: string;
+  text: string;
+  shape: 'page' | 'hand' | 'house';
+}
+
+const { href, title, text, shape } = Astro.props;
+---
+
+<a class:list={['door', `door--${shape}`]} href={href}>
+  <span class="door__icon" aria-hidden="true">
+    <DoorIcon shape={shape} />
+  </span>
+  <span class="door__body">
+    <span class="door__title">{title}</span>
+    <span class="door__text" set:html={mdInline(text)} />
+  </span>
+  <span class="door__go" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false">
+      <path d="M4 12.2 C 9 11.8, 14 12.4, 19.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+      <path d="M14.5 6.8 C 16 8.6, 18 10.6, 20 12 C 18 13.6, 16.2 15.6, 14.8 17.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </span>
+</a>
+
+<style>
+  .door {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+    min-height: var(--touch-min);
+    padding: var(--card-pad);
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--alpana);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-0);
+  }
+
+  /* three different outlines — a page, a hand, a house — not identical cards */
+  .door--page {
+    border-top-width: var(--border-accent-width);
+    border-top-color: var(--red-oxide);
+  }
+
+  .door--hand {
+    border-left-width: var(--border-accent-width);
+    border-left-color: var(--neel);
+  }
+
+  .door--house {
+    border-bottom-width: var(--border-accent-width);
+    border-bottom-color: var(--haldi-deep);
+  }
+
+  .door:hover {
+    background: var(--mati);
+  }
+
+  .door:hover .door__title {
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
+  }
+
+  .door__icon {
+    display: block;
+    color: var(--red-oxide);
+    line-height: 0;
+  }
+
+  .door--hand .door__icon {
+    color: var(--neel);
+  }
+
+  .door--house .door__icon {
+    color: var(--haldi-deep);
+  }
+
+  .door__body {
+    display: block;
+    min-width: 0;
+  }
+
+  .door__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+  }
+
+  .door__text {
+    display: block;
+    margin-top: var(--space-2);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    color: var(--ink-soft);
+  }
+
+  .door__go {
+    grid-column: 2;
+    display: block;
+    width: var(--door-go-size);
+    height: var(--door-go-size);
+    color: var(--red-oxide);
+  }
+
+  .door__go svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (min-width: 56rem) {
+    .door {
+      padding: var(--card-pad-lg);
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+</style>

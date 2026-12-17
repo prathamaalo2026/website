@@ -1,0 +1,82 @@
+---
+/**
+ * FormHandoff — explains what the Google Form asks and what happens next,
+ * then hands off to the form (docs/design-system.md §6, docs/content.md).
+ * The form URLs live in src/config.ts. Until the team pastes them, the button
+ * falls back to email so it is never a dead end; dev builds show a TODO block.
+ */
+import { MEMBERSHIP_FORM_URL, PLACE_FORM_URL, SITE } from '../config';
+import { ui, type Lang } from '../i18n/ui';
+import { mdInline } from '../lib/markdown';
+import ActionLink from './ActionLink.astro';
+import TodoBlock from './TodoBlock.astro';
+
+interface Props {
+  body: string;
+  form: 'membership' | 'place';
+  todo?: string;
+  lang: Lang;
+}
+
+const { body, form, todo, lang } = Astro.props;
+const t = ui[lang];
+const url = form === 'membership' ? MEMBERSHIP_FORM_URL : PLACE_FORM_URL;
+const label = t.formButton[form];
+const subject = encodeURIComponent(t.mailtoSubject);
+const mailto = `mailto:${SITE.email}?subject=${subject}`;
+---
+
+<div class="form-handoff">
+  <p class="form-handoff__body" set:html={mdInline(body)} />
+  <TodoBlock text={todo} lang={lang} />
+  {
+    url ? (
+      <div class="form-handoff__action">
+        <ActionLink href={url} external lang={lang} arrow>
+          {label}
+        </ActionLink>
+        <p class="form-handoff__note small-label">{t.formOpensNewTab}</p>
+      </div>
+    ) : (
+      <div class="form-handoff__action">
+        <ActionLink href={mailto} lang={lang} arrow>
+          {label}
+        </ActionLink>
+        <TodoBlock text={t.formUrlMissing} lang={lang} />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .form-handoff {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--form-pad);
+    background: var(--alpana);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-0);
+  }
+
+  .form-handoff__body {
+    margin: 0;
+    max-width: var(--measure);
+    color: var(--ink);
+  }
+
+  .form-handoff__action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .form-handoff__note {
+    margin: 0;
+    color: var(--ink-soft);
+    letter-spacing: normal;
+    font-weight: var(--font-weight-regular);
+  }
+</style>

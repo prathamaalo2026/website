@@ -1,0 +1,66 @@
+---
+/**
+ * Sunrise bands — home hero only (docs/design-system.md §5.1).
+ * Flat horizontal bands: neel → dawn-1 → dawn-2, haldi half-disc on the horizon.
+ * The disc rises 24px over 1.2s once on first load; reduced motion → still.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={["sunrise", className]}
+  viewBox="0 0 360 280"
+  role="img"
+  aria-label=""
+  aria-hidden="true"
+  focusable="false"
+>
+  <!-- sky bands, flat colour, no gradients -->
+  <rect x="0" y="0" width="360" height="92" fill="var(--neel)"></rect>
+  <rect x="0" y="92" width="360" height="64" fill="var(--dawn-1)"></rect>
+  <rect x="0" y="156" width="360" height="76" fill="var(--dawn-2)"></rect>
+  <!-- sun disc (half, sitting on the horizon) rises once -->
+  <g class="sunrise__disc">
+    <path d="M 94 232 A 86 86 0 0 1 266 232 Z" fill="var(--haldi)"></path>
+  </g>
+  <!-- ground: white paper with a slightly uneven ink horizon line -->
+  <rect x="0" y="232" width="360" height="48" fill="var(--alpana)"></rect>
+  <path
+    d="M 0 232 C 60 231, 120 233, 180 232 S 300 231, 360 232"
+    fill="none"
+    stroke="var(--ink)"
+    stroke-width="1.6"
+    stroke-linecap="round"></path>
+</svg>
+
+<style>
+  .sunrise {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: var(--sunrise-width);
+  }
+
+  .sunrise__disc {
+    animation: sunrise-rise var(--sunrise-duration) cubic-bezier(0.22, 0.8, 0.3, 1) 1 both;
+  }
+
+  @keyframes sunrise-rise {
+    from {
+      transform: translateY(var(--sunrise-rise));
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sunrise__disc {
+      animation: none;
+      transform: none;
+    }
+  }
+</style>

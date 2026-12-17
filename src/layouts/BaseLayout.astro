@@ -1,0 +1,224 @@
+---
+/**
+ * Base layout: <head> (canonical, hreflang alternates, Open Graph, preloaded
+ * fonts), skip link, header, optional BN suggestion bar (English home only),
+ * main landmark, footer, Jonaki widget.
+ */
+import '../styles/global.css';
+import { SITE } from '../config';
+import { pagePath, ui, documentTitle, type Lang, type PageSlug } from '../i18n/ui';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Jonaki from '../components/Jonaki.astro';
+
+interface Props {
+  lang: Lang;
+  slug: PageSlug;
+  title?: string;
+  description?: string;
+  /** Full <title> override (system / 404 pages). */
+  pageTitle?: string;
+  noindex?: boolean;
+  hideToggle?: boolean;
+  toggleHref?: string;
+  toggleLang?: Lang;
+  showBnSuggestion?: boolean;
+  /** Internal style guide: skip hreflang alternates and sitemap metadata. */
+  internal?: boolean;
+}
+
+const {
+  lang,
+  slug,
+  title,
+  description,
+  pageTitle,
+  noindex = false,
+  hideToggle = false,
+  toggleHref,
+  toggleLang,
+  showBnSuggestion = false,
+  internal = false,
+} = Astro.props;
+
+const t = ui[lang];
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const docTitle = pageTitle ?? documentTitle(lang, slug, title ?? '');
+const desc = description ?? '';
+const enHref = new URL(pagePath('en', slug), SITE.url).href;
+const bnHref = new URL(pagePath('bn', slug), SITE.url).href;
+const ogLocale = lang === 'en' ? 'en_GB' : 'bn_IN';
+const ogImage = new URL(`/og/${lang === 'bn' ? 'bn' : 'en'}.png`, SITE.url).href;
+---
+
+<!doctype html>
+<html lang={t.langTag}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{docTitle}</title>
+    {desc && <meta name="description" content={desc} />}
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+    <link rel="canonical" href={canonical} />
+    {
+      !internal && !noindex && (
+        <>
+          <link rel="alternate" hreflang="en" href={enHref} />
+          <link rel="alternate" hreflang="bn" href={bnHref} />
+          <link rel="alternate" hreflang="x-default" href={enHref} />
+        </>
+      )
+    }
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={lang === 'en' ? 'Pratham Aalo' : 'প্রথম আলো'} />
+    <meta property="og:title" content={docTitle} />
+    {desc && <meta property="og:description" content={desc} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link
+      rel="preload"
+      href="/fonts/tiro-bangla-bengali-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/tiro-bangla-latin-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {
+      lang === 'bn' ? (
+        <>
+          <link
+            rel="preload"
+            href="/fonts/hind-siliguri-bengali-400.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+          <link
+            rel="preload"
+            href="/fonts/hind-siliguri-latin-600.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+          />
+        </>
+      ) : (
+        <link
+          rel="preload"
+          href="/fonts/hind-siliguri-latin-400.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+
+    <SiteHeader
+      lang={lang}
+      slug={slug}
+      hideToggle={hideToggle}
+      toggleHref={toggleHref}
+      toggleLang={toggleLang}
+    />
+
+    {
+      showBnSuggestion && (
+        <aside class="bn-suggestion" id="bn-suggestion" lang="bn" aria-label="ভাষা" hidden>
+          <div class="container bn-suggestion__inner">
+            <a href="/bn/" lang="bn" hreflang="bn" data-pa-lang-link="bn">
+              {t.bnSuggestion}
+            </a>
+          </div>
+        </aside>
+      )
+    }
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <SiteFooter lang={lang} slug={slug} />
+
+    <Jonaki lang={lang} />
+
+    <script is:inline>
+      (function () {
+        // Remember the language choice in localStorage (PLAN.md §6) — wrapped
+        // so private mode or blocked storage never breaks navigation.
+        function remember(value) {
+          try {
+            localStorage.setItem('pa-lang', value);
+          } catch (e) {
+            /* ignore */
+          }
+        }
+        document.addEventListener('click', function (ev) {
+          var el = ev.target;
+          var link = el && el.closest ? el.closest('[data-pa-lang-link]') : null;
+          if (link) remember(link.getAttribute('data-pa-lang-link'));
+        });
+
+        // English home only: if there is no stored choice and the browser asks
+        // for Bengali, show a one-line suggestion. Never auto-redirect.
+        var bar = document.getElementById('bn-suggestion');
+        if (bar) {
+          var show = false;
+          try {
+            var stored = localStorage.getItem('pa-lang');
+            var nav = (navigator.language || '').toLowerCase();
+            show = !stored && nav.indexOf('bn') === 0;
+          } catch (e) {
+            show = (navigator.language || '').toLowerCase().indexOf('bn') === 0;
+          }
+          if (show) bar.hidden = false;
+        }
+      })();
+    </script>
+
+    <style is:global>
+      .bn-suggestion {
+        background: var(--dawn-1); /* unslop-ignore: first-light band for the Bengali suggestion, from the sunrise palette */
+        color: var(--on-dawn-1);
+        border-bottom: var(--border-stitch);
+      }
+      .bn-suggestion__inner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--touch-min);
+        padding-block: var(--space-2);
+        text-align: center;
+      }
+      .bn-suggestion a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--touch-min);
+        color: var(--on-dawn-1);
+        font-family: var(--font-text);
+        font-size: var(--step-0);
+        font-weight: var(--font-weight-semibold);
+      }
+      main:focus {
+        outline: none;
+      }
+    </style>
+  </body>
+</html>

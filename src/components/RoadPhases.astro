@@ -1,0 +1,250 @@
+---
+/**
+ * RoadPhases — the four phases with path-dots between them and a "we are here"
+ * lamp on Phase 1 (docs/design-system.md §6).
+ *   full  → the /roadmap trail, vertical with dotted connectors
+ *   mini  → the home page strip, four steps with a dotted track
+ */
+import { digits, ui, type Lang } from '../i18n/ui';
+import PathDots from './motifs/PathDots.astro';
+import Lamp from './motifs/Lamp.astro';
+
+interface Phase {
+  title: string;
+  years: string;
+  text: string;
+  here?: boolean;
+}
+
+interface Props {
+  phases: Phase[];
+  variant: 'full' | 'mini';
+  lang: Lang;
+  headingId?: string;
+  /** Heading level for phase titles in the full variant. */
+  headingLevel?: 2 | 3 | 4;
+}
+
+const { phases, variant, lang, headingId, headingLevel = 2 } = Astro.props;
+const PhaseTitle = (headingLevel === 2 ? 'h2' : headingLevel === 3 ? 'h3' : 'h4') as 'h2' | 'h3' | 'h4';
+const t = ui[lang];
+---
+
+{
+  variant === 'full' ? (
+    <div class="road-phase-full">
+      <ol class="road-phase-full__list" aria-labelledby={headingId}>
+        {phases.map((phase, i) => (
+          <li class:list={['road-phase-full__item', phase.here && 'is-here']} aria-current={phase.here ? 'step' : undefined}>
+            <div class="road-phase-full__rail" aria-hidden="true">
+              <span class="road-phase-full__num">{digits(lang, i + 1)}</span>
+              {i < phases.length - 1 && (
+                <span class="road-phase-full__dots">
+                  <PathDots orientation="vertical" />
+                </span>
+              )}
+            </div>
+            <div class="road-phase-full__body">
+              <p class="road-phase-full__years small-label">{phase.years}</p>
+              <PhaseTitle class="road-phase-full__title">{phase.title}</PhaseTitle>
+              <p class="road-phase-full__text">{phase.text}</p>
+              {phase.here && (
+                <p class="road-phase-full__here">
+                  <Lamp class="road-phase-full__lamp" />
+                  <span>{t.here}</span>
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : (
+    <div class="road-phase-mini">
+      <div class="road-phase-mini__track" aria-hidden="true">
+        <PathDots orientation="horizontal" />
+      </div>
+      <ol class="road-phase-mini__list" aria-labelledby={headingId}>
+        {phases.map((phase, i) => (
+          <li class:list={['road-phase-mini__item', phase.here && 'is-here']} aria-current={phase.here ? 'step' : undefined}>
+            <span class="road-phase-mini__num" aria-hidden="true">
+              {digits(lang, i + 1)}
+            </span>
+            <span class="road-phase-mini__title">{phase.title}</span>
+            {phase.here && <span class="road-phase-mini__here">{t.here}</span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
+<style>
+  /* ---------- full (roadmap) ---------- */
+  .road-phase-full__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .road-phase-full__item {
+    display: grid;
+    grid-template-columns: var(--phase-rail-width) minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .road-phase-full__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .road-phase-full__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: var(--phase-num-size);
+    height: var(--phase-num-size);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-round);
+    background: var(--alpana);
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .is-here .road-phase-full__num {
+    border-color: var(--red-oxide);
+    background: var(--red-oxide);
+    color: var(--on-red-oxide);
+  }
+
+  .road-phase-full__dots {
+    flex: 1;
+    display: flex;
+    min-height: var(--phase-dots-min-h);
+    padding-block: var(--space-2);
+  }
+
+  .road-phase-full__body {
+    min-width: 0;
+    padding-bottom: var(--space-7);
+  }
+
+  .road-phase-full__item:last-child .road-phase-full__body {
+    padding-bottom: 0;
+  }
+
+  .road-phase-full__years {
+    display: block;
+    margin-bottom: var(--space-1);
+    color: var(--ink-soft);
+  }
+
+  .road-phase-full__title {
+    font-size: var(--step-2);
+  }
+
+  .road-phase-full__text {
+    margin-top: var(--space-2);
+    max-width: var(--measure);
+    color: var(--ink);
+  }
+
+  .road-phase-full__here {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+    background: var(--mati); /* unslop-ignore: mud-wall band marking the current phase, sampled from sun-dried mud walls */
+    border-left: var(--border-accent);
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    color: var(--ink);
+  }
+
+  .road-phase-full__lamp {
+    width: var(--lamp-size-sm);
+    height: auto;
+  }
+
+  /* ---------- mini (home) ---------- */
+  .road-phase-mini {
+    position: relative;
+    padding-top: var(--space-2);
+  }
+
+  .road-phase-mini__track {
+    position: absolute;
+    top: calc(var(--space-2) + var(--phase-num-size) / 2 - var(--phase-track-h) / 2);
+    left: calc(var(--phase-num-size) / 2);
+    right: calc(var(--phase-num-size) / 2);
+    height: var(--phase-track-h);
+    color: var(--red-oxide);
+    pointer-events: none;
+  }
+
+  .road-phase-mini__track :global(svg) {
+    height: 100%;
+  }
+
+  .road-phase-mini__list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .road-phase-mini__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .road-phase-mini__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--phase-num-size);
+    height: var(--phase-num-size);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-round);
+    background: var(--alpana);
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .road-phase-mini__item.is-here .road-phase-mini__num {
+    border-color: var(--red-oxide);
+    background: var(--red-oxide);
+    color: var(--on-red-oxide);
+  }
+
+  .road-phase-mini__title {
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+  }
+
+  .road-phase-mini__item.is-here .road-phase-mini__title {
+    color: var(--red-oxide);
+  }
+
+  .road-phase-mini__here {
+    font-size: var(--step--1);
+    line-height: var(--leading-heading);
+    color: var(--red-oxide);
+    font-weight: var(--font-weight-semibold);
+  }
+</style>

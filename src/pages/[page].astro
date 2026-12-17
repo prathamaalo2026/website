@@ -1,0 +1,12 @@
+---
+import { PAGES_WITHOUT_HOME, type PageSlug } from '../i18n/ui';
+import PageView from '../layouts/PageView.astro';
+
+export function getStaticPaths() {
+  return PAGES_WITHOUT_HOME.map((page) => ({ params: { page } }));
+}
+
+const page = Astro.params.page as PageSlug;
+---
+
+<PageView lang="en" slug={page} />

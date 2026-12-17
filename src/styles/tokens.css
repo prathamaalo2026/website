@@ -1,0 +1,238 @@
+/*
+ * Pratham Aalo — design tokens
+ * Direction: "Dawn on mud walls" (docs/design-system.md).
+ * Every colour, size, radius, border and shadow used anywhere else on the site
+ * comes from this file. If a value can't name the principle it serves, it does
+ * not belong here.
+ */
+
+:root {
+  /* ------------------------------------------------------------------
+   * Colour — sampled from materials in Bengal, never from a UI kit (§2)
+   * ------------------------------------------------------------------ */
+  --ink: #1f1a17;            /* lamp soot / kajal      · body, headings      */
+  --ink-soft: #4a413b;       /* old ink on newsprint   · secondary, caption  */
+  --alpana: #ffffff;         /* rice-paste alpana      · the page itself     */
+  --red-oxide: #7a2e22;      /* polished red-oxide floor · primary actions   */
+  --neel: #24346a;           /* Bengal indigo          · footer, sky, accents */
+  --haldi: #e3a224;          /* turmeric               · sun, focus ring     */
+  --haldi-deep: #8a5a00;     /* dried turmeric root    · warm small labels   */
+  --mati: #f3e9dd;           /* unslop-ignore: mud-wall band, sampled from sun-dried mud walls, not a default cream */
+  --moss: #3f5f2e;           /* pond-side kolmi leaves · "decided", success  */
+  --dawn-1: #f7d9a8;         /* first light            · sunrise illustration */
+  --dawn-2: #f0a65e;         /* sun at the horizon     · sunrise illustration */
+  --line: #d9cfc4;           /* chalk on slate         · hairlines, stitches */
+
+  /* Text/icon pairs on filled surfaces (contrast-checked in /system) */
+  --on-red-oxide: #ffffff;
+  --on-neel: #ffffff;
+  --on-haldi: #1f1a17;
+  --on-dawn-1: #1f1a17;
+  --on-mati: #1f1a17;
+  --link-on-neel: #ffffff;
+
+  /* Translucent ink for hand-drawn strokes (alpana border on white) */
+  --ink-stroke-soft: color-mix(in srgb, var(--ink) 22%, transparent);
+  --ink-stroke-faint: color-mix(in srgb, var(--ink) 12%, transparent);
+  --alpana-stroke-soft: color-mix(in srgb, var(--alpana) 60%, transparent);
+
+  /* ------------------------------------------------------------------
+   * Type families (§3) — self-hosted in public/fonts, see fonts.css
+   * ------------------------------------------------------------------ */
+  --font-display: "Tiro Bangla", "Noto Serif Bengali", Georgia, "Times New Roman", serif;
+  --font-text: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --tracking-wordmark: 0.02em;
+  --tracking-label: 0.04em;
+
+  /* Type scale — English base, Bengali +6 % on display sizes (§3) */
+  --step-5: clamp(2.6rem, 6vw, 4.2rem);  /* home hero name only */
+  --step-4: clamp(2rem, 4vw, 3rem);      /* page titles */
+  --step-3: 1.75rem;                     /* section heads */
+  --step-2: 1.35rem;                     /* sub heads, lead paragraph */
+  --step-1: 1.125rem;                    /* body (18px) */
+  --step-0: 1rem;                        /* UI, captions */
+  --step--1: 0.875rem;                   /* small labels, marginal notes */
+
+  --leading-heading: 1.2;
+  --leading-body: 1.6;
+  --leading-tight: 1.1;
+  --measure: 62ch;
+  --measure-bn: 52ch;
+  --underline-offset: 0.18em;
+  --underline-thickness: 0.08em;
+  --underline-thickness-hover: 0.14em;
+
+  /* ------------------------------------------------------------------
+   * Space — rem scale (§4)
+   * ------------------------------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* ------------------------------------------------------------------
+   * Shape — printed paper has square corners (§4)
+   * ------------------------------------------------------------------ */
+  --radius-0: 0;
+  --radius-1: 4px;           /* inputs, buttons */
+  --radius-round: 50%;       /* only the sun and the lamp */
+
+  --border-hairline: 1px;
+  --border-ink: 1.5px;
+  --border-stitch: var(--border-hairline) dashed var(--line);
+  --border-accent: 3px solid var(--red-oxide);
+  --border-accent-haldi: 3px solid var(--haldi-deep);
+  --border-accent-width: 3px;
+  --shadow: none;            /* depth comes from colour bands and borders (§4) */
+  --shadow-focus: inset 0 0 0 var(--focus-inner-width) var(--ink);
+  --shadow-focus-on-dark: inset 0 0 0 var(--focus-inner-width) var(--alpana);
+
+  /* ------------------------------------------------------------------
+   * Focus ring — 3px haldi outline + 2px ink inner outline (§2)
+   * ------------------------------------------------------------------ */
+  --focus-width: 3px;
+  --focus-inner-width: 2px;
+  --focus-offset: 2px;
+
+  /* ------------------------------------------------------------------
+   * Layout — 12 columns, content in cols 2–8, marginalia in 9–11 (§4)
+   * ------------------------------------------------------------------ */
+  --page-max: 78rem;
+  --gutter: var(--space-5);
+  --gutter-lg: var(--space-7);
+  --grid-cols: 12;
+  --grid-gap: var(--space-5);
+  --col-main: 2 / span 7;
+  --col-title: 1 / span 9;
+  --col-margin: 9 / span 3;
+  --col-full: 1 / -1;
+  --section-gap: clamp(3rem, 7vw, 6rem);
+  --section-gap-small: var(--space-7);
+  --stack-xs: var(--space-1);
+  --stack-sm: var(--space-2);
+  --stack-md: var(--space-4);
+  --stack-lg: var(--space-6);
+  --stack-xl: var(--space-8);
+
+  /* Interactive targets — WCAG 2.2 AA, touch ≥ 44px */
+  --touch-min: 44px;
+  --button-min-h: 48px;
+  --input-min-h: 52px;
+  --header-bar-min-h: 4.5rem;
+  --content-max: 46rem;
+
+  /* Header / footer */
+  --header-z: 20;
+  --footer-pad-block: var(--space-8);
+  --footer-rule-height: 18px;
+  --wordmark-bn-size: 1.65rem;
+  --wordmark-sub-size: var(--step--1);
+  --nav-gap: var(--space-5);
+  --lang-toggle-pad-x: var(--space-3);
+  --lang-toggle-pad-y: var(--space-2);
+
+  /* Motifs */
+  --sunrise-width: 21rem;
+  --sunrise-rise: 24px;
+  --sunrise-duration: 1.2s;
+  --alpana-height: 26px;
+  --lamp-size: 2.25rem;
+  --lamp-size-sm: 1.75rem;
+  --lamp-size-lg: 8rem;
+  --path-dot-size: 14px;
+  --door-icon-size: 3.25rem;
+  --door-go-size: 1.5rem;
+
+  /* Cards / blocks */
+  --card-pad: var(--space-5);
+  --card-pad-lg: var(--space-6);
+  --principle-num-width: 3.25rem;
+  --phase-gap: var(--space-5);
+  --phase-rail-width: 3rem;
+  --phase-num-size: 2.5rem;
+  --phase-dots-min-h: 3.5rem;
+  --phase-track-h: 20px;
+  --decision-mark-size: 1.75rem;
+  --person-row-pad: var(--space-4);
+  --open-question-pad: var(--space-5);
+  --model-borrow-cols: 2;
+  --callout-pad: var(--space-5);
+  --form-pad: var(--space-5);
+
+  /* Jonaki widget */
+  --jonaki-z: 60;
+  --jonaki-overlay-z: 70;
+  --jonaki-launch-h: 48px;
+  --jonaki-launch-shadow: none;
+  --jonaki-launch-offset: var(--space-5);
+  --jonaki-panel-width: 24rem;
+  --jonaki-panel-height: min(38rem, calc(100dvh - var(--space-10)));
+  --jonaki-panel-pad: var(--space-4);
+  --jonaki-gap: var(--space-3);
+  --jonaki-radius: var(--radius-1);
+  --jonaki-msg-max: 92%;
+  --jonaki-flame-duration: 0.9s;
+
+  /* Tables in /system */
+  --swatch-size: 3.5rem;
+}
+
+/* ------------------------------------------------------------------
+ * Bengali — never second-class: same layout, same or larger size (§3)
+ * ------------------------------------------------------------------ */
+:lang(bn) {
+  --step-5: clamp(2.76rem, 6.36vw, 4.45rem);
+  --step-4: clamp(2.12rem, 4.24vw, 3.18rem);
+  --step-3: 1.85rem;
+  --step-2: 1.45rem;
+  --step-1: 1.2rem;
+  --step-0: 1.05rem;
+  --step--1: 0.92rem;
+  --leading-heading: 1.35;
+  --leading-body: 1.75;
+  --leading-tight: 1.25;
+  --measure: 52ch;
+  font-feature-settings: normal;
+  letter-spacing: normal;
+}
+
+/* ------------------------------------------------------------------
+ * Mobile layout tokens
+ * ------------------------------------------------------------------ */
+@media (max-width: 56rem) {
+  :root {
+    --col-main: 1 / -1;
+    --col-title: 1 / -1;
+    --col-margin: 1 / -1;
+    --grid-gap: var(--space-4);
+    --section-gap: var(--space-8);
+    --wordmark-bn-size: 1.45rem;
+    --sunrise-width: 100%;
+    --jonaki-panel-width: 100%;
+    --phase-gap: var(--space-4);
+  }
+}
+
+@media (min-width: 60rem) {
+  :root {
+    --gutter: var(--gutter-lg);
+  }
+}
+
+@media (max-width: 30rem) {
+  :root {
+    --gutter: var(--space-4);
+    --card-pad: var(--space-4);
+    --card-pad-lg: var(--space-5);
+    --open-question-pad: var(--space-4);
+  }
+}

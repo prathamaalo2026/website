@@ -1,0 +1,161 @@
+---
+/**
+ * Site footer: indigo band under the gamchha check rule (docs/design-system.md §6).
+ * Email, footer nav (learning-from, people, contact, privacy), "last updated" date,
+ * and the honest status line: not yet registered, no money.
+ */
+import { FOOTER_PAGES, pagePath, ui, formatDate, type Lang, type PageSlug } from '../i18n/ui';
+import { SITE } from '../config';
+import GamchhaRule from './motifs/GamchhaRule.astro';
+
+interface Props {
+  lang: Lang;
+  slug?: PageSlug;
+}
+
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated));
+---
+
+<div class="site-footer__rule">
+  <GamchhaRule />
+</div>
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <p class="site-footer__wordmark">
+        <span class="site-footer__bn" lang="bn">প্রথম আলো</span>
+        <span class="site-footer__sub" lang="en">Pratham Aalo · Dawn</span>
+      </p>
+      <p class="site-footer__tagline">{t.footer.tagline}</p>
+    </div>
+
+    <div class="site-footer__col">
+      <p class="site-footer__email">
+        <a href={`mailto:${SITE.email}`}>{t.footer.email}</a>
+      </p>
+      <p class="site-footer__status">{t.footer.status}</p>
+    </div>
+
+    <nav class="site-footer__col" aria-label={t.footerNav}>
+      <ul class="site-footer__nav">
+        {
+          FOOTER_PAGES.map((p) => (
+            <li>
+              <a href={pagePath(lang, p)} aria-current={p === slug ? 'page' : undefined}>
+                {t.pageNames[p]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="site-footer__updated">{updated}</p>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer__rule {
+    line-height: 0;
+    background: var(--alpana);
+  }
+
+  .site-footer {
+    background: var(--neel);
+    color: var(--on-neel);
+    padding-block: var(--footer-pad-block);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .site-footer__brand,
+  .site-footer__col {
+    min-width: 0;
+  }
+
+  .site-footer__wordmark {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 var(--space-2);
+    line-height: var(--leading-tight);
+  }
+
+  .site-footer__bn {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    color: var(--on-neel);
+  }
+
+  .site-footer__sub {
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wordmark);
+    color: var(--on-neel);
+  }
+
+  .site-footer__tagline,
+  .site-footer__status,
+  .site-footer__updated {
+    margin: 0;
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    color: var(--on-neel);
+  }
+
+  .site-footer__email {
+    margin: 0 0 var(--space-3);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-body);
+  }
+
+  .site-footer__status {
+    max-width: var(--measure);
+  }
+
+  .site-footer__nav {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    margin: 0 0 var(--space-4);
+  }
+
+  /* White on indigo: 11.8:1; the red-oxide link colour from `a` would fail here. */
+  .site-footer__nav a,
+  .site-footer__email a {
+    color: var(--link-on-neel);
+    font-weight: var(--font-weight-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
+  }
+
+  .site-footer__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+
+  .site-footer :focus-visible {
+    box-shadow: var(--shadow-focus-on-dark);
+  }
+
+  .site-footer a:hover {
+    background: var(--alpana);
+    color: var(--neel);
+    text-decoration: none;
+  }
+
+  @media (min-width: 56rem) {
+    .site-footer__inner {
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: var(--space-7);
+      align-items: start;
+    }
+  }
+</style>

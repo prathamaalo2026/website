@@ -1,0 +1,109 @@
+---
+/**
+ * One entry on the internal /system style guide: component name, the principle
+ * it serves, do/don't notes, and side-by-side EN + BN renderings.
+ */
+interface Props {
+  name: string;
+  principle: string;
+  dos: string;
+  donts: string;
+}
+const { name, principle, dos, donts } = Astro.props;
+---
+
+<article class="sys-entry" id={`cmp-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+  <header class="sys-entry__head">
+    <h3 class="sys-entry__name"><code>{name}</code></h3>
+    <p class="sys-entry__principle"><span class="small-label">Principle</span> {principle}</p>
+    <dl class="sys-entry__notes">
+      <div>
+        <dt>Do</dt>
+        <dd>{dos}</dd>
+      </div>
+      <div>
+        <dt>Don't</dt>
+        <dd>{donts}</dd>
+      </div>
+    </dl>
+  </header>
+  <div class="sys-pair">
+    <div class="sys-sample" lang="en">
+      <p class="small-label">English</p>
+      <slot name="en" />
+    </div>
+    <div class="sys-sample" lang="bn">
+      <p class="small-label">বাংলা</p>
+      <slot name="bn" />
+    </div>
+  </div>
+</article>
+
+<style>
+  .sys-entry {
+    padding-block: var(--space-6);
+    border-top: var(--border-stitch);
+  }
+
+  .sys-entry__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .sys-entry__name {
+    font-family: var(--font-text);
+    font-size: var(--step-2);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .sys-entry__name code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  .sys-entry__principle {
+    max-width: var(--measure);
+  }
+
+  .sys-entry__notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-3) var(--space-5);
+    margin: 0;
+    font-size: var(--step-0);
+    color: var(--ink-soft);
+  }
+
+  .sys-entry__notes dt {
+    font-weight: var(--font-weight-semibold);
+    color: var(--ink);
+  }
+
+  .sys-entry__notes dd {
+    margin: 0;
+  }
+
+  .sys-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 56rem) {
+    .sys-pair {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--grid-gap);
+      align-items: start;
+    }
+  }
+
+  .sys-sample {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--border-stitch);
+  }
+</style>

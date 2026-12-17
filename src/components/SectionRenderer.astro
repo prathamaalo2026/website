@@ -1,0 +1,578 @@
+---
+/**
+ * Renders one content section (src/content/pages/{lang}/*.yaml) with the design
+ * system's components. Section ids are shared between languages and become the
+ * anchor (#id) Jonaki cites.
+ */
+import { ui, digits, type Lang, type PageSlug } from '../i18n/ui';
+import { mdInline } from '../lib/markdown';
+import type { Section } from '../lib/content';
+import PrincipleList from './PrincipleList.astro';
+import RoadPhases from './RoadPhases.astro';
+import DecisionList from './DecisionList.astro';
+import OpenQuestion from './OpenQuestion.astro';
+import ModelCard from './ModelCard.astro';
+import PersonRow from './PersonRow.astro';
+import FormHandoff from './FormHandoff.astro';
+import Door from './Door.astro';
+import Prose from './Prose.astro';
+import TodoBlock from './TodoBlock.astro';
+
+interface Props {
+  section: Section;
+  lang: Lang;
+  slug: PageSlug;
+  /** Phases for the home page's `phases-mini` strip. */
+  phases?: { title: string; years: string; text: string; here?: boolean }[];
+}
+
+const { section, lang, phases = [] } = Astro.props;
+const t = ui[lang];
+const titleId = `${section.id}-title`;
+const s = section;
+
+// Compile-time exhaustiveness check: adding a new `kind` to Section without
+// rendering it here makes `astro check` fail.
+type HandledKind =
+  | 'phases-mini'
+  | 'doors'
+  | 'story'
+  | 'belief'
+  | 'principles'
+  | 'bullets'
+  | 'prose'
+  | 'hands'
+  | 'openQuestions'
+  | 'model'
+  | 'phases'
+  | 'decisions'
+  | 'roles'
+  | 'formHandoff'
+  | 'callout'
+  | 'criteria'
+  | 'people';
+const _exhaustive: Section['kind'] extends HandledKind
+  ? HandledKind extends Section['kind']
+    ? true
+    : never
+  : never = true;
+void _exhaustive;
+---
+
+{
+  s.kind === 'doors' ? (
+    <section class="page-section page-section--doors" id={s.id} aria-label={t.primaryNav}>
+      <div class="container">
+        <div class="doors">
+          {s.items.map((item) => (
+            <Door
+              href={`${lang === 'bn' ? '/bn' : ''}/${item.to}`}
+              title={item.title}
+              text={item.text}
+              shape={item.shape}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'phases-mini' ? (
+    <section class="page-section" id={s.id} aria-labelledby={titleId}>
+      <div class="container grid">
+        <div class="col-title">
+          <h2 class="section-title" id={titleId}>{s.heading}</h2>
+        </div>
+        <div class="col-main section-body">
+          <p class="section-lead">{s.body}</p>
+          <RoadPhases phases={phases} variant="mini" lang={lang} headingId={titleId} />
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'story' ? (
+    <section class="page-section" id={s.id} aria-labelledby={titleId}>
+      <div class="container grid">
+        <div class="col-title">
+          <h2 class="section-title" id={titleId}>{s.heading}</h2>
+        </div>
+        <div class="col-main section-body">
+          <Prose>
+            {s.paragraphs.map((p) => (
+              <p set:html={mdInline(p)} />
+            ))}
+          </Prose>
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'belief' ? (
+    <section class="page-section" id={s.id} aria-labelledby={titleId}>
+      <div class="container grid">
+        <div class="col-title">
+          <h2 class="section-title" id={titleId}>{s.heading}</h2>
+        </div>
+        <div class="col-main section-body">
+          <figure class="belief">
+            <blockquote class="belief__quote">
+              <p>{s.quote}</p>
+            </blockquote>
+          </figure>
+          <Prose>
+            <p set:html={mdInline(s.body)} />
+          </Prose>
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'principles' ? (
+    <section class="page-section" id={s.id} aria-labelledby={titleId}>
+      <div class="container grid">
+        <div class="col-title">
+          <h2 class="section-title" id={titleId}>{s.heading}</h2>
+        </div>
+        <div class="col-wide section-body">
+          <PrincipleList items={s.items} lang={lang} />
+          <p class="principles-closing">{s.closing}</p>
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'bullets' ? (
+    <section class="page-section" id={s.id} aria-labelledby={titleId}>
+      <div class="container grid">
+        <div class="col-title">
+          <h2 class="section-title" id={titleId}>{s.heading}</h2>
+        </div>
+        <div class="col-main section-body">
+          <ul class="bullets">
+            {s.items.map((item) => (
+              <li set:html={mdInline(item)} />
+            ))}
+          </ul>
+          <TodoBlock text={s.todo} lang={lang} />
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'prose' ? (
+    <section class="page-section page-section--prose" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
+      <div class="container grid">
+        {s.heading && (
+          <div class="col-title">
+            <h2 class="section-title" id={titleId}>{s.heading}</h2>
+          </div>
+        )}
+        <div class:list={['col-main', 'section-body', !s.heading && 'col-start-main']}>
+          <Prose>
+            <p set:html={mdInline(s.body)} />
+          </Prose>
+          <TodoBlock text={s.todo} lang={lang} />
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'hands' ? (
+    <section class="page-section" id={s.id} aria-labelledby={titleId}>
+      <div class="container grid">
+        <div class="col-title">
+          <h2 class="section-title" id={titleId}>{s.heading}</h2>
+        </div>
+        <div class="col-main section-body">
+          <ol class="hands">
+            {s.items.map((item, i) => (
+              <li class="hands__item">
+                <span class="hands__num" aria-hidden="true">
+                  {digits(lang, i + 1)}
+                </span>
+                <div class="hands__body">
+                  <p class="hands__lead">{item.lead}</p>
+                  <p class="hands__text" set:html={mdInline(item.text)} />
+                </div>
+              </li>
+            ))}
+          </ol>
+          <TodoBlock text={s.todo} lang={lang} />
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'openQuestions' ? (
+    <section class="page-section" id={s.id} aria-labelledby={titleId}>
+      <div class="container grid">
+        <div class="col-title">
+          <h2 class="section-title" id={titleId}>{s.heading}</h2>
+        </div>
+        <div class="col-main section-body">
+          <ul class="open-questions">
+            {s.items.map((item) => (
+              <li>
+                <OpenQuestion question={item} lang={lang} />
+              </li>
+            ))}
+          </ul>
+          <TodoBlock text={s.todo} lang={lang} />
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'model' ? (
+    <section class="page-section page-section--model" id={s.id} aria-labelledby={titleId}>
+      <div class="container">
+        <ModelCard
+          name={s.name}
+          meta={s.meta}
+          body={s.body}
+          borrow={s.borrow}
+          different={s.different}
+          source={s.source}
+          todo={s.todo}
+          lang={lang}
+          headingId={titleId}
+        />
+      </div>
+    </section>
+  ) : s.kind === 'phases' ? (
+    <section class="page-section" id={s.id}>
+      <div class="container grid">
+        <div class="col-title section-body">
+          <RoadPhases phases={s.items} variant="full" lang={lang} />
+          <p class="guiding-line">{s.guidingLine}</p>
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'decisions' ? (
+    <section class="page-section" id={s.id}>
+      <div class="container">
+        <DecisionList decided={s.decided} deciding={s.deciding} lang={lang} />
+      </div>
+    </section>
+  ) : s.kind === 'roles' ? (
+    <section class="page-section" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
+      <div class="container grid">
+        {s.heading && (
+          <div class="col-title">
+            <h2 class="section-title" id={titleId}>{s.heading}</h2>
+          </div>
+        )}
+        <div class="col-title section-body">
+          <ul class="roles">
+            {s.items.map((item) => (
+              <li class="role">
+                <div class="role__head">
+                  {s.heading ? (
+                    <h3 class="role__title">{item.title}</h3>
+                  ) : (
+                    <h2 class="role__title">{item.title}</h2>
+                  )}
+                  {item.note && <span class="role__note">{item.note}</span>}
+                </div>
+                <p class="role__text" set:html={mdInline(item.text)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'formHandoff' ? (
+    <section class="page-section" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
+      <div class="container grid">
+        {s.heading && (
+          <div class="col-title">
+            <h2 class="section-title" id={titleId}>{s.heading}</h2>
+          </div>
+        )}
+        <div class="col-main section-body">
+          <FormHandoff body={s.body} form={s.form} todo={s.todo} lang={lang} />
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'callout' ? (
+    <section class="page-section page-section--tight" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
+      <div class="container grid">
+        <div class="col-main col-start-main">
+          {s.heading && (
+            <h2 class="section-title" id={titleId}>{s.heading}</h2>
+          )}
+          <p class="callout">
+            <span class="callout__mark" aria-hidden="true">—</span>
+            <span set:html={mdInline(s.body)} />
+          </p>
+          <TodoBlock text={s.todo} lang={lang} />
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'criteria' ? (
+    <section class="page-section" id={s.id} aria-labelledby={titleId}>
+      <div class="container grid">
+        <div class="col-title">
+          <h2 class="section-title" id={titleId}>{s.heading}</h2>
+        </div>
+        <div class="col-main section-body">
+          <ul class="bullets">
+            {s.items
+              .filter((item) => item.text)
+              .map((item) => (
+                <li set:html={mdInline(item.text!)} />
+              ))}
+          </ul>
+          <TodoBlock text={s.todo} lang={lang} />
+          {s.items.map((item) => (
+            <TodoBlock text={item.todo} lang={lang} />
+          ))}
+        </div>
+      </div>
+    </section>
+  ) : s.kind === 'people' ? (
+    <section class="page-section" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
+      <div class="container grid">
+        {s.heading && (
+          <div class="col-title">
+            <h2 class="section-title" id={titleId}>{s.heading}</h2>
+          </div>
+        )}
+        <div class="col-full section-body">
+          <TodoBlock text={s.todo} lang={lang} />
+          <div class="people">
+            {s.items.map((person) => (
+              <PersonRow
+                name={person.name}
+                city={person.city}
+                cityTodo={person.cityTodo}
+                doing={person.doing}
+                doingTodo={person.doingTodo}
+                todo={person.todo}
+                lang={lang}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  ) : null
+}
+
+<style>
+  .page-section {
+    padding-block: var(--section-gap-small);
+  }
+
+  .page-section--tight {
+    padding-block: var(--space-6);
+  }
+
+  .page-section--doors {
+    padding-block: var(--space-7) var(--section-gap);
+  }
+
+  .section-title {
+    font-size: var(--step-3);
+  }
+
+  .section-body {
+    margin-top: var(--space-4);
+  }
+
+  .section-lead {
+    max-width: var(--measure);
+    font-size: var(--step-2);
+    line-height: var(--leading-body);
+    margin-bottom: var(--space-6);
+  }
+
+  .col-wide {
+    grid-column: 1 / span 10;
+    min-width: 0;
+  }
+
+  .col-start-main {
+    grid-column: 2 / span 7;
+  }
+
+  .belief {
+    margin: 0 0 var(--space-5);
+    padding-left: var(--space-5);
+    border-left: var(--border-accent);
+  }
+
+  .belief__quote {
+    margin: 0;
+  }
+
+  .belief__quote p {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+    max-width: var(--measure);
+    text-wrap: balance;
+  }
+
+  .principles-closing {
+    margin-top: var(--space-6);
+    max-width: var(--measure);
+    font-size: var(--step-2);
+    line-height: var(--leading-body);
+    color: var(--ink);
+  }
+
+  .bullets {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--measure);
+  }
+
+  .bullets li {
+    position: relative;
+    padding-left: var(--space-5);
+    padding-block: var(--space-2);
+  }
+
+  .bullets li + li {
+    margin-top: var(--space-1);
+  }
+
+  .bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    top: var(--space-2);
+    color: var(--red-oxide);
+  }
+
+  .hands {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: var(--border-stitch);
+  }
+
+  .hands__item {
+    display: grid;
+    grid-template-columns: var(--principle-num-width) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-bottom: var(--border-stitch);
+  }
+
+  .hands__num {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+    color: var(--red-oxide);
+  }
+
+  .hands__lead {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+  }
+
+  .hands__text {
+    margin-top: var(--space-2);
+    max-width: var(--measure);
+    color: var(--ink);
+  }
+
+  .open-questions {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    max-width: var(--content-max);
+  }
+
+  .guiding-line {
+    margin: var(--space-6) 0 0;
+    max-width: var(--measure);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+  }
+
+  .roles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--content-max);
+  }
+
+  .role {
+    padding-block: var(--space-4);
+    border-top: var(--border-stitch);
+  }
+
+  .role:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .role__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .role__title {
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+  }
+
+  .role__note {
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    color: var(--haldi-deep);
+  }
+
+  .role__text {
+    margin-top: var(--space-2);
+    max-width: var(--measure);
+    color: var(--ink);
+  }
+
+  .callout {
+    display: flex;
+    gap: var(--space-3);
+    margin: var(--space-4) 0 0;
+    max-width: var(--measure);
+    font-size: var(--step-2);
+    line-height: var(--leading-body);
+    color: var(--ink);
+  }
+
+  .callout__mark {
+    flex: none;
+    color: var(--red-oxide);
+  }
+
+  .doors {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 56rem) {
+    .doors {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--grid-gap);
+      align-items: stretch;
+    }
+
+    .doors > :global(.door) {
+      height: 100%;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .col-wide,
+    .col-start-main {
+      grid-column: 1 / -1;
+    }
+
+    .section-body {
+      margin-top: var(--space-3);
+    }
+
+    .page-section {
+      padding-block: var(--space-6);
+    }
+  }
+</style>

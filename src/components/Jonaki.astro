@@ -1,0 +1,505 @@
+---
+/**
+ * Jonaki (জোনাকি) — the site's question-answering lamp (docs/chatbot-jonaki.md §7).
+ * Markup is static so the page works without JS. The widget module is loaded
+ * only on launcher click or 5 s after page load (see loader script below).
+ * UI strings follow the page language.
+ */
+import { ui, type Lang } from '../i18n/ui';
+import Lamp from './motifs/Lamp.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].jonaki;
+const config = JSON.stringify({
+  lang,
+  replies: {
+    tooLong: t.tooLong,
+    networkError: t.networkError,
+    thinking: t.thinking,
+    from: t.from,
+    you: t.you,
+    assistantName: t.assistantName,
+  },
+});
+---
+
+<div class="jonaki" id="jonaki" data-jonaki data-jonaki-config={config}>
+  <button
+    type="button"
+    class="jonaki__launcher"
+    id="jonaki-launcher"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="jonaki-panel"
+    data-jonaki-launcher
+  >
+    <Lamp class="jonaki__launcher-lamp" />
+    <span class="jonaki__launcher-label">{t.launcher}</span>
+  </button>
+
+  <div
+    class="jonaki__panel"
+    id="jonaki-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="jonaki-title"
+    data-jonaki-panel
+    hidden
+  >
+    <div class="jonaki__header">
+      <div class="jonaki__heading">
+        <h2 class="jonaki__title" id="jonaki-title">{t.dialogTitle}</h2>
+        <p class="jonaki__disclaimer">{t.disclaimer}</p>
+      </div>
+      <button type="button" class="jonaki__close" data-jonaki-close aria-label={t.close}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6.2 C 10 10.2, 14 14.2, 18.2 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M18.2 5.8 C 14 10, 10 14, 5.8 18.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div
+      class="jonaki__log"
+      role="log"
+      aria-live="polite"
+      aria-relevant="additions text"
+      aria-label={t.dialogTitle}
+      tabindex="0"
+      data-jonaki-log
+    >
+    </div>
+
+    <div class="jonaki__suggestions" data-jonaki-suggestions>
+      <p class="jonaki__suggest-label" id="jonaki-suggest-label">{t.suggestionsLabel}</p>
+      <div class="jonaki__chips" role="group" aria-labelledby="jonaki-suggest-label">
+        {
+          t.suggested.map((question) => (
+            <button type="button" class="jonaki__chip" data-jonaki-suggest={question}>
+              {question}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <form class="jonaki__form" data-jonaki-form novalidate>
+      <label class="visually-hidden" for="jonaki-input">{t.inputLabel}</label>
+      <textarea
+        class="jonaki__input"
+        id="jonaki-input"
+        name="message"
+        rows="2"
+        inputmode="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder={t.placeholder}
+        data-jonaki-input></textarea>
+      <div class="jonaki__form-row">
+        <span class="jonaki__counter" data-jonaki-counter aria-live="off">0/600</span>
+        <button class="btn btn--primary jonaki__send" type="submit" data-jonaki-send>
+          {t.send}
+        </button>
+      </div>
+      <p class="jonaki__privacy">{t.privacyNote}</p>
+      <p class="jonaki__error" data-jonaki-error role="alert" hidden></p>
+    </form>
+  </div>
+
+  <template data-jonaki-thinking-template>
+    <div class="jonaki__msg jonaki__msg--thinking">
+      <span class="jonaki__flame" aria-hidden="true"></span>
+      <p class="jonaki__text">{t.thinking}</p>
+    </div>
+  </template>
+</div>
+
+<style is:global>
+  /* Log rows are created by src/scripts/jonaki-widget.ts at runtime, so these
+     rules are global (Astro scoped hashes only cover server-rendered nodes). */
+  .jonaki__msg {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    max-width: var(--jonaki-msg-max);
+  }
+
+  .jonaki__msg--user {
+    align-self: flex-end;
+    align-items: flex-end;
+    padding-inline-end: var(--space-3);
+    border-inline-end: var(--border-accent);
+  }
+
+  .jonaki__who {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-tight);
+    color: var(--ink-soft);
+  }
+
+  .jonaki__text {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: var(--step-1);
+    line-height: var(--leading-body);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .jonaki__msg--notice {
+    padding: var(--space-2) var(--space-3);
+    border-block: var(--border-stitch);
+    color: var(--ink-soft);
+  }
+
+  .jonaki__msg--notice .jonaki__text {
+    font-size: var(--step-0);
+  }
+
+  .jonaki__msg--thinking {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .jonaki__flame {
+    flex: none;
+    width: var(--space-3);
+    height: var(--space-4);
+    background: var(--haldi);
+    border-radius: var(--radius-round);
+    transform-origin: 50% 100%;
+    animation: jonaki-flicker var(--jonaki-flame-duration) ease-in-out infinite alternate;
+  }
+
+  @keyframes jonaki-flicker {
+    from {
+      transform: scale(0.92) rotate(-2deg);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(1.05) rotate(2deg);
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .jonaki__flame {
+      animation: none;
+    }
+  }
+
+  .jonaki__sources {
+    margin: 0;
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    line-height: var(--leading-body);
+    color: var(--ink-soft);
+  }
+
+  .jonaki__sources a {
+    color: var(--red-oxide);
+    text-decoration-thickness: var(--underline-thickness);
+    text-underline-offset: var(--underline-offset);
+  }
+
+  .jonaki__sources a:hover {
+    text-decoration-thickness: var(--underline-thickness-hover);
+  }
+</style>
+
+<style>
+  .jonaki {
+    position: fixed;
+    right: var(--jonaki-launch-offset);
+    bottom: var(--jonaki-launch-offset);
+    z-index: var(--jonaki-z);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--jonaki-gap);
+  }
+
+  .jonaki__launcher {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--jonaki-launch-h);
+    padding: 0 var(--space-4) 0 var(--space-3);
+    background: var(--alpana);
+    color: var(--ink);
+    border: var(--border-ink) solid var(--red-oxide);
+    border-radius: var(--radius-1);
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--jonaki-launch-shadow);
+  }
+
+  .jonaki__launcher:hover {
+    background: var(--red-oxide);
+    color: var(--on-red-oxide);
+  }
+
+  .jonaki__launcher[aria-expanded='true'] {
+    display: none;
+  }
+
+  .jonaki__launcher-lamp {
+    width: var(--lamp-size-sm);
+    height: auto;
+  }
+
+  .jonaki__panel {
+    display: flex;
+    flex-direction: column;
+    width: var(--jonaki-panel-width);
+    max-width: calc(100vw - var(--jonaki-launch-offset) * 2);
+    height: var(--jonaki-panel-height);
+    background: var(--alpana);
+    color: var(--ink);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--jonaki-radius);
+    overflow: hidden;
+  }
+
+  .jonaki__panel[hidden] {
+    display: none;
+  }
+
+  .jonaki__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--jonaki-panel-pad);
+    border-bottom: var(--border-stitch);
+  }
+
+  .jonaki__heading {
+    min-width: 0;
+  }
+
+  .jonaki__title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+  }
+
+  .jonaki__disclaimer {
+    margin-top: var(--space-1);
+    font-size: var(--step--1);
+    line-height: var(--leading-body);
+    color: var(--ink-soft);
+  }
+
+  .jonaki__close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    margin: calc(var(--space-2) * -1);
+    padding: 0;
+    background: var(--alpana);
+    color: var(--ink);
+    border: var(--border-ink) solid transparent;
+    border-radius: var(--radius-1);
+    cursor: pointer;
+  }
+
+  .jonaki__close:hover {
+    border-color: var(--ink);
+  }
+
+  .jonaki__close svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .jonaki__log {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--jonaki-gap);
+    padding: var(--jonaki-panel-pad);
+    overflow-y: auto;
+  }
+
+  .jonaki__log:empty {
+    display: none;
+  }
+
+  .jonaki__suggestions {
+    padding: 0 var(--jonaki-panel-pad) var(--jonaki-gap);
+  }
+
+  .jonaki__suggest-label {
+    margin: 0 0 var(--space-2);
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    color: var(--ink-soft);
+  }
+
+  .jonaki__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .jonaki__chip {
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-3);
+    background: var(--alpana);
+    color: var(--ink);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-1);
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-tight);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .jonaki__chip:hover {
+    background: var(--mati); /* unslop-ignore: mud-wall tint on hover, sampled from sun-dried mud walls */
+  }
+
+  .jonaki__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--jonaki-panel-pad);
+    border-top: var(--border-stitch);
+    background: var(--alpana);
+  }
+
+  .jonaki__input {
+    width: 100%;
+    min-height: var(--input-min-h);
+    padding: var(--space-3);
+    resize: vertical;
+    background: var(--alpana);
+    color: var(--ink);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-1);
+    font-family: var(--font-text);
+    font-size: var(--step-1);
+    line-height: var(--leading-body);
+  }
+
+  .jonaki__input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+  }
+
+  .jonaki__form-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .jonaki__counter {
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jonaki__counter.is-over {
+    color: var(--red-oxide);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .jonaki__send {
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-5);
+    font-size: var(--step-0);
+  }
+
+  .jonaki__send[disabled] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .jonaki__privacy {
+    margin: 0;
+    font-size: var(--step--1);
+    line-height: var(--leading-body);
+    color: var(--ink-soft);
+  }
+
+  .jonaki__error {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--red-oxide);
+  }
+
+  @media (max-width: 40rem) {
+    .jonaki {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      align-items: stretch;
+      pointer-events: none;
+    }
+
+    .jonaki__launcher {
+      margin: var(--jonaki-launch-offset);
+      align-self: flex-end;
+      pointer-events: auto;
+    }
+
+    .jonaki__panel {
+      width: 100%;
+      max-width: none;
+      height: 100dvh;
+      border-left: 0;
+      border-right: 0;
+      border-bottom: 0;
+      border-radius: var(--radius-0);
+      pointer-events: auto;
+    }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('jonaki');
+  if (root) {
+    type WidgetModule = typeof import('../scripts/jonaki-widget');
+    let loading: Promise<WidgetModule> | null = null;
+
+    const start = () => {
+      if (!loading) {
+        loading = import('../scripts/jonaki-widget');
+      }
+      return loading.then((mod) => mod.initJonaki(root));
+    };
+
+    const launcher = root.querySelector('[data-jonaki-launcher]');
+    launcher?.addEventListener('click', () => {
+      void start().then((api) => api.open());
+    });
+
+    // Load (but do not open) the widget after 5 s, so the first click is instant.
+    const idleLoad = () => {
+      window.setTimeout(() => {
+        void start();
+      }, 5000);
+    };
+    if (document.readyState === 'complete') idleLoad();
+    else window.addEventListener('load', idleLoad, { once: true });
+  }
+</script>

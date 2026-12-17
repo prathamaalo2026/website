@@ -1,0 +1,882 @@
+---
+/**
+ * /system — internal style guide (PLAN.md §5, noindex). Shows every token,
+ * motif and component with the principle it serves, in English and Bengali
+ * side by side. Not linked from navigation; excluded from the sitemap.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SystemEntry from '../components/SystemEntry.astro';
+import LangToggle from '../components/LangToggle.astro';
+import Hero from '../components/Hero.astro';
+import Door from '../components/Door.astro';
+import Prose from '../components/Prose.astro';
+import Marginalia from '../components/Marginalia.astro';
+import PrincipleList from '../components/PrincipleList.astro';
+import RoadPhases from '../components/RoadPhases.astro';
+import DecisionList from '../components/DecisionList.astro';
+import OpenQuestion from '../components/OpenQuestion.astro';
+import ModelCard from '../components/ModelCard.astro';
+import PersonRow from '../components/PersonRow.astro';
+import ActionLink from '../components/ActionLink.astro';
+import FormHandoff from '../components/FormHandoff.astro';
+import Sunrise from '../components/motifs/Sunrise.astro';
+import AlpanaBorder from '../components/motifs/AlpanaBorder.astro';
+import GamchhaRule from '../components/motifs/GamchhaRule.astro';
+import Lamp from '../components/motifs/Lamp.astro';
+import PathDots from '../components/motifs/PathDots.astro';
+import DoorIcon from '../components/motifs/DoorIcon.astro';
+import { getPage, getPhases, type PageData, type Section } from '../lib/content';
+
+function section<K extends Section['kind']>(data: PageData, kind: K): Extract<Section, { kind: K }> {
+  const found = data.sections.find((s) => s.kind === kind);
+  if (!found) throw new Error(`/system: ${data.lang}/${data.page} is missing a ${kind} section`);
+  return found as Extract<Section, { kind: K }>;
+}
+
+const home = { en: (await getPage('en', 'home')).data, bn: (await getPage('bn', 'home')).data };
+const philosophy = { en: (await getPage('en', 'philosophy')).data, bn: (await getPage('bn', 'philosophy')).data };
+const roadmap = { en: (await getPage('en', 'roadmap')).data, bn: (await getPage('bn', 'roadmap')).data };
+const school = { en: (await getPage('en', 'the-school')).data, bn: (await getPage('bn', 'the-school')).data };
+const learning = { en: (await getPage('en', 'learning-from')).data, bn: (await getPage('bn', 'learning-from')).data };
+const join = { en: (await getPage('en', 'join')).data, bn: (await getPage('bn', 'join')).data };
+const people = { en: (await getPage('en', 'people')).data, bn: (await getPage('bn', 'people')).data };
+const phases = { en: await getPhases('en'), bn: await getPhases('bn') };
+
+if (!home.en.hero || !home.bn.hero) throw new Error('/system: home hero missing');
+const heroEn = home.en.hero;
+const heroBn = home.bn.hero;
+const doorsEn = section(home.en, 'doors').items;
+const doorsBn = section(home.bn, 'doors').items;
+const principlesEn = section(philosophy.en, 'principles');
+const principlesBn = section(philosophy.bn, 'principles');
+const storyEn = section(philosophy.en, 'story').paragraphs[0];
+const storyBn = section(philosophy.bn, 'story').paragraphs[0];
+const decisionsEn = section(roadmap.en, 'decisions');
+const decisionsBn = section(roadmap.bn, 'decisions');
+const modelEn = section(learning.en, 'model');
+const modelBn = section(learning.bn, 'model');
+const openQEn = section(school.en, 'openQuestions').items[0];
+const openQBn = section(school.bn, 'openQuestions').items[0];
+const personEn = section(people.en, 'people').items[0];
+const personBn = section(people.bn, 'people').items[0];
+const formEn = section(join.en, 'formHandoff');
+const formBn = section(join.bn, 'formHandoff');
+
+const principlesTable = [
+  ['Nobody should feel invisible', 'Body text ≥ 18px EN / 19px BN, contrast ≥ 7:1, ≤ 300 KB first load, works without JS (except Jonaki), Bengali given the same size and care.'],
+  ['Rooted in the realities of Bengal', 'Colours from red-oxide floors, indigo, turmeric, rice-paste alpana, lamp soot; motifs drawn by hand; no UI-kit defaults.'],
+  ['Learning by doing', 'Hand-drawn motifs with slightly uneven strokes, flat colour only, visible dashed "stitches".'],
+  ['Progress over perfection', '<RoadPhases> always says "we are here"; <OpenQuestion> shows what is undecided; footer shows "last updated".'],
+  ['Openness and transparency', '<DecisionList> shows decided vs still deciding; no hidden pricing, no vague "coming soon".'],
+  ['Curiosity over certainty', 'Jonaki the lamp; headings phrased as questions where natural ("Who is it for?").'],
+  ['People before positions', '<PersonRow>: name, city, what they do. No titles, no hierarchy order.'],
+  ['Collaboration over competition', 'No counters, no "10,000+ lives touched", no logo walls.'],
+  ['Space to fail and grow', 'Friendly 404 and error states; Jonaki says "I don\'t know" plainly.'],
+  ['Calm', 'One quiet motion: the sunrise on the home hero (1.2 s, once). Everything else is still; reduced motion stops it too.'],
+];
+
+const colours = [
+  { token: '--ink', hex: '#1F1A17', use: 'body text, headings (soot)', contrast: '17.2:1 on white' },
+  { token: '--ink-soft', hex: '#4A413B', use: 'secondary text, captions', contrast: '9.9:1 on white' },
+  { token: '--alpana', hex: '#FFFFFF', use: 'the page itself (never cream)', contrast: '—' },
+  { token: '--red-oxide', hex: '#7A2E22', use: 'primary buttons, links, toggle', contrast: '9.4:1 on white' },
+  { token: '--neel', hex: '#24346A', use: 'accents, footer, pre-dawn sky', contrast: '11.8:1 on white' },
+  { token: '--haldi', hex: '#E3A224', use: 'sun disc, highlights, focus ring — never text on white', contrast: '2.2:1 ✗ text' },
+  { token: '--haldi-deep', hex: '#8A5A00', use: 'warm small labels ("still deciding")', contrast: '5.9:1 large/UI' },
+  { token: '--mati', hex: '#F3E9DD', use: 'mud-wall band only, never the page background', contrast: 'band only' },
+  { token: '--moss', hex: '#3F5F2E', use: '"decided", success', contrast: '7.3:1 on white' },
+  { token: '--dawn-1', hex: '#F7D9A8', use: 'first light — sunrise illustration only', contrast: 'illusion only' },
+  { token: '--dawn-2', hex: '#F0A65E', use: 'sun at the horizon — sunrise only', contrast: 'illusion only' },
+  { token: '--line', hex: '#D9CFC4', use: 'hairlines, dashed stitches', contrast: 'decorative' },
+];
+
+const typeSteps = [
+  { token: '--step-5', note: 'home hero name only' },
+  { token: '--step-4', note: 'page titles' },
+  { token: '--step-3', note: 'section heads' },
+  { token: '--step-2', note: 'sub heads, lead paragraph' },
+  { token: '--step-1', note: 'body · 18px EN / 19px BN' },
+  { token: '--step-0', note: 'UI, captions' },
+  { token: '--step--1', note: 'small labels, marginalia' },
+];
+
+const spaceTokens = ['--space-1', '--space-2', '--space-3', '--space-4', '--space-5', '--space-6', '--space-7', '--space-8', '--space-9', '--space-10'];
+const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1', '--step-0'];
+---
+
+<BaseLayout
+  lang="en"
+  slug="home"
+  internal={true}
+  noindex={true}
+  hideToggle={true}
+  pageTitle="Design system · Pratham Aalo (internal)"
+  description="Internal living style guide for Pratham Aalo — tokens, motifs and components in English and Bengali."
+>
+  <div class="sys container" id="system-top">
+    <header class="sys-head">
+      <p class="small-label">Internal · noindex</p>
+      <h1>Design system — “Dawn on mud walls”</h1>
+      <p class="lede">
+        Every decision here traces back to something the group believes. If a token or component cannot name the
+        principle it serves, it does not belong. English and Bengali are shown side by side at every step.
+      </p>
+      <AlpanaBorder />
+    </header>
+
+    <!-- Principles -->
+    <section class="sys-section" aria-labelledby="sys-principles">
+      <h2 id="sys-principles">1. Principles → design rules</h2>
+      <div class="sys-table-wrap">
+        <table class="sys-table">
+          <thead>
+            <tr><th scope="col">Principle (team's words)</th><th scope="col">What it means on the page</th></tr>
+          </thead>
+          <tbody>
+            {principlesTable.map(([p, r]) => (
+              <tr><th scope="row">{p}</th><td>{r}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Colour -->
+    <section class="sys-section" aria-labelledby="sys-colour">
+      <h2 id="sys-colour">2. Colour</h2>
+      <p class="sys-lead">
+        Sampled from objects, not from a framework. The page is white — the rice-paste white of alpana. Contrast values
+        are measured on white; body text needs ≥ 7:1.
+      </p>
+      <ul class="sys-swatches">
+        {colours.map((c) => (
+          <li class="sys-swatch-card">
+            <span class="sys-swatch" style={`background: var(${c.token})`} aria-hidden="true"></span>
+            <span class="sys-swatch-meta">
+              <code>{c.token}</code>
+              <span>{c.hex}</span>
+              <span class="muted">{c.use}</span>
+              <span class="muted">{c.contrast}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p class="sys-note">
+        Focus ring: <code>3px --haldi</code> outline + <code>2px --ink</code> inner outline, visible on every background.
+        No dark mode in v1; the footer is already indigo.
+      </p>
+    </section>
+
+    <!-- Typography -->
+    <section class="sys-section" aria-labelledby="sys-type">
+      <h2 id="sys-type">3. Typography</h2>
+      <p class="sys-lead">
+        Headings in <strong>Tiro Bangla</strong> (Bengali + Latin, 400 + italic). Text and UI in <strong>Hind Siliguri</strong>
+        (Bengali + Latin, 400 + 600). Bengali headings are +6% and body line-height is 1.75; Bengali is never italicised
+        or letter-spaced (emphasis becomes weight 600).
+      </p>
+
+      <h3 class="sys-sub">Type scale — English and Bengali</h3>
+      <div class="sys-type-scale">
+        {typeSteps.map((step) => (
+          <div class="sys-type-row">
+            <div class="sys-type-label">
+              <code>{step.token}</code>
+              <span class="muted">{step.note}</span>
+            </div>
+            <div class="sys-type-samples">
+              <p class="sys-type-en" style={`font-size: var(${step.token})`}>Pratham Aalo · Dawn</p>
+              <p class="sys-type-bn" lang="bn" style={`font-size: var(${step.token})`}>প্রথম আলো · ভোরের আলো</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="sys-sub">Body text, side by side</h3>
+      <div class="sys-pair-grid">
+        <div class="sys-panel" lang="en">
+          <p class="small-label">English · 18px · line-height 1.6 · measure 62ch</p>
+          <p class="sys-body-sample">
+            {storyEn}
+          </p>
+        </div>
+        <div class="sys-panel" lang="bn">
+          <p class="small-label">বাংলা · ১৯px · লাইন-উচ্চতা ১.৭৫ · মাপ ৫২ch</p>
+          <p class="sys-body-sample">
+            {storyBn}
+          </p>
+        </div>
+      </div>
+      <p class="sys-note">
+        Emphasis in Bengali: <span lang="bn"><em>জোর দিতে</em></span> — italic is suppressed and weight 600 is used
+        instead. Digits in Bengali running text use Bengali numerals: <span lang="bn">০১২৩৪৫৬৭৮৯</span>.
+      </p>
+    </section>
+
+    <!-- Bengali conjuncts -->
+    <section class="sys-section" aria-labelledby="sys-conjuncts">
+      <h2 id="sys-conjuncts">4. Bengali conjuncts at every size</h2>
+      <p class="sys-lead">
+        Check <span lang="bn">ক্ষ, জ্ঞ, ন্ত্র, স্ক্র</span> in both families at every step — headings (Tiro Bangla) and
+        body (Hind Siliguri). They must not break into separate glyphs or boxes.
+      </p>
+      <div class="sys-conjuncts">
+        {conjunctSizes.map((step) => (
+          <div class="sys-conjunct-row" lang="bn">
+            <div class="sys-type-label">
+              <code>{step}</code>
+            </div>
+            <div class="sys-conjunct-samples">
+              <p class="sys-conjunct-heading" style={`font-size: var(${step})`}>ক্ষ জ্ঞ ন্ত্র স্ক্র</p>
+              <p class="sys-conjunct-body" style={`font-size: var(${step})`}>
+                ক্ষমতা, জ্ঞান, মন্ত্র, স্ক্রল — ক্ষ জ্ঞ ন্ত্র স্ক্র
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Space / shape -->
+    <section class="sys-section" aria-labelledby="sys-space">
+      <h2 id="sys-space">5. Space, shape and texture</h2>
+      <h3 class="sys-sub">Spacing scale</h3>
+      <ul class="sys-space-list">
+        {spaceTokens.map((token) => (
+          <li class="sys-space-row">
+            <code>{token}</code>
+            <span class="sys-space-bar" style={`width: var(${token})`} aria-hidden="true"></span>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="sys-sub">Radius, borders, shadow</h3>
+      <div class="sys-shapes">
+        <div class="sys-shape">
+          <div class="sys-shape-box sys-shape-box--0">0</div>
+          <p><code>--radius-0</code> default — printed paper has square corners</p>
+        </div>
+        <div class="sys-shape">
+          <div class="sys-shape-box sys-shape-box--1">4px</div>
+          <p><code>--radius-1</code> inputs and buttons only</p>
+        </div>
+        <div class="sys-shape">
+          <div class="sys-shape-box sys-shape-box--round">50%</div>
+          <p><code>--radius-round</code> the sun and the lamp only — no pills</p>
+        </div>
+        <div class="sys-shape">
+          <div class="sys-shape-box sys-shape-box--outline">Outline</div>
+          <p><code>--border-ink</code> 1.5px solid on buttons, letterpress feel</p>
+        </div>
+        <div class="sys-shape">
+          <div class="sys-shape-box sys-shape-box--focus">Focus</div>
+          <p>3px <code>--haldi</code> outline + 2px <code>--ink</code> inner ring</p>
+        </div>
+      </div>
+      <p class="sys-note"><code>--shadow: none</code> — depth comes from colour bands and borders. Dashed “stitches”
+        (<code>--border-stitch</code>) separate sections.</p>
+    </section>
+
+    <!-- Motifs -->
+    <section class="sys-section" aria-labelledby="sys-motifs">
+      <h2 id="sys-motifs">6. Motifs — hand-drawn SVG</h2>
+      <div class="sys-motifs">
+        <figure class="sys-motif">
+          <Sunrise />
+          <figcaption><strong>Sunrise bands</strong> — home hero only. Flat bands <code>--neel → --dawn-1 → --dawn-2</code>,
+            <code>--haldi</code> half-disc. The disc rises 24px once, over 1.2s. No CSS gradients.</figcaption>
+        </figure>
+        <figure class="sys-motif">
+          <AlpanaBorder />
+          <figcaption><strong>Alpana border</strong> — one stroked line: lotus petals + dots. Home page top and 404.</figcaption>
+        </figure>
+        <figure class="sys-motif">
+          <GamchhaRule />
+          <figcaption><strong>Gamchha check rule</strong> — red-oxide / white woven check above the footer.</figcaption>
+        </figure>
+        <figure class="sys-motif sys-motif--center">
+          <Lamp title="প্রদীপ — clay lamp" />
+          <figcaption><strong>Lamp (প্রদীপ)</strong> — favicon, Jonaki's avatar, 404.</figcaption>
+        </figure>
+        <figure class="sys-motif">
+          <PathDots orientation="horizontal" />
+          <figcaption><strong>Path dots</strong> — dotted footpath connecting the four phases on /roadmap (horizontal mini, vertical full).</figcaption>
+        </figure>
+        <figure class="sys-motif">
+          <div class="sys-door-icons">
+            <DoorIcon shape="page" />
+            <DoorIcon shape="hand" />
+            <DoorIcon shape="house" />
+          </div>
+          <figcaption><strong>Door icons</strong> — a page, an open hand, a house: three different shapes so the three doors never read as identical cards.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section class="sys-section" aria-labelledby="sys-components">
+      <h2 id="sys-components">7. Components</h2>
+      <p class="sys-lead">Each block shows the principle it serves, do/don't notes, and the component rendered in English
+        and Bengali.</p>
+
+      <SystemEntry
+        name="SiteHeader"
+        principle="Nobody should feel invisible; calm."
+        dos="Wordmark in both scripts on every page; at most five nav items; language toggle is a real link showing the other language in its own script."
+        donts="No centered logo wall, no hamburger icon without a label, no language swap by JavaScript text replacement."
+      >
+        <span slot="en">Rendered live at the top of this page. Sticky only on desktop; mobile uses a labelled menu button that opens a full-screen list.</span>
+        <span slot="bn" lang="bn">এই পাতার একেবারে উপরে সরাসরি দেখা যাচ্ছে। শুধু ডেস্কটপে উপরে আটকে থাকে; মোবাইলে নাম-লেখা মেনু বোতাম পুরো পর্দার তালিকা খোলে।</span>
+      </SystemEntry>
+
+      <SystemEntry
+        name="LangToggle"
+        principle="Bengali is never second-class; a real link, not a JS text swap."
+        dos="Label shows the other language in its own script; href points to the same page in the other language; carries hreflang and lang."
+        donts="Never auto-redirect; never swap strings in place; never hide the toggle on mobile."
+      >
+        <div slot="en" class="sys-inline"><LangToggle lang="en" slug="home" /></div>
+        <div slot="bn" class="sys-inline" lang="bn"><LangToggle lang="bn" slug="home" /></div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="Hero"
+        principle="Rooted in Bengal; calm — one quiet moment of motion."
+        dos="Text left, sun right; one-line vision from the content file; the sunrise runs once (1.2 s); reduced motion shows it still."
+        donts="Never centre the hero; no gradient sky; no stock photos of children; no extra motion."
+      >
+        <div slot="en">
+          <Hero wordmark={heroEn.wordmark} sub={heroEn.sub} line={heroEn.line} headingLevel={4} headingId="sys-hero-en" />
+        </div>
+        <div slot="bn" lang="bn">
+          <Hero wordmark={heroBn.wordmark} sub={heroBn.sub} line={heroBn.line} headingLevel={4} headingId="sys-hero-bn" />
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="Door"
+        principle="Learning by doing; rooted in Bengal."
+        dos="Three different shapes and outline icons (page, hand, house); bold hand-drawn outlines; each answers one job on the home page."
+        donts="Never three identical rounded cards in a row; no icons from an icon set; no shadow."
+      >
+        <div slot="en" class="sys-doors">
+          {doorsEn.map((d) => <Door href="#system-top" title={d.title} text={d.text} shape={d.shape} />)}
+        </div>
+        <div slot="bn" class="sys-doors" lang="bn">
+          {doorsBn.map((d) => <Door href="#system-top" title={d.title} text={d.text} shape={d.shape} />)}
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="Prose + Marginalia"
+        principle="Nobody should feel invisible; progress over perfection."
+        dos="Measure 62ch EN / 52ch BN; marginalia sits in columns 9–11 on desktop and drops under the paragraph on mobile."
+        donts="No full-width paragraphs; no tiny grey unreadable notes; never italicise Bengali."
+      >
+        <div slot="en">
+          <Prose>
+            <p>{storyEn}</p>
+            <Marginalia slot="marginalia" label="Marginalia">
+              <p>Small side note: a Bengali gloss, a source, or a team question.</p>
+            </Marginalia>
+          </Prose>
+        </div>
+        <div slot="bn" lang="bn">
+          <Prose>
+            <p>{storyBn}</p>
+            <Marginalia slot="marginalia" label="প্রান্তটীকা">
+              <p>পাশের ছোট্ট নোট: বাংলা প্রতিশব্দ, উৎস, বা দলের প্রশ্ন।</p>
+            </Marginalia>
+          </Prose>
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="PrincipleList"
+        principle="Progress over perfection; people before positions."
+        dos="Numbered list for the ten norms; Bengali numerals (০১, ০২ …) on Bengali pages."
+        donts="No bullets with emoji; no cards per norm."
+      >
+        <div slot="en"><PrincipleList items={principlesEn.items} lang="en" /></div>
+        <div slot="bn" lang="bn"><PrincipleList items={principlesBn.items} lang="bn" /></div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="RoadPhases"
+        principle="Progress over perfection; openness."
+        dos="Path-dots between phases; the “we are here” lamp sits on Phase 1; works as a full vertical trail and a mini step strip."
+        donts="Never show fake progress beyond the current phase; no percentages or counters."
+      >
+        <div slot="en" class="sys-phases">
+          <RoadPhases phases={phases.en} variant="full" lang="en" headingLevel={4} />
+          <RoadPhases phases={phases.en} variant="mini" lang="en" />
+        </div>
+        <div slot="bn" class="sys-phases" lang="bn">
+          <RoadPhases phases={phases.bn} variant="full" lang="bn" headingLevel={4} />
+          <RoadPhases phases={phases.bn} variant="mini" lang="bn" />
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="DecisionList"
+        principle="Openness and transparency."
+        dos="Two columns: Decided ✓ (moss) / Still deciding (haldi-deep); status written in words, never colour alone; TODO items stay visible in dev only."
+        donts="No green/red pill badges; never hide what is undecided."
+      >
+        <div slot="en">
+          <DecisionList decided={decisionsEn.decided} deciding={decisionsEn.deciding} lang="en" headingLevel={3} />
+        </div>
+        <div slot="bn" lang="bn">
+          <DecisionList decided={decisionsBn.decided} deciding={decisionsBn.deciding} lang="bn" headingLevel={3} />
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="OpenQuestion"
+        principle="Space to fail and grow; curiosity over certainty."
+        dos="Plain “we don't know yet” block with the question and the team's email; safe to be honest."
+        donts="Never replace with “TBA” or vague “coming soon”; never invent an answer."
+      >
+        <div slot="en"><OpenQuestion question={openQEn} lang="en" /></div>
+        <div slot="bn" lang="bn"><OpenQuestion question={openQBn} lang="bn" /></div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="ModelCard"
+        principle="Openness; rooted in purpose."
+        dos="One inspiration per card: what they do, what we'd borrow, what would be different for us, source link. No logos."
+        donts="No logo walls, no borrowed photos, no “partners” language."
+      >
+        <div slot="en">
+          <ModelCard
+            name={modelEn.kind === 'model' ? modelEn.name : ''}
+            meta={modelEn.kind === 'model' ? modelEn.meta : undefined}
+            body={modelEn.kind === 'model' ? modelEn.body : undefined}
+            borrow={modelEn.kind === 'model' ? modelEn.borrow : undefined}
+            different={modelEn.kind === 'model' ? modelEn.different : undefined}
+            source={modelEn.kind === 'model' ? modelEn.source : undefined}
+            todo={modelEn.todo}
+            lang="en"
+            headingLevel={3}
+          />
+        </div>
+        <div slot="bn" lang="bn">
+          <ModelCard
+            name={modelBn.kind === 'model' ? modelBn.name : ''}
+            meta={modelBn.kind === 'model' ? modelBn.meta : undefined}
+            body={modelBn.kind === 'model' ? modelBn.body : undefined}
+            borrow={modelBn.kind === 'model' ? modelBn.borrow : undefined}
+            different={modelBn.kind === 'model' ? modelBn.different : undefined}
+            source={modelBn.kind === 'model' ? modelBn.source : undefined}
+            todo={modelBn.todo}
+            lang="bn"
+            headingLevel={3}
+          />
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="PersonRow"
+        principle="People before positions."
+        dos="Name, city, what each person does; alphabetical, no titles, no photos required; missing fields wait as dev-only TODO blocks."
+        donts="No “Founder / CEO” labels, no hierarchy order, no invented biographies."
+      >
+        <div slot="en">
+          <PersonRow
+            name={personEn.name}
+            city={personEn.city}
+            cityTodo={personEn.cityTodo}
+            doing={personEn.doing}
+            doingTodo={personEn.doingTodo}
+            todo={personEn.todo}
+            lang="en"
+          />
+        </div>
+        <div slot="bn" lang="bn">
+          <PersonRow
+            name={personBn.name}
+            city={personBn.city}
+            cityTodo={personBn.cityTodo}
+            doing={personBn.doing}
+            doingTodo={personBn.doingTodo}
+            todo={personBn.todo}
+            lang="bn"
+          />
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="ActionLink"
+        principle="Nobody should feel invisible."
+        dos="Primary: red-oxide fill with white text (9.4:1). Secondary: ink outline. Minimum height 48px, radius 4px; external links say they open in a new tab."
+        donts="Never indigo/violet buttons, never pill-shaped, never rely on hover alone; touch targets stay ≥ 44px."
+      >
+        <div slot="en" class="sys-buttons">
+          <ActionLink href="#system-top" variant="primary" lang="en">Primary action</ActionLink>
+          <ActionLink href="#system-top" variant="secondary" lang="en" arrow={true}>Secondary link</ActionLink>
+        </div>
+        <div slot="bn" lang="bn" class="sys-buttons">
+          <ActionLink href="#system-top" variant="primary" lang="bn">প্রধান কাজ</ActionLink>
+          <ActionLink href="#system-top" variant="secondary" lang="bn" arrow={true}>দ্বিতীয় লিংক</ActionLink>
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="FormHandoff"
+        principle="Openness and transparency; privacy."
+        dos="Explains what the Google Form asks and what happens next, then the button. Shows a dev-only TODO when the form URL is missing; falls back to email so the button is never dead."
+        donts="Never embed a tracking form or collect personal data on this site; never show a dead button."
+      >
+        <div slot="en">
+          <FormHandoff body={formEn.kind === 'formHandoff' ? formEn.body : ''} form="membership" todo={formEn.todo} lang="en" />
+        </div>
+        <div slot="bn" lang="bn">
+          <FormHandoff body={formBn.kind === 'formHandoff' ? formBn.body : ''} form="membership" todo={formBn.todo} lang="bn" />
+        </div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="JonakiLauncher / JonakiPanel"
+        principle="Curiosity over certainty; calm."
+        dos="Lamp icon + “Ask Jonaki” / “জোনাকিকে জিজ্ঞেস করুন”, 48px tall, red-oxide outline on white. Loaded only on click or after 5s; dialog traps focus, Esc closes, focus returns to the launcher; messages in an aria-live log; answers cite sources as links; 600-character counter; plain text only."
+        donts="Never a floating purple bubble; no streaming; no stored conversations; thinking flame is static under reduced motion."
+      >
+        <span slot="en">Rendered live on every page at the bottom-right (see this page).</span>
+        <span slot="bn" lang="bn">প্রতিটি পাতার নিচে ডানদিকে সরাসরি দেখা যাচ্ছে (এই পাতাতেও)।</span>
+      </SystemEntry>
+    </section>
+
+    <footer class="sys-foot">
+      <p class="muted">
+        Internal living style guide · <code>noindex</code> · excluded from the sitemap. Source of truth:
+        <code>docs/design-system.md</code>, <code>src/styles/tokens.css</code>.
+      </p>
+      <p><a href="/">Back to the home page</a></p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .sys {
+    padding-block: var(--space-7) var(--space-9);
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-gap);
+  }
+
+  .sys-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .sys-head h1 {
+    max-width: 20ch;
+  }
+
+  .sys-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-top: var(--space-6);
+    border-top: var(--border-stitch);
+  }
+
+  .sys-lead {
+    max-width: var(--measure);
+  }
+
+  .sys-sub {
+    margin-top: var(--space-3);
+    font-size: var(--step-2);
+  }
+
+  .sys-note {
+    max-width: var(--measure);
+    font-size: var(--step-0);
+    color: var(--ink-soft);
+  }
+
+  .sys-table-wrap {
+    overflow-x: auto;
+  }
+
+  .sys-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step-0);
+  }
+
+  .sys-table th,
+  .sys-table td {
+    padding: var(--space-3);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: var(--border-stitch);
+  }
+
+  .sys-table thead th {
+    font-weight: var(--font-weight-semibold);
+    color: var(--ink-soft);
+    border-bottom: var(--border-ink) solid var(--ink);
+  }
+
+  .sys-table tbody th {
+    width: 32%;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .sys-swatches {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .sys-swatch-card {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+
+  .sys-swatch {
+    flex: none;
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    border: var(--border-ink) solid var(--ink);
+  }
+
+  .sys-swatch-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--step--1);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sys-type-scale,
+  .sys-conjuncts {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sys-type-row,
+  .sys-conjunct-row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: baseline;
+    padding-block: var(--space-3);
+    border-bottom: var(--border-stitch);
+  }
+
+  .sys-type-label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .sys-type-samples > * + *,
+  .sys-conjunct-samples > * + * {
+    margin-top: var(--space-2);
+  }
+
+  .sys-type-en {
+    font-family: var(--font-display);
+    line-height: var(--leading-heading);
+  }
+
+  .sys-type-bn {
+    font-family: var(--font-display);
+    line-height: var(--leading-heading);
+  }
+
+  .sys-conjunct-heading {
+    font-family: var(--font-display);
+    line-height: var(--leading-heading);
+  }
+
+  .sys-conjunct-body {
+    font-family: var(--font-text);
+    line-height: var(--leading-body);
+  }
+
+  .sys-pair-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 56rem) {
+    .sys-pair-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .sys-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--border-stitch);
+  }
+
+  .sys-body-sample {
+    max-width: var(--measure);
+  }
+
+  .sys-space-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .sys-space-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .sys-space-row code {
+    width: 7rem;
+    flex: none;
+  }
+
+  .sys-space-bar {
+    display: block;
+    height: var(--space-3);
+    background: var(--red-oxide);
+  }
+
+  .sys-shapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .sys-shape {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .sys-shape-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--swatch-size);
+    height: var(--swatch-size);
+    border: var(--border-ink) solid var(--ink);
+    background: var(--alpana);
+    color: var(--ink);
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .sys-shape-box--0 {
+    border-radius: var(--radius-0);
+  }
+
+  .sys-shape-box--1 {
+    border-radius: var(--radius-1);
+  }
+
+  .sys-shape-box--round {
+    border-radius: var(--radius-round);
+  }
+
+  .sys-shape-box--outline {
+    border-color: var(--red-oxide);
+    color: var(--red-oxide);
+  }
+
+  .sys-shape-box--focus {
+    outline: var(--focus-width) solid var(--haldi);
+    outline-offset: var(--focus-offset);
+    box-shadow: var(--shadow-focus);
+  }
+
+  .sys-motifs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-5);
+  }
+
+  .sys-motif {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--border-stitch);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+
+  .sys-motif :global(.sunrise) {
+    max-width: var(--sunrise-width);
+  }
+
+  .sys-motif--center {
+    align-items: flex-start;
+  }
+
+  .sys-motif :global(.lamp) {
+    width: var(--lamp-size-lg);
+    height: auto;
+  }
+
+  .sys-door-icons {
+    display: flex;
+    gap: var(--space-4);
+    color: var(--red-oxide);
+  }
+
+  .sys-door-icons :global(.door-icon) {
+    width: var(--door-icon-size);
+    height: auto;
+  }
+
+  .sys-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .sys-doors {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .sys-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .sys-phases {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .sys-foot {
+    padding-top: var(--space-6);
+    border-top: var(--border-stitch);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: var(--step-0);
+  }
+</style>

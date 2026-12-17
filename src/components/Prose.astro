@@ -1,0 +1,50 @@
+---
+/**
+ * Prose — long-form text wrapper with a reading measure (62ch EN / 52ch BN)
+ * and optional marginalia slot (a small side note). On narrow screens the
+ * marginalia drops under the paragraph (docs/design-system.md §6, Marginalia).
+ */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const hasAside = Astro.slots.has('marginalia');
+---
+
+<div class:list={['prose-wrap', hasAside && 'prose-wrap--aside', className]}>
+  <div class="prose">
+    <slot />
+  </div>
+  {
+    hasAside && (
+      <div class="prose-wrap__aside">
+        <slot name="marginalia" />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .prose-wrap {
+    min-width: 0;
+  }
+
+  .prose-wrap--aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .prose-wrap__aside {
+    min-width: 0;
+  }
+
+  @media (min-width: 60rem) {
+    .prose-wrap--aside {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+      gap: var(--grid-gap);
+      align-items: start;
+    }
+  }
+</style>

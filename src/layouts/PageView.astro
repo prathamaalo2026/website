@@ -1,0 +1,59 @@
+---
+/**
+ * Standard content page: title + lede, then each section in order with dashed
+ * "stitch" rules between them. Copy comes from src/content/pages/{lang}/{slug}.yaml.
+ */
+import BaseLayout from './BaseLayout.astro';
+import SectionRenderer from '../components/SectionRenderer.astro';
+import TodoBlock from '../components/TodoBlock.astro';
+import { getPage, metaDescription } from '../lib/content';
+import type { Lang, PageSlug } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  slug: PageSlug;
+}
+
+const { lang, slug } = Astro.props;
+const { data } = await getPage(lang, slug);
+const description = metaDescription(data);
+---
+
+<BaseLayout lang={lang} slug={slug} title={data.title} description={description}>
+  <div class="container page-head grid">
+    <div class="col-title">
+      <h1 class="page-title">{data.title}</h1>
+      {data.lede && <p class="lede page-lede">{data.lede}</p>}
+      <TodoBlock text={data.teamNote} lang={lang} />
+    </div>
+  </div>
+
+  {
+    data.sections.map((section, i) => (
+      <>
+        {i > 0 && (
+          <div class="container">
+            <hr class="stitch-rule" />
+          </div>
+        )}
+        <SectionRenderer section={section} lang={lang} slug={slug} />
+      </>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-5);
+  }
+
+  .page-title {
+    font-size: var(--step-4);
+    line-height: var(--leading-heading);
+  }
+
+  .page-lede {
+    margin-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,116 @@
+---
+/**
+ * Friendly, bilingual 404 (PLAN.md §5). /404 leads in English with the Bengali
+ * message below; /bn/404 leads in Bengali with the English message below.
+ * The lamp is the 404 illustration (docs/design-system.md §5.4).
+ */
+import BaseLayout from './BaseLayout.astro';
+import AlpanaBorder from '../components/motifs/AlpanaBorder.astro';
+import Lamp from '../components/motifs/Lamp.astro';
+import ActionLink from '../components/ActionLink.astro';
+import { SITE } from '../config';
+import { otherLang, pagePath, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const other = otherLang(lang);
+const primary = ui[lang].notFound;
+const secondary = ui[other].notFound;
+const homeHref = pagePath(lang, 'home');
+const otherHome = pagePath(other, 'home');
+const subject = encodeURIComponent(ui[lang].mailtoSubject);
+const pageTitle =
+  lang === 'en' ? `Page not found · Pratham Aalo` : `পাতা খুঁজে পাওয়া যায়নি · প্রথম আলো`;
+---
+
+<BaseLayout
+  lang={lang}
+  slug="home"
+  pageTitle={pageTitle}
+  description={primary.body}
+  noindex
+  toggleHref={other === 'bn' ? '/bn/404' : '/404'}
+  toggleLang={other}
+>
+  <AlpanaBorder />
+  <div class="container not-found">
+    <Lamp class="not-found__lamp" />
+    <h1 class="not-found__title">{primary.heading}</h1>
+    <p class="not-found__body">{primary.body}</p>
+    <div class="not-found__actions">
+      <ActionLink href={homeHref} lang={lang} arrow>{primary.home}</ActionLink>
+      <ActionLink href={`mailto:${SITE.email}?subject=${subject}`} variant="secondary" lang={lang}>
+        {primary.contact}
+      </ActionLink>
+    </div>
+
+    <hr class="stitch-rule not-found__rule" />
+
+    <div class="not-found__other" lang={other}>
+      <p class="not-found__other-title" lang={other}>{secondary.heading}</p>
+      <p class="not-found__other-body" lang={other}>{secondary.body}</p>
+      <p class="not-found__other-link">
+        <a href={otherHome} lang={other} hreflang={other}>{secondary.home}</a>
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-8) var(--space-9);
+    max-width: var(--content-max);
+  }
+
+  .not-found__lamp {
+    width: var(--lamp-size-lg);
+    height: auto;
+    margin-bottom: var(--space-5);
+  }
+
+  .not-found__title {
+    font-size: var(--step-4);
+    line-height: var(--leading-heading);
+  }
+
+  .not-found__body {
+    margin-top: var(--space-4);
+    max-width: var(--measure);
+    font-size: var(--step-2);
+    line-height: var(--leading-body);
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .not-found__rule {
+    margin-block: var(--space-7);
+  }
+
+  .not-found__other {
+    max-width: var(--measure);
+  }
+
+  .not-found__other-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+  }
+
+  .not-found__other-body {
+    margin-top: var(--space-2);
+    color: var(--ink-soft);
+  }
+
+  .not-found__other-link {
+    margin-top: var(--space-3);
+  }
+</style>

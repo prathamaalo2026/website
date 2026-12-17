@@ -1,0 +1,155 @@
+---
+/**
+ * ModelCard — one inspiration (SECMOL, Barefoot College, …): what they do,
+ * what we'd borrow, what would be different for us, and a source link.
+ * No logos, no photos (docs/design-system.md §6).
+ */
+import { ui, type Lang } from '../i18n/ui';
+import { mdInline } from '../lib/markdown';
+import TodoBlock from './TodoBlock.astro';
+
+interface Props {
+  name: string;
+  meta?: string;
+  body?: string;
+  borrow?: string;
+  different?: string;
+  source?: string;
+  todo?: string;
+  lang: Lang;
+  headingId?: string;
+  /** Level 2 for dedicated pages; 3 when nested under a section. */
+  headingLevel?: 2 | 3;
+}
+
+const { name, meta, body, borrow, different, source, todo, lang, headingId, headingLevel = 2 } = Astro.props;
+const t = ui[lang];
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const hasDetail = Boolean(borrow || different);
+---
+
+<article class:list={['model-card', hasDetail && 'model-card--full']} aria-labelledby={headingId}>
+  <header class="model-card__head">
+    <Heading class="model-card__name" id={headingId}>{name}</Heading>
+    {meta && <p class="model-card__meta small-label">{meta}</p>}
+  </header>
+
+  <div class="model-card__body">
+    {body && <p class="model-card__text" set:html={mdInline(body)} />}
+    {(borrow || different) && (
+      <dl class="model-card__notes">
+        {borrow && (
+          <div class="model-card__note model-card__note--borrow">
+            <dt>{t.model.borrow}</dt>
+            <dd set:html={mdInline(borrow)} />
+          </div>
+        )}
+        {different && (
+          <div class="model-card__note model-card__note--different">
+            <dt>{t.model.different}</dt>
+            <dd set:html={mdInline(different)} />
+          </div>
+        )}
+      </dl>
+    )}
+    {source && (
+      <p class="model-card__source">
+        <span class="small-label">{t.model.source}:</span>{' '}
+        <a href={source} target="_blank" rel="noopener noreferrer">
+          {source.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+          <span class="visually-hidden"> ({t.opensInNewTab})</span>
+        </a>
+      </p>
+    )}
+    <TodoBlock text={todo} lang={lang} />
+  </div>
+</article>
+
+<style>
+  .model-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-top: var(--border-stitch);
+  }
+
+  .model-card__head {
+    min-width: 0;
+  }
+
+  .model-card__name {
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+  }
+
+  .model-card__meta {
+    margin-top: var(--space-1);
+    color: var(--ink-soft);
+    letter-spacing: normal;
+    font-weight: var(--font-weight-regular);
+  }
+
+  .model-card__body {
+    min-width: 0;
+  }
+
+  .model-card__text {
+    max-width: var(--measure);
+    color: var(--ink);
+  }
+
+  .model-card__notes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin: var(--space-4) 0 0;
+  }
+
+  .model-card__note {
+    padding-left: var(--space-4);
+    border-left: var(--border-accent);
+  }
+
+  .model-card__note--different {
+    border-left-color: var(--haldi-deep);
+  }
+
+  .model-card__note dt {
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-label);
+    color: var(--ink-soft);
+  }
+
+  .model-card__note--different dt {
+    color: var(--haldi-deep);
+  }
+
+  .model-card__note dd {
+    margin: var(--space-2) 0 0;
+    max-width: var(--measure);
+    color: var(--ink);
+  }
+
+  .model-card__source {
+    margin-top: var(--space-4);
+    font-size: var(--step-0);
+  }
+
+  .model-card__source a {
+    color: var(--red-oxide);
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 56rem) {
+    .model-card--full {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: var(--grid-gap);
+    }
+
+    .model-card--full .model-card__notes {
+      grid-template-columns: repeat(var(--model-borrow-cols), minmax(0, 1fr));
+    }
+  }
+</style>

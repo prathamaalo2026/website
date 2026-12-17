@@ -1,0 +1,39 @@
+---
+/**
+ * ActionLink — primary (red-oxide fill) or secondary (ink outline) button,
+ * 48px min height, 4px radius (docs/design-system.md §6, §4).
+ * External links open in a new tab and say so to screen readers.
+ */
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  external?: boolean;
+  lang: Lang;
+  class?: string;
+  /** Optional trailing arrow for links that lead somewhere. */
+  arrow?: boolean;
+}
+
+const { href, variant = 'primary', external = false, lang, class: className, arrow = false } = Astro.props;
+const t = ui[lang];
+---
+
+<a
+  class:list={['btn', variant === 'primary' && 'btn--primary', className]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <span><slot /></span>
+  {
+    arrow && (
+      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 12.2 C 9 11.8, 14 12.4, 19.5 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <path d="M14.5 6.8 C 16 8.6, 18 10.6, 20 12 C 18 13.6, 16.2 15.6, 14.8 17.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    )
+  }
+  {external && <span class="visually-hidden"> ({t.opensInNewTab})</span>}
+</a>

@@ -1,0 +1,38 @@
+---
+/**
+ * Marginalia — a small side note (a Bengali gloss, a source, a team question).
+ * Sits in the right-hand column on desktop and drops under the paragraph on mobile.
+ */
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label, class: className } = Astro.props;
+---
+
+<aside class:list={['marginalia', className]} aria-label={label}>
+  <slot />
+</aside>
+
+<style>
+  .marginalia {
+    padding-top: var(--space-2);
+    border-top: var(--border-stitch);
+    font-size: var(--step--1);
+    line-height: var(--leading-body);
+    color: var(--ink-soft);
+  }
+
+  .marginalia :global(p) {
+    margin: 0;
+  }
+
+  .marginalia :global(p + p) {
+    margin-top: var(--space-2);
+  }
+
+  .marginalia :global(a) {
+    color: var(--red-oxide);
+  }
+</style>

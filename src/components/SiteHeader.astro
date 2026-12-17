@@ -1,0 +1,295 @@
+---
+/**
+ * Site header: wordmark, nav (≤5 items, from PLAN.md §5), language toggle.
+ * Sticky only on desktop. On mobile, a native <details> menu opens a full-screen
+ * list — no JavaScript required to navigate (docs/design-system.md §6).
+ */
+import { NAV_ITEMS, FOOTER_PAGES, pagePath, ui, type Lang, type PageSlug } from '../i18n/ui';
+import LangToggle from './LangToggle.astro';
+
+interface Props {
+  lang: Lang;
+  slug: PageSlug;
+  /** Hide the toggle on internal pages that have no translated twin. */
+  hideToggle?: boolean;
+  toggleHref?: string;
+  toggleLang?: Lang;
+}
+
+const { lang, slug, hideToggle = false, toggleHref, toggleLang } = Astro.props;
+const t = ui[lang];
+const home = pagePath(lang, 'home');
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href={home}>
+      <span class="wordmark__bn" lang="bn">প্রথম আলো</span>
+      <span class="wordmark__sub" lang="en">Pratham Aalo · Dawn</span>
+    </a>
+
+    <nav class="site-nav" aria-label={t.primaryNav}>
+      <ul class="site-nav__list">
+        {
+          NAV_ITEMS.map((item) => (
+            <li>
+              <a
+                class="site-nav__link"
+                href={pagePath(lang, item.slug)}
+                aria-current={item.slug === slug ? 'page' : undefined}
+              >
+                {t.nav[item.key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      {!hideToggle && <LangToggle lang={lang} slug={slug} href={toggleHref} targetLang={toggleLang} />}
+
+      <details class="mobile-menu">
+        <summary class="mobile-menu__button">
+          <span class="mobile-menu__label-open">{t.menu}</span>
+          <span class="mobile-menu__label-close">{t.close}</span>
+          <svg class="mobile-menu__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 7.5 C 9 7.2, 15 7.8, 20 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M4 12.4 C 8 12.7, 16 12.1, 20 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M4 17.3 C 10 17, 15 17.6, 20 17.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </summary>
+        <nav class="mobile-menu__panel" aria-label={t.primaryNav}>
+          <p class="mobile-menu__title small-label">{t.primaryNav}</p>
+          <ul class="mobile-menu__list">
+            {
+              NAV_ITEMS.map((item) => (
+                <li>
+                  <a
+                    class="mobile-menu__link"
+                    href={pagePath(lang, item.slug)}
+                    aria-current={item.slug === slug ? 'page' : undefined}
+                  >
+                    {t.nav[item.key]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mobile-menu__title small-label">{t.footerNav}</p>
+          <ul class="mobile-menu__list mobile-menu__list--secondary">
+            {
+              FOOTER_PAGES.map((p) => (
+                <li>
+                  <a
+                    class="mobile-menu__link mobile-menu__link--secondary"
+                    href={pagePath(lang, p)}
+                    aria-current={p === slug ? 'page' : undefined}
+                  >
+                    {t.pageNames[p]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: var(--header-z);
+    background: var(--alpana);
+    border-bottom: var(--border-stitch);
+  }
+
+  .site-header__inner {
+    position: relative;
+    z-index: calc(var(--header-z) + 2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--header-bar-min-h);
+    background: var(--alpana);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--touch-min);
+    padding-block: var(--space-2);
+    color: var(--ink);
+    text-decoration: none;
+    line-height: var(--leading-tight);
+  }
+
+  .wordmark__bn {
+    font-family: var(--font-display);
+    font-size: var(--wordmark-bn-size);
+    font-weight: var(--font-weight-regular);
+    color: var(--ink);
+    line-height: var(--leading-tight);
+  }
+
+  .wordmark__sub {
+    font-family: var(--font-text);
+    font-size: var(--wordmark-sub-size);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wordmark);
+    color: var(--ink-soft);
+    line-height: var(--leading-tight);
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--nav-gap);
+    list-style: none;
+  }
+
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding-block: var(--space-2);
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: var(--border-ink) solid transparent;
+  }
+
+  .site-nav__link:hover {
+    color: var(--red-oxide);
+    border-bottom-color: var(--red-oxide);
+  }
+
+  .site-nav__link[aria-current='page'] {
+    color: var(--red-oxide);
+    border-bottom-color: var(--red-oxide);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* ---- Mobile menu (native details/summary) ---- */
+  .mobile-menu {
+    position: static;
+  }
+
+  .mobile-menu__button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    color: var(--ink);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-1);
+    background: var(--alpana);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .mobile-menu__button::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .mobile-menu__label-close {
+    display: none;
+  }
+
+  .mobile-menu[open] .mobile-menu__label-open {
+    display: none;
+  }
+
+  .mobile-menu[open] .mobile-menu__label-close {
+    display: inline;
+  }
+
+  .mobile-menu__panel {
+    position: fixed;
+    inset: 0;
+    z-index: var(--header-z);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: calc(var(--header-bar-min-h) + var(--space-5)) var(--gutter) var(--space-8);
+    background: var(--alpana);
+    overflow-y: auto;
+  }
+
+  .mobile-menu:not([open]) .mobile-menu__panel {
+    display: none;
+  }
+
+  .mobile-menu__title {
+    margin: var(--space-3) 0 var(--space-1);
+  }
+
+  .mobile-menu__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    min-height: var(--button-min-h);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: var(--border-stitch);
+  }
+
+  .mobile-menu__link:hover,
+  .mobile-menu__link[aria-current='page'] {
+    color: var(--red-oxide);
+  }
+
+  .mobile-menu__link--secondary {
+    font-family: var(--font-text);
+    font-size: var(--step-1);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  @media (min-width: 60rem) {
+    .site-header {
+      position: sticky;
+      top: 0;
+    }
+
+    .site-nav {
+      display: block;
+      margin-inline-start: auto;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>

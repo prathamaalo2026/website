@@ -1,0 +1,46 @@
+---
+/**
+ * Alpana border — a single-line rice-paste pattern (lotus petals + dots),
+ * used as a top border on the home page and the 404 (§5.2).
+ * Drawn as stroked paths, ink at ~20% on white. Pattern tiles at 40px.
+ */
+interface Props {
+  id?: string;
+}
+const uid = `alpana-${Math.random().toString(36).slice(2, 8)}`;
+const { id } = Astro.props;
+---
+
+<svg
+  class="alpana"
+  width="100%"
+  height="26"
+  aria-hidden="true"
+  focusable="false"
+  preserveAspectRatio="xMinYMid slice"
+>
+  <defs>
+    <pattern id={id ?? uid} width="40" height="26" patternUnits="userSpaceOnUse">
+      <g fill="none" stroke="var(--ink)" stroke-opacity="0.22" stroke-width="1.4" stroke-linecap="round">
+        <path d="M20 4 C 26 9, 27 15, 23 20 C 22 21.5, 21 22, 20 23 C 19 22, 18 21.5, 17 20 C 13 15, 14 9, 20 4 Z"></path>
+        <path d="M20 8.5 C 22.6 11, 23 14.6, 20 18"></path>
+        <path d="M0 21 C 3 15, 7 11, 11 8"></path>
+        <path d="M29 8 C 33 11, 37 15, 40 21"></path>
+      </g>
+      <g fill="var(--ink)" fill-opacity="0.22">
+        <circle cx="0" cy="7" r="1.6"></circle>
+        <circle cx="40" cy="7" r="1.6"></circle>
+        <circle cx="20" cy="25" r="1.2"></circle>
+      </g>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="100%" height="26" fill={`url(#${id ?? uid})`}></rect>
+</svg>
+
+<style>
+  .alpana {
+    display: block;
+    width: 100%;
+    height: var(--alpana-height);
+  }
+</style>
