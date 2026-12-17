@@ -23,7 +23,10 @@ at 360px.
 | `decided` | স্থির হয়েছে | Decided | `<DecisionList>` — decided column |
 | `deciding` | এখনও স্থির হয়নি | Still deciding | `<DecisionList>` — open column |
 | `openQuestionHint` | আপনার মত জানান | Tell us what you think | `<OpenQuestion>` contact hint |
-| `formOpensNewTab` | নতুন ট্যাবে গুগল ফর্ম খুলবে | Opens the Google Form in a new tab | `<FormHandoff>` note |
+| `formButton.membership` / `formButton.place` | তথ্য পাঠান / জায়গার খবর পাঠান | Send details / Send place details | `<FormHandoff>` submit buttons |
+| `forms.*` | পাঠানো হচ্ছে… / ধন্যবাদ… / ঘরটি পূরণ করুন… | Form field labels, validation errors, sending/saved banners | `<FormHandoff>` on `/bn/join` and `/bn/find-a-place` |
+| `pageNames.notes` | মাঠের খাতা | Field notes | Footer nav, mobile menu, Field Notes page title |
+| `hero.*` / `nextStep.*` / `notes.*` | আমাদের ভাবনা পড়ুন / এর পর কী করতে পারেন / সব মাঠের খাতা পড়ুন… | Hero secondary CTA, trust line, reading-page NextStep bridge, Field Notes links | Home hero, reading pages, Field Notes preview |
 | `model.source` | উৎস | Source | `<ModelCard>` source link label |
 | `mailtoSubject` | ওয়েবসাইট থেকে চিঠি | Hello from the website | Email link subject |
 | `notFound.title` | পাতা খুঁজে পাওয়া যায়নি | Page not found | 404 tab title (`NotFound.astro` also has this string) |
@@ -56,18 +59,19 @@ at 360px.
   "নথিভুক্ত সংস্থা নয়", "এখন ৪টি ধাপের মধ্যে ১ম ধাপে আছি", "প্রথম আলো পত্রিকা, SECMOL বা সোনম ওয়াংচুকের সঙ্গে এর
   কোনো সম্পর্ক নেই।"
 
-## B. Bengali content from `docs/content.md` — please read for meaning and typos
+## B. Bengali content from `docs/content.md` and subsequent updates — please read for meaning and typos
 
 All 10 Bengali page files are in `src/content/pages/bn/`. Things to look at first:
 
-1. **FAQ table** (`src/content/faq/faq.yaml`): 9 Bengali answers (`a_bn`). The table is **skipped from Jonaki's
-   knowledge base** until the team removes the top-level `TODO(team)` line after reading every row. The "secular"
-   and "no connection to SECMOL" rows come from meeting discussions rather than a formal decision.
-2. **TBD wording** still shown in dev only, not in production or KB: who the school is for (`the-school`), the 10
-   norms list (`philosophy`), Pathshala (`learning-from`), NIOS plan (`the-school`, `roadmap`), place criteria
-   (`find-a-place`), who replies and when (`join`), People names/roles/cities (`people`).
-3. **People page**: each person must agree to their name (and spelling) being public before launch.
-4. **Bengali crisis reply** and **fixed widget replies** in `src/lib/jonaki/replies.ts` — see A above.
+1. **FAQ table** (`src/content/faq/faq.yaml`): 9 Bengali answers (`a_bn`). Enabled in Jonaki's knowledge base after review; the `volunteer` row was updated to match the 72-hour response time (`৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।`).
+2. **Newly drafted Bengali lines added after `docs/content.md`**:
+   - `bn/join.yaml` (`form`): `"৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"`
+   - `bn/learning-from.yaml` (`pathshala`, `pathashaala-kfi`): Pathshala (Srotoshwini Trust, Vadodara) and Pathashaala (KFI, Vallipuram) cards — please check natural phrasing and transliteration.
+   - `bn/privacy.yaml`: Updated the form storage sentence to describe the on-site forms saving directly to the group's Google Sheet (`'যুক্ত হোন' আর 'জায়গার খোঁজে' পাতার ফর্মের উত্তর সরাসরি আমাদের দলের গুগল শিটে জমা হয়...`).
+   - `bn/notes.yaml`, `bn/home.yaml`, `bn/philosophy.yaml`, `bn/the-school.yaml`: Drafted Field Notes (`মাঠের খাতা`), Home preview (`শুরু করার তিনটি পথ`, `মাঠের খাতা`), and primer marginalia notes — please check natural চলিত ভাষা phrasing.
+3. **Remaining TBD wording** still shown in dev only, not in production or KB: place criteria / land size (`find-a-place`), People names/roles/cities (`people`).
+4. **People page**: each person must agree to their name (and spelling) being public before launch.
+5. **Bengali crisis reply** and **fixed widget replies** in `src/lib/jonaki/replies.ts` — see A above.
 
 ## C. What is intentionally not translated
 

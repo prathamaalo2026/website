@@ -6,8 +6,11 @@
 import BaseLayout from './BaseLayout.astro';
 import SectionRenderer from '../components/SectionRenderer.astro';
 import TodoBlock from '../components/TodoBlock.astro';
+import NextStep from '../components/NextStep.astro';
 import { getPage, metaDescription } from '../lib/content';
 import type { Lang, PageSlug } from '../i18n/ui';
+
+const NEXT_STEP_PAGES = new Set<PageSlug>(['philosophy', 'the-school', 'learning-from', 'roadmap', 'notes']);
 
 interface Props {
   lang: Lang;
@@ -40,6 +43,8 @@ const description = metaDescription(data);
       </>
     ))
   }
+
+  {NEXT_STEP_PAGES.has(slug) && <NextStep lang={lang} slug={slug} />}
 </BaseLayout>
 
 <style>

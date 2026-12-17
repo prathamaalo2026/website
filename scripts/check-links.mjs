@@ -93,16 +93,13 @@ for (const [route, html] of pages) {
     if (url.origin !== 'http://prathamaalo.test') continue;
 
     const pathname = url.pathname;
-    if (!fileForPath(pathname)) {
+    const targetFile = fileForPath(pathname);
+    if (!targetFile) {
       problems.push(`${route}: missing target for ${attr}="${raw}" (${pathname})`);
       continue;
     }
     if (url.hash) {
-      const targetRoute = pathname.endsWith('/')
-        ? pathname
-        : pathname.endsWith('.html')
-          ? routeForFile(fileForPath(pathname))
-          : pathname;
+      const targetRoute = routeForFile(targetFile);
       if (!hasAnchor(targetRoute, url.hash.slice(1))) {
         problems.push(`${route}: missing anchor for ${attr}="${raw}" (#${url.hash.slice(1)})`);
       }

@@ -29,6 +29,7 @@ const { class: className } = Astro.props;
   <!-- ground: white paper with a slightly uneven ink horizon line -->
   <rect x="0" y="232" width="360" height="48" fill="var(--alpana)"></rect>
   <path
+    class="sunrise__horizon"
     d="M 0 232 C 60 231, 120 233, 180 232 S 300 231, 360 232"
     fill="none"
     stroke="var(--ink)"
@@ -45,7 +46,13 @@ const { class: className } = Astro.props;
   }
 
   .sunrise__disc {
-    animation: sunrise-rise var(--sunrise-duration) cubic-bezier(0.22, 0.8, 0.3, 1) 1 both;
+    animation: sunrise-rise var(--sunrise-duration) var(--ease-calm) 1 both;
+  }
+
+  .sunrise__horizon {
+    stroke-dasharray: var(--horizon-stroke-len);
+    stroke-dashoffset: var(--horizon-stroke-len);
+    animation: horizon-draw var(--motion-slow) var(--ease-calm) 1 forwards;
   }
 
   @keyframes sunrise-rise {
@@ -57,10 +64,21 @@ const { class: className } = Astro.props;
     }
   }
 
+  @keyframes horizon-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .sunrise__disc {
       animation: none;
       transform: none;
+    }
+    .sunrise__horizon {
+      animation: none;
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
     }
   }
 </style>

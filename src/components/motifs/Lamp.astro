@@ -53,4 +53,28 @@ const { class: className, title } = Astro.props;
     width: var(--lamp-size);
     height: auto;
   }
+
+  .lamp__flame {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: lamp-warmth calc(var(--jonaki-flame-duration) * 2.4) ease-in-out infinite;
+  }
+
+  @keyframes lamp-warmth {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    50% {
+      opacity: 0.88;
+      transform: scaleY(0.94);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lamp__flame {
+      animation: none;
+    }
+  }
 </style>

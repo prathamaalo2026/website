@@ -524,8 +524,8 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
       <SystemEntry
         name="FormHandoff"
         principle="Openness and transparency; privacy."
-        dos="Explains what the Google Form asks and what happens next, then the button. Shows a dev-only TODO when the form URL is missing; falls back to email so the button is never dead."
-        donts="Never embed a tracking form or collect personal data on this site; never show a dead button."
+        dos="Explains what the form asks and what happens next, then renders the bilingual form posting to POST /api/submit (Google Apps Script → Google Sheet) with an email fallback."
+        donts="Never store form entries on the website server, never show a dead button, and never require ID uploads upfront."
       >
         <div slot="en">
           <FormHandoff body={formEn.kind === 'formHandoff' ? formEn.body : ''} form="membership" todo={formEn.todo} lang="en" />

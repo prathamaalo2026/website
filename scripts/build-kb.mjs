@@ -33,6 +33,7 @@ const PAGES = [
   'the-school',
   'learning-from',
   'roadmap',
+  'notes',
   'join',
   'find-a-place',
   'people',
@@ -42,7 +43,7 @@ const PAGES = [
 const LANGS = ['en', 'bn'];
 const TOKEN_LIMIT_FOR_ALL = 6000;
 
-const SKIP_KEYS = new Set(['id', 'kind', 'to', 'shape', 'form', 'source', 'todo', 'page']);
+const SKIP_KEYS = new Set(['id', 'kind', 'to', 'toSection', 'linkTo', 'shape', 'form', 'source', 'todo', 'page', 'marginalia']);
 
 function hasTodo(value) {
   return typeof value === 'string' && value.includes('TODO(team)');
@@ -120,6 +121,7 @@ function buildChunks() {
       }
 
       for (const section of data.sections || []) {
+        if (section.kind === 'notesPreview') continue; // preview of /notes; full chunks live on /notes
         if (hasTodo(section.todo)) continue; // whole section unconfirmed
         const text = textOf(section);
         if (!text) continue;

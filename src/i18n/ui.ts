@@ -15,6 +15,7 @@ export const PAGE_SLUGS = [
   'the-school',
   'learning-from',
   'roadmap',
+  'notes',
   'join',
   'find-a-place',
   'people',
@@ -34,7 +35,7 @@ export const NAV_ITEMS: { slug: PageSlug; key: 'philosophy' | 'school' | 'roadma
 ];
 
 /** Pages linked from the footer. */
-export const FOOTER_PAGES: PageSlug[] = ['learning-from', 'people', 'contact', 'privacy'];
+export const FOOTER_PAGES: PageSlug[] = ['notes', 'learning-from', 'people', 'contact', 'privacy'];
 
 export const PAGES_WITHOUT_HOME: PageSlug[] = PAGE_SLUGS.filter((p) => p !== 'home');
 
@@ -69,8 +70,35 @@ export interface UiStrings {
     membership: string;
     place: string;
   };
-  formOpensNewTab: string;
-  formUrlMissing: string;
+  forms: {
+    sending: string;
+    savedMembership: string;
+    savedPlace: string;
+    invalid: string;
+    requiredField: string;
+    tooLongField: string;
+    rateLimited: string;
+    error: string;
+    unconfiguredDev: string;
+    emailAlternative: string;
+    honeypotLabel: string;
+    membershipFields: {
+      name: string;
+      contact: string;
+      city: string;
+      languages: string;
+      hours: string;
+      role: string;
+    };
+    placeFields: {
+      location: string;
+      placeType: string;
+      owner: string;
+      relation: string;
+      contact: string;
+      notes: string;
+    };
+  };
   model: {
     borrow: string;
     different: string;
@@ -78,6 +106,25 @@ export interface UiStrings {
   };
   mailtoSubject: string;
   homeTitle: string;
+  hero: {
+    primaryCta: string;
+    secondaryCta: string;
+    trustNote: string;
+  };
+  nextStep: {
+    heading: string;
+    joinTitle: string;
+    joinText: string;
+    joinCta: string;
+    placeTitle: string;
+    placeText: string;
+    placeCta: string;
+    notesLink: string;
+  };
+  notes: {
+    allNotesLink: string;
+    readMore: string;
+  };
   notFound: {
     title: string;
     heading: string;
@@ -128,6 +175,7 @@ export const ui: Record<Lang, UiStrings> = {
       'the-school': 'The school we dream of', // doc
       'learning-from': "Who we're learning from", // doc
       roadmap: 'The road ahead', // doc
+      notes: 'Field notes',
       join: 'Join us', // doc
       'find-a-place': 'Help us find a place', // doc
       people: 'Who we are', // doc
@@ -148,11 +196,38 @@ export const ui: Record<Lang, UiStrings> = {
     writeToUs: 'Write to us',
     openQuestionHint: 'Tell us what you think',
     formButton: {
-      membership: 'Open the membership form',
-      place: 'Tell us about a place',
+      membership: 'Send details',
+      place: 'Send place details',
     },
-    formOpensNewTab: 'Opens the Google Form in a new tab',
-    formUrlMissing: 'TODO(team): paste the Google Form URL in src/config.ts',
+    forms: {
+      sending: 'Sending…',
+      savedMembership: 'Thank you. Your details are saved — someone from the group will write back within 72 hours.',
+      savedPlace: 'Thank you. Your place details are saved — we will review them and get in touch.',
+      invalid: 'Please fill in the marked fields before sending.',
+      requiredField: 'Please fill in this field.',
+      tooLongField: 'Please keep this shorter.',
+      rateLimited: 'Please wait a minute before sending another submission.',
+      error: 'Could not send the form just now. You can write to us directly instead:',
+      unconfiguredDev: 'TODO(team): set GOOGLE_SHEET_WEBHOOK_URL in .env / Vercel (see docs/forms-google-sheet.md).',
+      emailAlternative: 'Or write to us by email',
+      honeypotLabel: 'Leave this field blank',
+      membershipFields: {
+        name: 'Your name',
+        contact: 'Contact (email or phone)',
+        city: 'City or town',
+        languages: 'Languages you read and speak',
+        hours: 'Roughly how many hours a week you can give',
+        role: 'What you would like to do',
+      },
+      placeFields: {
+        location: 'District, block, village',
+        placeType: 'What the place is (land, old building, existing school…)',
+        owner: 'Who owns it (if known)',
+        relation: 'Your relation to the place',
+        contact: 'How to reach you (email or phone)',
+        notes: 'Anything else helpful (optional)',
+      },
+    },
     model: {
       borrow: "What we'd borrow",
       different: 'What would be different for us',
@@ -160,6 +235,25 @@ export const ui: Record<Lang, UiStrings> = {
     },
     mailtoSubject: 'Hello from the website',
     homeTitle: 'Pratham Aalo · প্রথম আলো — Dawn',
+    hero: {
+      primaryCta: 'Join our circle',
+      secondaryCta: 'Read what we believe',
+      trustNote: 'Phase 1 of 4 · Volunteer group · Replies within 72 hours · No money asked',
+    },
+    nextStep: {
+      heading: 'Where to go from here',
+      joinTitle: 'Help shape the work',
+      joinText: 'A few focused hours a month — teaching, research, design, or registration help. Replies within 72 hours.',
+      joinCta: 'Join us',
+      placeTitle: 'Know a rural place in Bengal?',
+      placeText: 'Tell us about land, an old building, or an existing school we could visit.',
+      placeCta: 'Find a place',
+      notesLink: 'Read our Field Notes',
+    },
+    notes: {
+      allNotesLink: 'Read all Field Notes',
+      readMore: 'Read note',
+    },
     notFound: {
       title: 'Page not found',
       heading: 'This lamp is not on that path.',
@@ -208,6 +302,7 @@ export const ui: Record<Lang, UiStrings> = {
       'the-school': 'যে স্কুলের স্বপ্ন দেখি', // doc
       'learning-from': 'যাঁদের থেকে শিখছি', // doc
       roadmap: 'পথচলা', // doc
+      notes: 'মাঠের খাতা', // drafted
       join: 'যুক্ত হোন', // doc
       'find-a-place': 'জায়গার খোঁজে', // doc
       people: 'আমরা কারা', // doc
@@ -228,11 +323,38 @@ export const ui: Record<Lang, UiStrings> = {
     writeToUs: 'চিঠি লিখুন', // doc words
     openQuestionHint: 'আপনার মত জানান', // drafted
     formButton: {
-      membership: 'ফর্মটি পূরণ করুন', // doc words (FAQ BN row)
-      place: 'জায়গার খবর জানান', // doc words (home door BN)
+      membership: 'তথ্য পাঠান', // drafted
+      place: 'জায়গার খবর পাঠান', // drafted
     },
-    formOpensNewTab: 'নতুন ট্যাবে গুগল ফর্ম খুলবে', // drafted
-    formUrlMissing: 'TODO(team): paste the Google Form URL in src/config.ts',
+    forms: {
+      sending: 'পাঠানো হচ্ছে…', // drafted
+      savedMembership: 'ধন্যবাদ। আপনার তথ্য জমা হয়েছে — ৭২ ঘণ্টার মধ্যে দলের কেউ উত্তর দেবেন।', // drafted
+      savedPlace: 'ধন্যবাদ। জায়গার তথ্য জমা হয়েছে — আমরা পড়ে আপনার সঙ্গে যোগাযোগ করব।', // drafted
+      invalid: 'দয়া করে চিহ্নিত ঘরগুলো পূরণ করুন।', // drafted
+      requiredField: 'এই ঘরটি পূরণ করা জরুরি।', // drafted
+      tooLongField: 'লেখাটি আরেকটু ছোট করুন।', // drafted
+      rateLimited: 'একটু পরে আবার চেষ্টা করুন।', // drafted
+      error: 'এই মুহূর্তে ফর্ম পাঠানো গেল না। চাইলে সরাসরি চিঠি লিখতে পারেন:', // drafted
+      unconfiguredDev: 'TODO(team): set GOOGLE_SHEET_WEBHOOK_URL in .env / Vercel (see docs/forms-google-sheet.md).',
+      emailAlternative: 'অথবা সরাসরি ইমেল করুন', // drafted
+      honeypotLabel: 'এই ঘরটি খালি রাখুন', // drafted
+      membershipFields: {
+        name: 'আপনার নাম', // drafted
+        contact: 'যোগাযোগ (ইমেল বা ফোন)', // drafted
+        city: 'শহর বা এলাকা', // drafted
+        languages: 'কোন কোন ভাষা পড়তে ও বলতে পারেন', // drafted
+        hours: 'সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন', // drafted
+        role: 'কী করতে চান', // drafted
+      },
+      placeFields: {
+        location: 'জেলা, ব্লক, গ্রাম', // drafted
+        placeType: 'জায়গাটা কী (জমি, পুরনো বাড়ি, চালু স্কুল…)', // drafted
+        owner: 'মালিক কে (জানা থাকলে)', // drafted
+        relation: 'আপনার সঙ্গে জায়গার সম্পর্ক', // drafted
+        contact: 'আপনাকে কীভাবে পৌঁছানো যাবে (ইমেল বা ফোন)', // drafted
+        notes: 'বাড়তি কিছু জানাতে চাইলে (ঐচ্ছিক)', // drafted
+      },
+    },
     model: {
       borrow: 'যা নেব', // doc (SECMOL BN)
       different: 'আমাদের ক্ষেত্রে আলাদা', // doc (SECMOL BN)
@@ -240,6 +362,25 @@ export const ui: Record<Lang, UiStrings> = {
     },
     mailtoSubject: 'ওয়েবসাইট থেকে চিঠি', // drafted
     homeTitle: 'প্রথম আলো · Pratham Aalo — ভোরের প্রথম আলো',
+    hero: {
+      primaryCta: 'যুক্ত হোন', // doc
+      secondaryCta: 'আমাদের ভাবনা পড়ুন', // drafted
+      trustNote: '৪টি ধাপের ১ম ধাপ · স্বেচ্ছাসেবী দল · ৭২ ঘণ্টার মধ্যে উত্তর · কোনো টাকা নেওয়া হয় না', // drafted
+    },
+    nextStep: {
+      heading: 'এর পর কী করতে পারেন', // drafted
+      joinTitle: 'কাজে হাত লাগান', // drafted
+      joinText: 'মাসে কয়েক ঘণ্টা — পড়ানো, খোঁজখবর, লেখা বা আইনি সাহায্য। ৭২ ঘণ্টার মধ্যে উত্তর দেওয়া হয়।', // drafted
+      joinCta: 'যুক্ত হোন', // doc
+      placeTitle: 'গ্রামবাংলায় কোনো জায়গার খোঁজ জানেন?', // drafted
+      placeText: 'জমি, পুরনো বাড়ি বা চালু স্কুলের খবর থাকলে আমাদের জানান।', // drafted
+      placeCta: 'জায়গার খোঁজ দিন', // doc
+      notesLink: 'মাঠের খাতা পড়ুন', // drafted
+    },
+    notes: {
+      allNotesLink: 'সব মাঠের খাতা পড়ুন', // drafted
+      readMore: 'পুরোটা পড়ুন', // drafted
+    },
     notFound: {
       title: 'পাতা খুঁজে পাওয়া যায়নি', // drafted
       heading: 'এই প্রদীপ এই পথে নেই।', // drafted

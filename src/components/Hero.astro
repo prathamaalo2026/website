@@ -5,17 +5,30 @@
  * the sunrise motif is the only motion on the site (once, 1.2 s).
  */
 import Sunrise from './motifs/Sunrise.astro';
+import ActionLink from './ActionLink.astro';
+import { pagePath, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   wordmark: string;
   sub: string;
   line: string;
+  lang?: Lang;
+  showActions?: boolean;
   /** The home page uses the single h1; component samples nest lower. */
   headingLevel?: 1 | 2 | 3 | 4;
   headingId?: string;
 }
 
-const { wordmark, sub, line, headingLevel = 1, headingId = 'hero-title' } = Astro.props;
+const {
+  wordmark,
+  sub,
+  line,
+  lang = 'en',
+  headingLevel = 1,
+  showActions = headingLevel === 1,
+  headingId = 'hero-title',
+} = Astro.props;
+const t = ui[lang];
 const HeroHeading = (`h${headingLevel}`) as 'h1' | 'h2' | 'h3' | 'h4';
 // Only the page hero is a labelled section landmark; samples on /system are plain wrappers
 // (both languages show the same wordmark, so two named landmarks would collide).
@@ -30,6 +43,21 @@ const HeroRoot = headingLevel === 1 ? 'section' : 'div';
         <span class="hero__sub" lang="en">{sub}</span>
       </HeroHeading>
       <p class="hero__line">{line}</p>
+      {
+        showActions && (
+          <div class="hero__cta-wrap">
+            <div class="hero__actions">
+              <ActionLink href={pagePath(lang, 'join')} variant="primary" lang={lang} arrow>
+                {t.hero.primaryCta}
+              </ActionLink>
+              <ActionLink href={pagePath(lang, 'philosophy')} variant="secondary" lang={lang}>
+                {t.hero.secondaryCta}
+              </ActionLink>
+            </div>
+            <p class="hero__trust">{t.hero.trustNote}</p>
+          </div>
+        )
+      }
     </div>
     <div class="hero__art">
       <Sunrise />
@@ -83,6 +111,24 @@ const HeroRoot = headingLevel === 1 ? 'section' : 'div';
     font-size: var(--step-2);
     line-height: var(--leading-body);
     color: var(--ink);
+  }
+
+  .hero__cta-wrap {
+    margin-top: var(--space-5);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .hero__trust {
+    margin-top: var(--space-3);
+    font-size: var(--step--1);
+    line-height: var(--leading-body);
+    color: var(--ink-soft);
   }
 
   .hero__art {

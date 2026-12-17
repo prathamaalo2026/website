@@ -1,0 +1,122 @@
+---
+/**
+ * NextStep — calm dual-CTA editorial band placed at the bottom of deep reading
+ * pages (philosophy, the-school, learning-from, roadmap, notes) so readers
+ * always have a clear, respectful next action (join or share a place).
+ */
+import { pagePath, ui, type Lang, type PageSlug } from '../i18n/ui';
+import ActionLink from './ActionLink.astro';
+
+interface Props {
+  lang: Lang;
+  slug: PageSlug;
+}
+
+const { lang, slug } = Astro.props;
+const t = ui[lang];
+---
+
+<aside class="next-step band--mati" aria-labelledby={`next-step-${slug}`}>
+  <div class="container">
+    <h2 class="next-step__heading" id={`next-step-${slug}`}>{t.nextStep.heading}</h2>
+    <div class="next-step__grid">
+      <div class="next-step__card next-step__card--primary">
+        <h3 class="next-step__title">{t.nextStep.joinTitle}</h3>
+        <p class="next-step__text">{t.nextStep.joinText}</p>
+        <div class="next-step__action">
+          <ActionLink href={pagePath(lang, 'join')} variant="primary" lang={lang} arrow>
+            {t.nextStep.joinCta}
+          </ActionLink>
+        </div>
+      </div>
+      <div class="next-step__card">
+        <h3 class="next-step__title">{t.nextStep.placeTitle}</h3>
+        <p class="next-step__text">{t.nextStep.placeText}</p>
+        <div class="next-step__links">
+          <ActionLink href={pagePath(lang, 'find-a-place')} variant="secondary" lang={lang} arrow>
+            {t.nextStep.placeCta}
+          </ActionLink>
+          {
+            slug !== 'notes' && (
+              <a class="next-step__notes" href={pagePath(lang, 'notes')}>
+                {t.nextStep.notesLink}
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .next-step {
+    margin-top: var(--space-6);
+  }
+
+  .next-step__heading {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .next-step__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .next-step__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--card-pad);
+    background: var(--alpana);
+    border: var(--border-ink) solid var(--ink);
+    border-radius: var(--radius-0);
+  }
+
+  .next-step__card--primary {
+    border-top-width: var(--border-accent-width);
+    border-top-color: var(--red-oxide);
+  }
+
+  .next-step__title {
+    font-size: var(--step-2);
+    line-height: var(--leading-heading);
+  }
+
+  .next-step__text {
+    max-width: var(--measure);
+    font-size: var(--step-0);
+    line-height: var(--leading-body);
+    color: var(--ink-soft);
+  }
+
+  .next-step__action,
+  .next-step__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-2);
+  }
+
+  .next-step__notes {
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    color: var(--red-oxide);
+  }
+
+  @media (min-width: 56rem) {
+    .next-step__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--grid-gap);
+      align-items: stretch;
+    }
+
+    .next-step__card {
+      padding: var(--card-pad-lg);
+    }
+  }
+</style>

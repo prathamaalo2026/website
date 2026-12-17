@@ -6,6 +6,7 @@ import type { Lang, PageSlug } from '../i18n/ui';
 export interface SectionBase {
   id: string;
   heading?: string;
+  marginalia?: string;
   todo?: string;
 }
 
@@ -55,6 +56,21 @@ export type Section =
   | (SectionBase & { kind: 'formHandoff'; heading?: string; body: string; form: 'membership' | 'place' })
   | (SectionBase & { kind: 'callout'; heading?: string; body: string })
   | (SectionBase & { kind: 'criteria'; heading: string; items: { text?: string; todo?: string }[] })
+  | (SectionBase & {
+      kind: 'notesPreview';
+      heading: string;
+      lead?: string;
+      items: { tag: string; title: string; summary: string; toSection: string }[];
+    })
+  | (SectionBase & {
+      kind: 'fieldNote';
+      tag: string;
+      title: string;
+      lead: string;
+      paragraphs: string[];
+      linkLabel?: string;
+      linkTo?: PageSlug;
+    })
   | (SectionBase & {
       kind: 'people';
       heading?: string;

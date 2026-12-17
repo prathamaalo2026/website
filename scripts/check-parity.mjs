@@ -22,6 +22,7 @@ const PAGES = [
   'the-school',
   'learning-from',
   'roadmap',
+  'notes',
   'join',
   'find-a-place',
   'people',

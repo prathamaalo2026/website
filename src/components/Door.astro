@@ -47,6 +47,9 @@ const { href, title, text, shape } = Astro.props;
     background: var(--alpana);
     border: var(--border-ink) solid var(--ink);
     border-radius: var(--radius-0);
+    transition:
+      background-color var(--motion-medium) var(--ease-calm),
+      border-color var(--motion-medium) var(--ease-calm);
   }
 
   /* three different outlines — a page, a hand, a house — not identical cards */
@@ -116,6 +119,11 @@ const { href, title, text, shape } = Astro.props;
     width: var(--door-go-size);
     height: var(--door-go-size);
     color: var(--red-oxide);
+    transition: transform var(--motion-fast) var(--ease-calm);
+  }
+
+  .door:hover .door__go {
+    transform: translateX(var(--arrow-glide));
   }
 
   .door__go svg {

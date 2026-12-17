@@ -152,6 +152,17 @@
   --door-icon-size: 3.25rem;
   --door-go-size: 1.5rem;
 
+  /* Motion — calm, editorial craft transitions (disabled under reduced-motion) */
+  --ease-calm: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --motion-fast: 180ms;
+  --motion-medium: 260ms;
+  --motion-slow: 900ms;
+  --motion-path-flow: 9s;
+  --band-pad: var(--space-7);
+  --arrow-glide: 4px;
+  --horizon-stroke-len: 370;
+  --path-flow-step: 10.1;
+
   /* Cards / blocks */
   --card-pad: var(--space-5);
   --card-pad-lg: var(--space-6);

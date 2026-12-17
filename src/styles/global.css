@@ -100,6 +100,9 @@ a {
   text-decoration: underline;
   text-decoration-thickness: var(--underline-thickness);
   text-underline-offset: var(--underline-offset);
+  transition:
+    color var(--motion-fast) var(--ease-calm),
+    text-decoration-thickness var(--motion-fast) var(--ease-calm);
 }
 
 a:hover {
@@ -261,6 +264,10 @@ ol {
   background: var(--alpana);
   color: var(--ink);
   cursor: pointer;
+  transition:
+    background-color var(--motion-fast) var(--ease-calm),
+    border-color var(--motion-fast) var(--ease-calm),
+    color var(--motion-fast) var(--ease-calm);
 }
 
 .btn:hover {
@@ -286,6 +293,30 @@ ol {
   flex: none;
   width: 1.15em;
   height: 1.15em;
+  transition: transform var(--motion-fast) var(--ease-calm);
+}
+
+.btn:hover .btn__icon {
+  transform: translateX(var(--arrow-glide));
+}
+
+/* Mud-wall section band — never the page background (§2) */
+.band--mati {
+  background: var(--mati); /* unslop-ignore: mud-wall band, sampled from sun-dried mud walls, not a default cream */
+  border-top: var(--border-stitch);
+  border-bottom: var(--border-stitch);
+  padding-block: var(--band-pad);
+}
+
+/* Cross-document view transitions — quiet page turn without JS */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-fast);
+  animation-timing-function: var(--ease-calm);
 }
 
 /* ------------------------------------------------------------------
@@ -320,6 +351,9 @@ ol {
  * Reduced motion — the sunrise is the only motion; stop it too (§1 calm)
  * ------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
   html {
     scroll-behavior: auto;
   }

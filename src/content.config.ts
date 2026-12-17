@@ -20,6 +20,7 @@ const sectionSchema = z.discriminatedUnion('kind', [
     kind: z.literal('phases-mini'),
     heading: z.string(),
     body: z.string(),
+    marginalia: z.string().optional(),
     todo: z.string().optional(),
   }),
   z.object({
@@ -40,6 +41,7 @@ const sectionSchema = z.discriminatedUnion('kind', [
     kind: z.literal('story'),
     heading: z.string(),
     paragraphs: z.array(z.string()),
+    marginalia: z.string().optional(),
     todo: z.string().optional(),
   }),
   z.object({
@@ -48,6 +50,7 @@ const sectionSchema = z.discriminatedUnion('kind', [
     heading: z.string(),
     quote: z.string(),
     body: z.string(),
+    marginalia: z.string().optional(),
     todo: z.string().optional(),
   }),
   z.object({
@@ -70,6 +73,7 @@ const sectionSchema = z.discriminatedUnion('kind', [
     kind: z.literal('prose'),
     heading: z.string().optional(),
     body: z.string(),
+    marginalia: z.string().optional(),
     todo: z.string().optional(),
   }),
   z.object({
@@ -150,6 +154,33 @@ const sectionSchema = z.discriminatedUnion('kind', [
   }),
   z.object({
     id: z.string(),
+    kind: z.literal('notesPreview'),
+    heading: z.string(),
+    lead: z.string().optional(),
+    items: z.array(
+      z.object({
+        tag: z.string(),
+        title: z.string(),
+        summary: z.string(),
+        toSection: z.string(),
+      }),
+    ),
+    todo: z.string().optional(),
+  }),
+  z.object({
+    id: z.string(),
+    kind: z.literal('fieldNote'),
+    tag: z.string(),
+    title: z.string(),
+    lead: z.string(),
+    paragraphs: z.array(z.string()),
+    linkLabel: z.string().optional(),
+    linkTo: z.enum(['philosophy', 'the-school', 'learning-from', 'roadmap', 'join', 'find-a-place']).optional(),
+    marginalia: z.string().optional(),
+    todo: z.string().optional(),
+  }),
+  z.object({
+    id: z.string(),
     kind: z.literal('people'),
     heading: z.string().optional(),
     todo: z.string().optional(),
@@ -175,6 +206,7 @@ const pages = defineCollection({
       'the-school',
       'learning-from',
       'roadmap',
+      'notes',
       'join',
       'find-a-place',
       'people',

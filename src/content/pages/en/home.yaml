@@ -10,8 +10,10 @@ sections:
     kind: phases-mini
     heading: Where we are
     body: "We are at the very beginning — finding our people. The school itself is about five years away."
+    marginalia: "We meet online every week across Kolkata, Chennai, and Murshidabad, and take no donations before registration."
   - id: doors
     kind: doors
+    heading: Three ways in
     items:
       - title: What we believe
         text: "Our story, our values, and the school we dream of."
@@ -25,3 +27,20 @@ sections:
         text: "We're looking for land or a building in rural West Bengal. Tell us what you know."
         to: find-a-place
         shape: house
+  - id: field-notes
+    kind: notesPreview
+    heading: Field notes
+    lead: "Working notes from our weekly circles, school-model research, and open questions."
+    items:
+      - tag: "Phase 1 · People first"
+        title: "Why we are starting with people, not a building"
+        summary: "Why five years on the ground, evening learning circles, and legal help come before walls."
+        toSection: people-before-buildings
+      - tag: "Models · Research"
+        title: "What Ladakh taught us, and where Bengal is different"
+        summary: "Borrowing student-run living from SECMOL while adapting for Bengal's monsoon, heat, and rivers."
+        toSection: ladakh-to-bengal
+      - tag: "Pedagogy · Open inquiry"
+        title: "Hands first, mother tongue, and what we still don't know"
+        summary: "From making things to practical skills and NIOS — plus the home-language questions still open."
+        toSection: hands-and-language

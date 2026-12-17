@@ -1,0 +1,39 @@
+page: notes
+lang: en
+title: Field notes
+lede: "Working reflections from our weekly meetings, study of rural school models, and open questions on the ground."
+teamNote: "TODO(team): add dated notes from village visits and pilot circles once field trips begin."
+sections:
+  - id: people-before-buildings
+    kind: fieldNote
+    tag: "Phase 1 · Finding our people"
+    title: "Why we are starting with people, not a building"
+    lead: "A school does not begin when walls go up. Our four-phase plan gives about five years from 2026 to learn on the ground first."
+    paragraphs:
+      - "We live across Kolkata, Chennai, Murshidabad and elsewhere, meeting online every week while everyone keeps their regular work. Before we ask any family to trust us with their children's schooling, we need teachers, field contacts, illustrators, and legal help who understand trusts and societies in West Bengal."
+      - "In our discussions, we have kept coming back to starting small — perhaps with evening learning circles run by local young people long before any permanent building exists. Until we are a registered organisation, we do not accept donations."
+    linkLabel: "See the four-phase road ahead"
+    linkTo: roadmap
+    marginalia: "We publish what is still open alongside what is decided, rather than pretending a five-year effort is ready today."
+  - id: ladakh-to-bengal
+    kind: fieldNote
+    tag: "Models · Research notes"
+    title: "What Ladakh taught us, and where Bengal is different"
+    lead: "SECMOL showed us how a student-run residential community can tie learning to climate and daily life. Rural Bengal sets a very different test."
+    paragraphs:
+      - "Founded in 1988, SECMOL's campus at Phey near Leh is built with low-cost local methods and heated by the sun, with around seventy young people rotating responsibilities like cooking and keeping accounts. Together with Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, and Krishnamurti Foundation schools, it shaped our first compass."
+      - "At the same time, Bengal's heat, monsoon, floods, and river erosion are nothing like Ladakh's cold desert. Our children will be younger, we will work in Bengali and home languages, and we have explicitly ruled out high-fee models."
+    linkLabel: "Who we're learning from"
+    linkTo: learning-from
+    marginalia: "SECMOL inspires our thinking, though we have no formal connection with SECMOL or Sonam Wangchuk."
+  - id: hands-and-language
+    kind: fieldNote
+    tag: "Pedagogy · Open inquiry"
+    title: "Hands first, mother tongue, and what we still don't know"
+    lead: "Younger children learn by making — cooking, building, clay, and simple science — before heavy reading and writing."
+    paragraphs:
+      - "Our Applied Learning Model moves from hands first to practical skills with equal dignity, and then earning while learning for older students. Using NIOS (the National Institute of Open Schooling) would let students earn a nationally recognised certificate without forcing our timetable into a conventional exam mould."
+      - "Much stays open: which rural Bengal district fits best, at what age children should join, whether we register as a trust or a society, and how we support tribal home languages such as Santali alongside Bengali."
+    linkLabel: "Read about the school we dream of"
+    linkTo: the-school
+    marginalia: "Have classroom or rural Bengal field experience? Write to us or share a few hours via Join us."
