@@ -1,0 +1,50 @@
+# Copied from docs/content.md — FAQ table, which feeds Jonaki's knowledge base only.
+# The TODO(team) line below is carried over on purpose: the builder skips this
+# table until the team has read every row and removes the TODO line.
+todo: "TODO(team): read every row once before launch — these become things Jonaki says. The \"secular\" and \"no connection to SECMOL\" rows come from meeting discussions, not a formal decision. (Remove this line after review so the builder stops skipping the table.)"
+items:
+  - id: donate
+    q: "Can I donate?"
+    a_en: "Not yet. We don't accept money until we're a registered organisation. You can help with time instead — see Join us."
+    a_bn: "এখনই নয়। নথিভুক্ত না হওয়া পর্যন্ত আমরা টাকা নিই না। সময় দিয়ে সাহায্য করতে পারেন — \"যুক্ত হোন\" দেখুন।"
+    page: join
+  - id: where
+    q: "Where is the school?"
+    a_en: "There isn't one yet. We're looking for a place in rural West Bengal."
+    a_bn: "এখনও স্কুল তৈরি হয়নি। পশ্চিমবঙ্গের গ্রামে জায়গা খুঁজছি।"
+    page: the-school
+  - id: when
+    q: "When will it open?"
+    a_en: "We're aiming for about five years from 2026, starting with small pilots before that."
+    a_bn: "২০২৬ থেকে মোটামুটি পাঁচ বছরের মধ্যে, তার আগে ছোট ছোট পরীক্ষামূলক কাজ।"
+    page: roadmap
+  - id: enrol
+    q: "Can I enrol my child?"
+    a_en: "Not yet — there's no school to enrol in. Please write to us so we can stay in touch."
+    a_bn: "এখনও নয় — ভর্তি হওয়ার মতো স্কুল এখনও নেই। যোগাযোগ রাখতে আমাদের লিখুন।"
+    page: contact
+  - id: ngo
+    q: "Are you an NGO?"
+    a_en: "Not yet. We're a group of volunteers planning to register as a trust or society."
+    a_bn: "এখনও নয়। আমরা স্বেচ্ছাসেবীদের দল; ট্রাস্ট বা সোসাইটি হিসেবে নথিভুক্ত হওয়ার পরিকল্পনা আছে।"
+    page: philosophy
+  - id: prothom-alo
+    q: "Is this connected to the newspaper Prothom Alo?"
+    a_en: "No. We're an unrelated volunteer group; our name means \"first light\"."
+    a_bn: "না। আমরা একেবারে আলাদা একটা স্বেচ্ছাসেবী দল; আমাদের নামের মানে \"প্রথম আলো\"।"
+    page: philosophy
+  - id: wangchuk
+    q: "Is Sonam Wangchuk involved?"
+    a_en: "No. SECMOL inspires us, but we have no connection with it."
+    a_bn: "না। SECMOL আমাদের অনুপ্রেরণা, কিন্তু তাদের সঙ্গে আমাদের কোনো সম্পর্ক নেই।"
+    page: learning-from
+  - id: religious
+    q: "Is it religious?"
+    a_en: "No. The school will be secular and science-minded."
+    a_bn: "না। স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।"
+    page: philosophy
+  - id: volunteer
+    q: "How do I volunteer?"
+    a_en: "Fill in the form on the Join us page; someone will write back."
+    a_bn: "\"যুক্ত হোন\" পাতার ফর্মটি পূরণ করুন; কেউ আপনাকে উত্তর দেবেন।"
+    page: join

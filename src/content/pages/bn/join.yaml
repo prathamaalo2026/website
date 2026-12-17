@@ -1,0 +1,28 @@
+page: join
+lang: bn
+title: যুক্ত হোন
+lede: "চাকরি ছাড়তে হবে না, কোথাও যেতেও হবে না। আমাদের বেশিরভাগই পুরো সময়ের চাকরি করি। সবচেয়ে কাজে লাগে নির্দিষ্ট কোনো কাজে মাসে কয়েক ঘণ্টা।"
+teamNote: "Note for the team: the current form asks for an ID document upload. That's a lot to ask a first-time stranger; consider asking for it only after the first call. TODO(team)"
+sections:
+  - id: roles
+    kind: roles
+    items:
+      - title: আইনি ও নথিভুক্তির সাহায্য
+        text: "পশ্চিমবঙ্গে ট্রাস্ট বা সোসাইটি নিয়ে জানেন এমন কাউকে দরকার।"
+        note: "এখন সবচেয়ে জরুরি।"
+      - title: শিক্ষক ও শিক্ষাকর্মী
+        text: "আসল ক্লাসঘরে কী কাজ করে, আমাদের বলুন।"
+      - title: গ্রামবাংলায় যোগাযোগ
+        text: "পরিবার, স্কুল আর সংগঠনের সঙ্গে আলাপ করিয়ে দিন।"
+      - title: শেখার উপকরণ বানানো
+        text: "আঁকিয়ে, লেখক, ছবি-নির্মাতা, ম্যাজিক দিয়ে বিজ্ঞান বোঝাতে পারেন এমন কেউ।"
+      - title: কলেজ পড়ুয়া
+        text: "ছোট প্রকল্প, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতকালীন ইন্টার্নশিপে গোনা যেতে পারে।"
+  - id: form
+    kind: formHandoff
+    body: "ফর্মে আপনার নাম, যোগাযোগ, শহর, কোন কোন ভাষা পড়তে-বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন আর কী করতে চান — এসব জানতে চাওয়া হবে। মিনিট পাঁচেক লাগবে। দলের কেউ আপনাকে উত্তর দেবেন।"
+    todo: "TODO(team): who replies, and within how long?"
+    form: membership
+  - id: money
+    kind: callout
+    body: "আমরা এখন টাকা নিচ্ছি না। নথিভুক্ত হলে এই পাতাতেই জানাব।"

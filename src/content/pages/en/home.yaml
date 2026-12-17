@@ -1,0 +1,27 @@
+page: home
+lang: en
+title: Pratham Aalo · প্রথম আলো
+hero:
+  wordmark: প্রথম আলো
+  sub: Pratham Aalo · Dawn
+  line: "We are a small group of friends and family working towards a school in rural Bengal where children learn with their hands, in their own language, and grow up confident in who they are."
+sections:
+  - id: where-we-are
+    kind: phases-mini
+    heading: Where we are
+    body: "We are at the very beginning — finding our people. The school itself is about five years away."
+  - id: doors
+    kind: doors
+    items:
+      - title: What we believe
+        text: "Our story, our values, and the school we dream of."
+        to: philosophy
+        shape: page
+      - title: Join us
+        text: "Teach, research, write, draw, or help us with the paperwork. A few hours a month is enough."
+        to: join
+        shape: hand
+      - title: Know a place?
+        text: "We're looking for land or a building in rural West Bengal. Tell us what you know."
+        to: find-a-place
+        shape: house

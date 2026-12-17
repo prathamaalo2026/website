@@ -1,0 +1,7 @@
+page: contact
+lang: en
+title: Contact
+sections:
+  - id: main
+    kind: prose
+    body: "Email is the best way to reach us: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com). We're volunteers, so a reply may take a few days."

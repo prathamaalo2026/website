@@ -1,0 +1,35 @@
+page: learning-from
+lang: en
+title: Who we're learning from
+lede: "We are not inventing this from nothing. These are some of the people and places we are learning from."
+sections:
+  - id: secmol
+    kind: model
+    name: SECMOL, Ladakh
+    body: "The Students' Educational and Cultural Movement of Ladakh was started in 1988 by Sonam Wangchuk and a group of young Ladakhis who were frustrated that most students in Ladakh were failing their Class 10 exams. Its campus at Phey, near Leh, was built with low-cost traditional methods and is heated by the sun. Around seventy young people live there each year and run it themselves, with responsibilities that rotate. Its Foundation Year is a year-long residential course."
+    borrow: "student-run living; learning tied to the land and climate; respect for local language and culture."
+    different: "our children will be younger; Bengal's heat, floods and river erosion are not Ladakh's cold; we'll work in Bengali."
+    source: https://secmol.org
+  - id: barefoot-college
+    kind: model
+    name: Barefoot College, Tilonia
+    meta: "Rajasthan, 1972"
+    body: "rural people trained as solar engineers, teachers and builders; campus built by its own students."
+  - id: vigyan-ashram
+    kind: model
+    name: Vigyan Ashram, Pabal
+    meta: "Maharashtra"
+    body: "learning science and technology by doing real work for the village."
+  - id: kiss
+    kind: model
+    name: KISS, Bhubaneswar
+    meta: "Odisha"
+    body: "residential education with vocational training for tribal children."
+  - id: kfi
+    kind: model
+    name: Krishnamurti Foundation schools
+    body: "learning without fear or comparison. We're also clear we don't want their high-fee model."
+  - id: pathshala
+    kind: model
+    name: Pathshala
+    todo: "TODO(team): Julie/Sumanta to write 2 lines. Notes disagree on which Pathshala (the residential one in Baroda that Julie knows, or the KFI Pathashaala near Chengalpattu) — maybe both."

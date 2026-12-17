@@ -1,0 +1,51 @@
+page: philosophy
+lang: en
+title: What we believe
+sections:
+  - id: our-story
+    kind: story
+    heading: Our story
+    paragraphs:
+      - "Growing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. Not because they lacked talent, but because they lacked opportunities, guidance, encouragement, or simply a place where they felt seen and supported."
+      - "Then we came across people who chose to build such places for others — most of all Sonam Wangchuk and the students of SECMOL in Ladakh. That idea stayed with us."
+      - "Our dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local realities, welcomes different kinds of talent, and helps people discover confidence in themselves."
+      - "We don't have a master plan. We are learning as we go."
+  - id: what-we-believe
+    kind: belief
+    heading: What we believe
+    quote: "Nobody should feel invisible. Sometimes all a child needs is a chance, a community, and a place to begin."
+    body: "We dream of a future where learning is connected to life, where communities nurture talent, and where people are encouraged to discover who they are rather than merely fit into paths decided for them. We hope to create places that bring together learning, work, culture, nature and community."
+  - id: how-we-work-together
+    kind: principles
+    heading: How we work together
+    items:
+      - title: Curiosity over certainty
+        text: "we value questions as much as answers."
+      - title: People before positions
+        text: "disagreement is welcome; disrespect is not."
+      - title: Learning by doing
+        text: "through action, trying, reflecting."
+      - title: Progress over perfection
+        text: "small sincere steps over grand plans."
+      - title: Shared ownership
+        text: "this belongs to everyone who contributes."
+      - title: Openness
+        text: "we share what we learn and decide."
+      - title: Collaboration over competition
+        text: ""
+      - title: Respect for diversity
+        text: "different backgrounds are a strength."
+      - title: Space to fail and grow
+        text: "it's safe to try, fail, and try again."
+      - title: Rooted in purpose
+        text: "what we do should be good for people and places around us."
+    closing: "Be curious. Be kind. Take initiative. Share what you learn. Leave things better than you found them."
+  - id: what-we-will-not-do
+    kind: bullets
+    heading: What we will not do
+    todo: "TODO(team): confirm this list"
+    items:
+      - "We won't take money until we are a registered organisation."
+      - "We won't teach any religion as the truth. Our school will be secular and science-minded."
+      - "We won't take children away from their roots. Children should be free to stay in their village or go to the city."
+      - "We won't publish photos of children without written permission from their families."

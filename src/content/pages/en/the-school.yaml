@@ -1,0 +1,46 @@
+page: the-school
+lang: en
+title: The school we dream of
+lede: "None of this exists yet. This page describes what we are working towards, so you can tell us where we're wrong."
+sections:
+  - id: who-is-it-for
+    kind: prose
+    heading: Who is it for?
+    body: "Children from the most marginalised communities of rural West Bengal — families for whom school has been far away, unaffordable, or in a language that isn't theirs. We will start where the need is greatest."
+    todo: "TODO(team): approve this public wording (see PLAN.md §3.1)"
+  - id: living-and-learning-together
+    kind: prose
+    heading: Living and learning together
+    body: "A residential school, because a child needs steady time, food, and a calm place to grow — and because, as at SECMOL, children can run much of the place themselves: cooking, keeping accounts, looking after the garden and the buildings, taking turns."
+  - id: hands-first
+    kind: hands
+    heading: Hands first, then skills, then earning
+    items:
+      - lead: "Hands first."
+        text: "Younger children learn by making — cooking, building, clay, simple science — before heavy reading and writing."
+      - lead: "Then skills, with equal dignity."
+        text: "A practical path is not a lesser path. Children move between more academic and more hands-on work by interest and pace, not by a fixed age."
+      - lead: "Then earning while learning."
+        text: "Older students practise real crafts and trades and can earn from them."
+  - id: own-language
+    kind: prose
+    heading: In their own language
+    body: "Teaching will be in Bengali and the child's home language, with English taught well as a second language."
+    todo: "TODO(team): confirm — tribal home languages (e.g. Santali) are a real question"
+  - id: rooted-in-local-life
+    kind: prose
+    heading: Rooted in local life
+    body: "Local crafts, songs and stories belong in the timetable — not as decoration but as knowledge. Science, magic tricks explained by science, films, and theatre too."
+  - id: certificate
+    kind: prose
+    heading: A recognised certificate
+    body: "We plan to use NIOS (the National Institute of Open Schooling), so students earn a nationally recognised certificate without forcing our way of teaching into a conventional board's mould."
+    todo: "TODO(team): confirm NIOS is the stated plan"
+  - id: what-we-dont-know-yet
+    kind: openQuestions
+    heading: What we don't know yet
+    items:
+      - "Where the school will be."
+      - "At what age children will join."
+      - "How it will be funded and registered (trust or society)."
+      - "How we will start small — perhaps with evening classes run by local young people before any building exists."

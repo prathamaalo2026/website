@@ -1,0 +1,36 @@
+page: roadmap
+lang: en
+title: The road ahead
+sections:
+  - id: phases
+    kind: phases
+    items:
+      - title: Finding our people
+        years: "Year 0–1"
+        text: "build a core group, meet regularly, read and visit, write down what we learn."
+        here: true
+      - title: Learning through action
+        years: "Years 1–3"
+        text: "small projects with villages, schools and youth groups; study models like SECMOL and Barefoot College; build partnerships."
+      - title: Creating learning spaces
+        years: "Years 3–5"
+        text: "learning camps, pilot classes, local learning material."
+      - title: A lasting learning community
+        years: "Years 5–10"
+        text: "a campus, if and when it's needed, run with the community."
+    guidingLine: "We are not trying to build something quickly. We are trying to build something that lasts."
+  - id: decisions
+    kind: decisions
+    decided:
+      - text: "our name"
+      - text: "meeting every week"
+      - text: "West Bengal as the region"
+      - text: "no money before registration"
+      - text: "NIOS as the likely certificate route"
+        todo: "TODO(team): confirm NIOS is the stated plan"
+    deciding:
+      - "the place"
+      - "the first pilot"
+      - "trust or society"
+      - "who the first children will be"
+      - "age of entry"
