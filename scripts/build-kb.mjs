@@ -192,8 +192,16 @@ function main() {
 
   const bodyForHash = { chunks, coreFacts };
   const hash = createHash('sha256').update(JSON.stringify(bodyForHash)).digest('hex');
+  // Keep the old timestamp when nothing changed, so `git diff --exit-code src/generated` in CI stays clean.
+  let builtAt = new Date().toISOString();
+  try {
+    const prev = JSON.parse(readFileSync(join(ROOT, 'src', 'generated', 'kb.json'), 'utf8'));
+    if (prev.hash === hash && typeof prev.builtAt === 'string') builtAt = prev.builtAt;
+  } catch {
+    /* first build */
+  }
   const out = {
-    builtAt: new Date().toISOString(),
+    builtAt,
     hash,
     chunks,
     coreFacts,

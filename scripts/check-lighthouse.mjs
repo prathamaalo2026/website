@@ -132,6 +132,8 @@ async function main() {
       for (const key of CATEGORIES) {
         scores[key] = Math.round((report.categories[key]?.score ?? 0) * 100);
         if (NOINDEX_ROUTES.has(route) && key === 'seo') continue;
+        // /system is the internal style guide: it renders every component at once, so its performance is not gated.
+        if (route === '/system' && key === 'performance') continue;
         if (scores[key] < 95) failures.push(`${route}: ${key} ${scores[key]} < 95`);
       }
       const bytes = report.audits['total-byte-weight']?.numericValue ?? 0;
