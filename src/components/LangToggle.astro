@@ -1,9 +1,10 @@
 ---
 /**
- * The language toggle (docs/design-system.md §6, PLAN.md §6).
- * A real link to the same page in the other language — never a JS text swap.
- * It shows the OTHER language in its own script and carries hreflang + lang.
- * The companion script in BaseLayout remembers the choice in localStorage (pa-lang).
+ * Language switch — an iOS-style segmented control showing BOTH languages, the
+ * current one on a raised thumb. Each segment is a real link to the same page
+ * in that language (never a JS text swap). The companion script in BaseLayout
+ * remembers the choice in localStorage (pa-lang); the thumb glides once after
+ * a switch (sessionStorage flag), and not at all under reduced motion.
  */
 import { otherLang, pagePath, ui, type Lang, type PageSlug } from '../i18n/ui';
 
@@ -17,44 +18,130 @@ interface Props {
 
 const { lang, slug, href, targetLang } = Astro.props;
 const target: Lang = targetLang ?? otherLang(lang);
-const strings = ui[lang];
 const targetPath = href ?? (slug ? pagePath(target, slug) : pagePath(target, 'home'));
+const currentPath = href ? (lang === 'en' ? '/404' : '/bn/404') : slug ? pagePath(lang, slug) : pagePath(lang, 'home');
+const paths: Record<Lang, string> = { en: lang === 'en' ? currentPath : targetPath, bn: lang === 'bn' ? currentPath : targetPath };
+const label = ui[lang].langSwitchLabel;
 ---
 
-<a
-  class="lang-toggle"
-  href={targetPath}
-  hreflang={target}
-  lang={target}
-  data-pa-lang-link={target}
->
-  {strings.toggleLabel}
-</a>
+<div class="lang-switch" role="group" aria-label={label} data-lang={lang} data-lang-switch>
+  <span class="lang-switch__thumb" aria-hidden="true"></span>
+  <a
+    class="lang-switch__seg"
+    href={paths.en}
+    lang="en"
+    hreflang="en"
+    aria-current={lang === 'en' ? 'true' : undefined}
+    data-pa-lang-link="en">English</a
+  >
+  <a
+    class="lang-switch__seg"
+    href={paths.bn}
+    lang="bn"
+    hreflang="bn"
+    aria-current={lang === 'bn' ? 'true' : undefined}
+    data-pa-lang-link="bn">বাংলা</a
+  >
+</div>
+
+<script is:inline>
+  (function () {
+    var el = document.querySelector('[data-lang-switch]');
+    if (!el) return;
+    try {
+      if (sessionStorage.getItem('pa-lang-anim') === '1') {
+        sessionStorage.removeItem('pa-lang-anim');
+        el.classList.add('is-sliding');
+      }
+      el.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+        if (a && a.getAttribute('aria-current') !== 'true') sessionStorage.setItem('pa-lang-anim', '1');
+      });
+    } catch (e) {
+      /* ignore: the switch still works as plain links */
+    }
+  })();
+</script>
 
 <style>
-  .lang-toggle {
+  .lang-switch {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    padding: 3px;
+    background: var(--rule-soft);
+    border-radius: var(--radius-pill);
+    isolation: isolate;
+  }
+  .lang-switch__thumb {
+    position: absolute;
+    z-index: 0;
+    inset-block: 3px;
+    inset-inline-start: 3px;
+    width: calc(50% - 3px);
+    background: var(--paper);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 1px 2px rgb(32 34 38 / 0.2), 0 0 0 0.5px rgb(32 34 38 / 0.08);
+  }
+  .lang-switch[data-lang='bn'] .lang-switch__thumb {
+    transform: translateX(100%);
+  }
+  .lang-switch.is-sliding .lang-switch__thumb {
+    animation: thumb-from-en 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .lang-switch.is-sliding[data-lang='en'] .lang-switch__thumb {
+    animation-name: thumb-from-bn;
+  }
+  @keyframes thumb-from-en {
+    from {
+      transform: translateX(0);
+    }
+  }
+  @keyframes thumb-from-bn {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  .lang-switch__seg {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: var(--touch-min);
-    min-width: var(--touch-min);
-    padding: var(--lang-toggle-pad-y) var(--lang-toggle-pad-x);
+    min-width: 4.25rem;
+    min-height: calc(var(--touch-min) - 6px);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    color: var(--graphite-soft);
     font-family: var(--font-text);
-    font-size: var(--step-0);
+    font-size: var(--step--1);
     font-weight: var(--font-weight-semibold);
-    line-height: var(--leading-tight);
-    color: var(--red-oxide);
-    text-decoration: underline;
-    text-decoration-thickness: var(--underline-thickness);
-    text-underline-offset: var(--underline-offset);
-    border: var(--border-ink) solid transparent;
-    border-radius: var(--radius-1);
-    white-space: nowrap;
-  }
-
-  .lang-toggle:hover {
-    background: var(--red-oxide);
-    color: var(--on-red-oxide);
+    line-height: 1;
     text-decoration: none;
+    letter-spacing: normal;
+    white-space: nowrap;
+    transition: color var(--motion-fast) var(--ease-calm);
+  }
+  .lang-switch__seg:hover {
+    color: var(--graphite);
+    text-decoration: none;
+  }
+  .lang-switch__seg[aria-current='true'] {
+    color: var(--graphite);
+  }
+  .lang-switch__seg:focus-visible {
+    outline-offset: 1px;
+  }
+  @media (max-width: 30rem) {
+    .lang-switch__seg {
+      min-width: 3.4rem;
+      padding-inline: var(--space-2);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lang-switch.is-sliding .lang-switch__thumb {
+      animation: none;
+    }
   }
 </style>

@@ -59,6 +59,8 @@ export interface UiStrings {
   };
   /** Label of the language toggle — always the OTHER language, in its own script (doc) */
   toggleLabel: string;
+  /** Accessible name of the EN/BN segmented switch */
+  langSwitchLabel: string;
   /** One-line suggestion bar shown on the English home page only (PLAN.md §6) */
   bnSuggestion: string;
   here: string;
@@ -205,6 +207,7 @@ export const ui: Record<Lang, UiStrings> = {
       tagline: 'A school-in-the-making for the children of rural Bengal', // doc
     },
     toggleLabel: 'বাংলা', // doc
+    langSwitchLabel: 'Language',
     bnSuggestion: 'এই পাতা বাংলায় পড়ুন →', // PLAN.md §6
     here: 'we are here', // doc
     decided: 'Decided',
@@ -302,7 +305,7 @@ export const ui: Record<Lang, UiStrings> = {
       launcher: 'Ask Jonaki', // doc
       dialogTitle: 'Jonaki · জোনাকি',
       disclaimer: "I answer questions from this website. I'm an AI and I can be wrong.",
-      suggested: ['What is Pratham Aalo?', 'How is this like SECMOL?', 'How can I help?'],
+      suggested: ['What is Pratham Aalo?', 'Which schools inspire you?', 'How can I help?'],
       inputLabel: 'Your question for Jonaki',
       placeholder: 'Ask a question',
       send: 'Send',
@@ -353,6 +356,7 @@ export const ui: Record<Lang, UiStrings> = {
       tagline: 'গ্রামবাংলার শিশুদের জন্য একটি গড়ে-ওঠা স্কুল', // doc
     },
     toggleLabel: 'English', // doc
+    langSwitchLabel: 'ভাষা', // drafted
     bnSuggestion: 'এই পাতা বাংলায় পড়ুন →', // doc
     here: 'আমরা এখানে', // doc
     decided: 'স্থির হয়েছে', // drafted
@@ -393,8 +397,8 @@ export const ui: Record<Lang, UiStrings> = {
       },
     },
     model: {
-      borrow: 'যা নেব', // doc (SECMOL BN)
-      different: 'আমাদের ক্ষেত্রে আলাদা', // doc (SECMOL BN)
+      borrow: 'যা নেব', // doc (Bengali)
+      different: 'আমাদের ক্ষেত্রে আলাদা', // doc (Bengali)
       source: 'উৎস', // drafted
     },
     mailtoSubject: 'ওয়েবসাইট থেকে চিঠি', // drafted
@@ -450,7 +454,7 @@ export const ui: Record<Lang, UiStrings> = {
       launcher: 'জোনাকিকে জিজ্ঞেস করুন', // doc
       dialogTitle: 'Jonaki · জোনাকি',
       disclaimer: 'আমি এই ওয়েবসাইটের লেখা দেখে উত্তর দিই। আমি একটি এআই, আর আমি ভুল করতে পারি।', // drafted
-      suggested: ['প্রথম আলো কী?', 'SECMOL থেকে আপনারা কী শিখছেন?', 'কীভাবে যুক্ত হতে পারি?'], // from evals golden set
+      suggested: ['প্রথম আলো কী?', 'কোন স্কুলগুলো আপনাদের অনুপ্রেরণা?', 'কীভাবে যুক্ত হতে পারি?'], // from evals golden set
       inputLabel: 'জোনাকিকে আপনার প্রশ্ন',
       placeholder: 'প্রশ্ন লিখুন', // drafted
       send: 'পাঠান', // drafted

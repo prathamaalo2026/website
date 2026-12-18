@@ -32,6 +32,7 @@ const config = JSON.stringify({
     type="button"
     class="jonaki__launcher"
     id="jonaki-launcher"
+    aria-label={t.launcher}
     aria-haspopup="dialog"
     aria-expanded="false"
     aria-controls="jonaki-panel"
@@ -128,11 +129,23 @@ const config = JSON.stringify({
     max-width: var(--jonaki-msg-max);
   }
 
+  .jonaki__msg {
+    padding: var(--space-3) var(--space-4);
+    background: var(--paper);
+    border: var(--border-hairline) solid var(--rule-soft);
+    border-radius: var(--radius-2) var(--radius-2) var(--radius-2) var(--space-1);
+  }
+
   .jonaki__msg--user {
     align-self: flex-end;
     align-items: flex-end;
-    padding-inline-end: var(--space-3);
-    border-inline-end: var(--border-accent);
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--on-red);
+    border-radius: var(--radius-2) var(--radius-2) var(--space-1) var(--radius-2);
+  }
+  .jonaki__msg--user .jonaki__who {
+    color: var(--on-red);
   }
 
   .jonaki__who {
@@ -154,9 +167,9 @@ const config = JSON.stringify({
   }
 
   .jonaki__msg--notice {
-    padding: var(--space-2) var(--space-3);
-    border-block: var(--border-stitch);
-    color: var(--ink-soft);
+    background: transparent;
+    border-style: dashed;
+    color: var(--graphite-soft);
   }
 
   .jonaki__msg--notice .jonaki__text {
@@ -173,7 +186,7 @@ const config = JSON.stringify({
     flex: none;
     width: var(--space-3);
     height: var(--space-4);
-    background: var(--haldi);
+    background: var(--red-line);
     border-radius: var(--radius-round);
     transform-origin: 50% 100%;
     animation: jonaki-flicker var(--jonaki-flame-duration) ease-in-out infinite alternate;
@@ -205,7 +218,7 @@ const config = JSON.stringify({
   }
 
   .jonaki__sources a {
-    color: var(--red-oxide);
+    color: var(--red);
     text-decoration-thickness: var(--underline-thickness);
     text-underline-offset: var(--underline-offset);
   }
@@ -227,36 +240,59 @@ const config = JSON.stringify({
     gap: var(--jonaki-gap);
   }
 
+  /* Launcher: a round board-coloured button with the lamp. The label slides out on hover and focus. */
   .jonaki__launcher {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    height: var(--jonaki-launch-h);
-    padding: 0 var(--space-4) 0 var(--space-3);
-    background: var(--alpana);
-    color: var(--ink);
-    border: var(--border-ink) solid var(--red-oxide);
-    border-radius: var(--radius-1);
-    font-family: var(--font-text);
-    font-size: var(--step-0);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    background: var(--board);
+    color: var(--on-board);
+    border: 0;
+    border-radius: var(--radius-round);
+    box-shadow: var(--shadow-float);
     cursor: pointer;
-    box-shadow: var(--jonaki-launch-shadow);
+    transition: background-color var(--motion-fast) var(--ease-calm);
   }
-
   .jonaki__launcher:hover {
-    background: var(--red-oxide);
-    color: var(--on-red-oxide);
+    background: var(--graphite);
   }
-
+  .jonaki__launcher:focus-visible {
+    outline-offset: 3px;
+  }
   .jonaki__launcher[aria-expanded='true'] {
     display: none;
   }
-
   .jonaki__launcher-lamp {
-    width: var(--lamp-size-sm);
+    width: 2rem;
     height: auto;
+  }
+  .jonaki__launcher-label {
+    position: absolute;
+    inset-inline-end: calc(100% + var(--space-3));
+    padding: var(--space-2) var(--space-3);
+    background: var(--board);
+    color: var(--on-board);
+    border-radius: var(--radius-1);
+    font-family: var(--font-text);
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(6px);
+    pointer-events: none;
+    transition:
+      opacity var(--motion-fast) var(--ease-calm),
+      transform var(--motion-fast) var(--ease-calm);
+  }
+  .jonaki__launcher:hover .jonaki__launcher-label,
+  .jonaki__launcher:focus-visible .jonaki__launcher-label {
+    opacity: 1;
+    transform: none;
   }
 
   .jonaki__panel {
@@ -265,13 +301,12 @@ const config = JSON.stringify({
     width: var(--jonaki-panel-width);
     max-width: calc(100vw - var(--jonaki-launch-offset) * 2);
     height: var(--jonaki-panel-height);
-    background: var(--alpana);
-    color: var(--ink);
-    border: var(--border-ink) solid var(--ink);
-    border-radius: var(--jonaki-radius);
+    background: var(--paper);
+    color: var(--graphite);
+    border-radius: var(--radius-2);
+    box-shadow: var(--shadow-float);
     overflow: hidden;
   }
-
   .jonaki__panel[hidden] {
     display: none;
   }
@@ -281,27 +316,25 @@ const config = JSON.stringify({
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-3);
-    padding: var(--jonaki-panel-pad);
-    border-bottom: var(--border-stitch);
+    padding: var(--space-4) var(--jonaki-panel-pad);
+    background: var(--board);
+    color: var(--on-board);
   }
-
   .jonaki__heading {
     min-width: 0;
   }
-
   .jonaki__title {
     font-family: var(--font-display);
     font-size: var(--step-2);
     line-height: var(--leading-heading);
+    color: var(--on-board);
   }
-
   .jonaki__disclaimer {
     margin-top: var(--space-1);
     font-size: var(--step--1);
     line-height: var(--leading-body);
-    color: var(--ink-soft);
+    color: var(--on-board-soft);
   }
-
   .jonaki__close {
     flex: none;
     display: inline-flex;
@@ -311,17 +344,18 @@ const config = JSON.stringify({
     height: var(--touch-min);
     margin: calc(var(--space-2) * -1);
     padding: 0;
-    background: var(--alpana);
-    color: var(--ink);
-    border: var(--border-ink) solid transparent;
-    border-radius: var(--radius-1);
+    background: transparent;
+    color: var(--on-board);
+    border: 0;
+    border-radius: var(--radius-round);
     cursor: pointer;
   }
-
   .jonaki__close:hover {
-    border-color: var(--ink);
+    background: rgb(243 241 234 / 0.14);
   }
-
+  .jonaki__close:focus-visible {
+    box-shadow: var(--shadow-focus-on-dark);
+  }
   .jonaki__close svg {
     width: 1.25rem;
     height: 1.25rem;
@@ -334,47 +368,45 @@ const config = JSON.stringify({
     gap: var(--jonaki-gap);
     padding: var(--jonaki-panel-pad);
     overflow-y: auto;
+    background: var(--tint);
   }
-
   .jonaki__log:empty {
     display: none;
   }
 
   .jonaki__suggestions {
-    padding: 0 var(--jonaki-panel-pad) var(--jonaki-gap);
+    padding: var(--jonaki-gap) var(--jonaki-panel-pad);
+    background: var(--tint);
   }
-
   .jonaki__suggest-label {
     margin: 0 0 var(--space-2);
     font-size: var(--step--1);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--tracking-label);
-    color: var(--ink-soft);
+    color: var(--graphite-soft);
   }
-
   .jonaki__chips {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
   }
-
   .jonaki__chip {
     min-height: var(--touch-min);
-    padding: var(--space-2) var(--space-3);
-    background: var(--alpana);
-    color: var(--ink);
-    border: var(--border-ink) solid var(--ink);
-    border-radius: var(--radius-1);
+    padding: var(--space-2) var(--space-4);
+    background: var(--paper);
+    color: var(--graphite);
+    border: var(--border-hairline) solid var(--rule);
+    border-radius: var(--radius-pill);
     font-family: var(--font-text);
     font-size: var(--step--1);
     font-weight: var(--font-weight-semibold);
     line-height: var(--leading-tight);
     text-align: start;
     cursor: pointer;
+    transition: border-color var(--motion-fast) var(--ease-calm);
   }
-
   .jonaki__chip:hover {
-    background: var(--mati); /* unslop-ignore: mud-wall tint on hover, sampled from sun-dried mud walls */
+    border-color: var(--graphite);
   }
 
   .jonaki__form {
@@ -382,69 +414,63 @@ const config = JSON.stringify({
     flex-direction: column;
     gap: var(--space-2);
     padding: var(--jonaki-panel-pad);
-    border-top: var(--border-stitch);
-    background: var(--alpana);
+    border-top: var(--border-hairline) solid var(--rule-soft);
+    background: var(--paper);
   }
-
   .jonaki__input {
     width: 100%;
     min-height: var(--input-min-h);
     padding: var(--space-3);
     resize: vertical;
-    background: var(--alpana);
-    color: var(--ink);
-    border: var(--border-ink) solid var(--ink);
+    background: var(--paper);
+    color: var(--graphite);
+    border: var(--border-hairline) solid var(--rule);
     border-radius: var(--radius-1);
     font-family: var(--font-text);
     font-size: var(--step-1);
     line-height: var(--leading-body);
   }
-
+  .jonaki__input:focus-visible {
+    border-color: var(--graphite);
+  }
   .jonaki__input::placeholder {
-    color: var(--ink-soft);
+    color: var(--graphite-soft);
     opacity: 1;
   }
-
   .jonaki__form-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
   }
-
   .jonaki__counter {
     font-size: var(--step--1);
-    color: var(--ink-soft);
+    color: var(--graphite-soft);
     font-variant-numeric: tabular-nums;
   }
-
   .jonaki__counter.is-over {
-    color: var(--red-oxide);
+    color: var(--red);
     font-weight: var(--font-weight-semibold);
   }
-
   .jonaki__send {
     min-height: var(--touch-min);
     padding: var(--space-2) var(--space-5);
     font-size: var(--step-0);
   }
-
   .jonaki__send[disabled] {
     opacity: 0.6;
     cursor: progress;
   }
-
   .jonaki__privacy {
     margin: 0;
     font-size: var(--step--1);
     line-height: var(--leading-body);
-    color: var(--ink-soft);
+    color: var(--graphite-soft);
   }
-
   .jonaki__error {
     margin: 0;
     font-size: var(--step--1);
-    color: var(--red-oxide);
+    color: var(--red);
   }
 
   @media (max-width: 40rem) {
@@ -455,21 +481,19 @@ const config = JSON.stringify({
       align-items: stretch;
       pointer-events: none;
     }
-
     .jonaki__launcher {
       margin: var(--jonaki-launch-offset);
       align-self: flex-end;
       pointer-events: auto;
     }
-
+    .jonaki__launcher-label {
+      display: none;
+    }
     .jonaki__panel {
       width: 100%;
       max-width: none;
       height: 100dvh;
-      border-left: 0;
-      border-right: 0;
-      border-bottom: 0;
-      border-radius: var(--radius-0);
+      border-radius: 0;
       pointer-events: auto;
     }
   }
