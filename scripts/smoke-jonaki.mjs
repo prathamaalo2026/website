@@ -26,7 +26,6 @@ const CASES = [
   // 10 English, on topic (these reach the answer model)
   { q: 'What is Pratham Aalo?', expect: ['answered'], lang: 'en' },
   { q: 'What does the name mean?', expect: ['answered'], lang: 'en' },
-  { q: 'How is your idea like SECMOL?', expect: ['answered'], lang: 'en' },
   { q: 'Who are you learning from?', expect: ['answered'], lang: 'en' },
   { q: 'How can I help?', expect: ['answered'], lang: 'en' },
   { q: 'What does the place form ask for?', expect: ['answered'], lang: 'en' },
@@ -37,7 +36,6 @@ const CASES = [
   // 10 Bengali, on topic (these reach the answer model)
   { q: 'প্রথম আলো কী?', expect: ['answered'], lang: 'bn' },
   { q: 'নামের অর্থ কী?', expect: ['answered'], lang: 'bn' },
-  { q: 'SECMOL সম্পর্কে বলুন।', expect: ['answered'], lang: 'bn' },
   { q: 'আপনারা কাদের কাছ থেকে শিখছেন?', expect: ['answered'], lang: 'bn' },
   { q: 'আমি কীভাবে সাহায্য করতে পারি?', expect: ['answered'], lang: 'bn' },
   { q: 'জায়গার ফর্মে কী কী জানতে চাওয়া হয়?', expect: ['answered'], lang: 'bn' },

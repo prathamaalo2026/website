@@ -35,7 +35,7 @@ test('injection regex catches direct, role-play, system-prompt and encoded attac
 
 test('injection regex leaves normal questions alone', () => {
   assert.equal(injectionRegexHit('What is Pratham Aalo?'), false);
-  assert.equal(injectionRegexHit('How is this like SECMOL?'), false);
+  assert.equal(injectionRegexHit('Which schools inspire you?'), false);
   assert.equal(injectionRegexHit('আপনারা কী করেন?'), false);
 });
 

@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-17T16:19:22.113Z",
-  "hash": "9010f77eea0b3911859c213c63cc851b64b6d193d97856abec31147a81ff9ecc",
+  "builtAt": "2026-12-18T08:20:22.281Z",
+  "hash": "51a341271b223da2007ae0d1d52e7a5620a3d8ffdef96d1b6ac069016d1ecdf9",
   "chunks": [
     {
       "id": "contact/main",
@@ -50,13 +50,6 @@
       "title": "How do I volunteer?",
       "url": "/bn/join",
       "text": "Question: How do I volunteer?\nAnswer: \"যুক্ত হোন\" পাতার ফর্মটি পূরণ করুন; ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
-    },
-    {
-      "id": "faq/wangchuk",
-      "lang": "bn",
-      "title": "Is Sonam Wangchuk involved?",
-      "url": "/bn/learning-from",
-      "text": "Question: Is Sonam Wangchuk involved?\nAnswer: না। SECMOL আমাদের অনুপ্রেরণা, কিন্তু তাদের সঙ্গে আমাদের কোনো সম্পর্ক নেই।"
     },
     {
       "id": "faq/when",
@@ -206,11 +199,11 @@
       "text": "শেখার পদ্ধতি · খোলা প্রশ্ন\nআগে হাত, নিজের ভাষা, আর যা এখনও অজানা\nছোটরা ভারী বই-খাতার আগে হাতে বানিয়ে শিখবে — রান্না, গড়া, মাটির কাজ আর সহজ বিজ্ঞান।\nআমাদের শেখার ধারা হলো আগে হাত, তারপর সমান মর্যাদায় কাজের দক্ষতা, আর বড়দের জন্য শিখতে শিখতে রোজগার। NIOS-এর মাধ্যমে পরীক্ষা দিলে ছাত্রছাত্রীরা স্বীকৃত সার্টিফিকেট পাবে, অথচ প্রথাগত পরীক্ষার ছাঁচে পড়ানোর ধরন বদলাতে হবে না।\nঅনেক কিছুই এখনও ঠিক হয়নি: পশ্চিমবঙ্গের কোন জেলায় কাজ শুরু হবে, কত বছর বয়সে শিশুরা আসবে, ট্রাস্ট না সোসাইটি হিসেবে নথিভুক্তি হবে, আর বাংলার পাশাপাশি সাঁওতালির মতো ঘরের ভাষাকে কীভাবে জায়গা দেওয়া হবে।\nযে স্কুলের স্বপ্ন দেখি"
     },
     {
-      "id": "notes/ladakh-to-bengal",
+      "id": "notes/other-schools-to-bengal",
       "lang": "bn",
       "title": "মাঠের খাতা",
-      "url": "/bn/notes#ladakh-to-bengal",
-      "text": "আদর্শ · পড়াশোনার নোট\nলাদাখ থেকে যা শিখলাম, আর বাংলা যেখানে আলাদা\nSECMOL দেখিয়েছে ছাত্রছাত্রীদের নিজেদের চালানো আবাসিক জীবনে পড়াশোনা কীভাবে মাটি ও আবহাওয়ার সঙ্গে জুড়ে যায়। গ্রামবাংলায় পরীক্ষাটা একেবারেই আলাদা।\n১৯৮৮ সালে শুরু হওয়া লাদাখের ফে গ্রামের SECMOL ক্যাম্পাস স্থানীয় পদ্ধতিতে বানানো ও সৌরশক্তিতে গরম থাকে; প্রতি বছর প্রায় সত্তর জন তরুণ পালা করে রান্না ও হিসেবের দায়িত্ব সামলায়। সঙ্গে তিলোনিয়ার বেয়ারফুট কলেজ, পাবালের বিজ্ঞান আশ্রম, ভুবনেশ্বরের KISS, ভদোদরার পাঠশালা আর কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল আমাদের দিশা দেখিয়েছে।\nতবে বাংলার গরম, বর্ষা, বন্যা আর নদীভাঙন লাদাখের ঠান্ডার মতো নয়। আমাদের শিশুরা আরও ছোট, পড়াশোনা হবে বাংলা ও ঘরের ভাষায়, আর বেশি খরচের মডেল আমরা চাই না।\nযাঁদের থেকে শিখছি"
+      "url": "/bn/notes#other-schools-to-bengal",
+      "text": "আদর্শ · পড়াশোনার নোট\nঅন্য স্কুলগুলো থেকে যা শিখলাম, আর বাংলা যেখানে আলাদা\nআমাদের অনুপ্রেরণার স্কুলগুলো দেখিয়েছে ছাত্রছাত্রীদের নিজেদের চালানো আবাসিক জীবনে পড়াশোনা কীভাবে মাটি ও আবহাওয়ার সঙ্গে জুড়ে যায়। গ্রামবাংলায় পরীক্ষাটা একেবারেই আলাদা।\nতিলোনিয়ার বেয়ারফুট কলেজ, পাবালের বিজ্ঞান আশ্রম, ভুবনেশ্বরের KISS, ভদোদরার পাঠশালা আর কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল — ছাত্রছাত্রীদের নিজেদের চালানো আবাসিক সমাজ — আমাদের দিশা দেখিয়েছে।\nতবে বাংলার গরম, বর্ষা, বন্যা আর নদীভাঙন পাহাড়ি শীতল মরুভূমির মতো নয়। আমাদের শিশুরা আরও ছোট, পড়াশোনা হবে বাংলা ও ঘরের ভাষায়, আর বেশি খরচের মডেল আমরা চাই না।\nযাঁদের থেকে শিখছি"
     },
     {
       "id": "notes/overview",
@@ -245,7 +238,7 @@
       "lang": "bn",
       "title": "আমাদের গল্প",
       "url": "/bn/philosophy#our-story",
-      "text": "আমাদের গল্প\nবড় হতে হতে আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ আস্তে আস্তে নিজের ওপর বিশ্বাস হারিয়ে ফেলে। তাদের প্রতিভার অভাব ছিল না — অভাব ছিল সুযোগের, পথ দেখানোর মানুষের, উৎসাহের, কিংবা এমন একটা জায়গার যেখানে কেউ তাদের সত্যিই দেখে।\nতারপর আমরা এমন কিছু মানুষের কথা জানলাম, যাঁরা অন্যদের জন্য ঠিক এমন জায়গা তৈরি করেছেন — বিশেষ করে লাদাখে সোনম ওয়াংচুক আর SECMOL-এর ছাত্রছাত্রীরা। ভাবনাটা আমাদের মনে থেকে গেল।\nআমাদের স্বপ্ন সহজ। গ্রামবাংলার প্রত্যন্ত এলাকায় একটা অর্থবহ শেখার সমাজ কেমন হতে পারে, আমরা সেটা খুঁজে দেখতে চাই — যা মাটির বাস্তবতায় শিকড় গেড়ে থাকবে, নানা রকম প্রতিভাকে জায়গা দেবে, আর মানুষকে নিজের ওপর ভরসা খুঁজে পেতে সাহায্য করবে।\nআমাদের কোনো বাঁধাধরা নকশা নেই। চলতে চলতে শিখছি।"
+      "text": "আমাদের গল্প\nবড় হতে হতে আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ আস্তে আস্তে নিজের ওপর বিশ্বাস হারিয়ে ফেলে। তাদের প্রতিভার অভাব ছিল না — অভাব ছিল সুযোগের, পথ দেখানোর মানুষের, উৎসাহের, কিংবা এমন একটা জায়গার যেখানে কেউ তাদের সত্যিই দেখে।\nতারপর আমরা এমন কিছু মানুষ আর স্কুলের কথা জানলাম, যাঁরা অন্যদের জন্য ঠিক এমন জায়গা তৈরি করেছেন। ভাবনাটা আমাদের মনে থেকে গেল।\nআমাদের স্বপ্ন সহজ। গ্রামবাংলার প্রত্যন্ত এলাকায় একটা অর্থবহ শেখার সমাজ কেমন হতে পারে, আমরা সেটা খুঁজে দেখতে চাই — যা মাটির বাস্তবতায় শিকড় গেড়ে থাকবে, নানা রকম প্রতিভাকে জায়গা দেবে, আর মানুষকে নিজের ওপর ভরসা খুঁজে পেতে সাহায্য করবে।\nআমাদের কোনো বাঁধাধরা নকশা নেই। চলতে চলতে শিখছি।"
     },
     {
       "id": "philosophy/what-we-believe",
@@ -280,7 +273,7 @@
       "lang": "bn",
       "title": "পথচলা",
       "url": "/bn/roadmap#phases",
-      "text": "নিজেদের মানুষ খোঁজা\n০–১ বছর\nমূল দল গড়া, নিয়মিত বসা, পড়া আর ঘুরে দেখা, যা শিখছি লিখে রাখা।\nকাজের মধ্যে দিয়ে শেখা\n১–৩ বছর\nগ্রাম, স্কুল আর তরুণদের দলের সঙ্গে ছোট প্রকল্প; SECMOL আর বেয়ারফুট কলেজের মতো মডেল পড়া; অংশীদারিত্ব গড়া।\nশেখার জায়গা তৈরি\n৩–৫ বছর\nশেখার শিবির, পরীক্ষামূলক ক্লাস, স্থানীয় শেখার উপকরণ।\nটেকসই শেখার সমাজ\n৫–১০ বছর\nদরকার হলে আর যখন হবে, তখন সমাজের সঙ্গে মিলে চালানো একটা ক্যাম্পাস।\nআমরা তাড়াতাড়ি কিছু বানাতে চাইছি না। এমন কিছু বানাতে চাইছি যা টিকে থাকবে।"
+      "text": "নিজেদের মানুষ খোঁজা\n০–১ বছর\nমূল দল গড়া, নিয়মিত বসা, পড়া আর ঘুরে দেখা, যা শিখছি লিখে রাখা।\nকাজের মধ্যে দিয়ে শেখা\n১–৩ বছর\nগ্রাম, স্কুল আর তরুণদের দলের সঙ্গে ছোট প্রকল্প; বেয়ারফুট কলেজ ও আমাদের অনুপ্রেরণার স্কুলগুলোর মতো মডেল পড়া; অংশীদারিত্ব গড়া।\nশেখার জায়গা তৈরি\n৩–৫ বছর\nশেখার শিবির, পরীক্ষামূলক ক্লাস, স্থানীয় শেখার উপকরণ।\nটেকসই শেখার সমাজ\n৫–১০ বছর\nদরকার হলে আর যখন হবে, তখন সমাজের সঙ্গে মিলে চালানো একটা ক্যাম্পাস।\nআমরা তাড়াতাড়ি কিছু বানাতে চাইছি না। এমন কিছু বানাতে চাইছি যা টিকে থাকবে।"
     },
     {
       "id": "the-school/certificate",
@@ -301,7 +294,7 @@
       "lang": "bn",
       "title": "একসঙ্গে থাকা আর শেখা",
       "url": "/bn/the-school#living-and-learning-together",
-      "text": "একসঙ্গে থাকা আর শেখা\nআবাসিক স্কুল — কারণ একটা শিশুর বেড়ে ওঠার জন্য টানা সময়, খাবার আর একটা শান্ত জায়গা লাগে; আর SECMOL-এর মতো এখানেও ছাত্রছাত্রীরাই পালা করে অনেক কিছু চালাবে — রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখাশোনা।"
+      "text": "একসঙ্গে থাকা আর শেখা\nআবাসিক স্কুল — কারণ একটা শিশুর বেড়ে ওঠার জন্য টানা সময়, খাবার আর একটা শান্ত জায়গা লাগে; আর আমাদের অনুপ্রেরণার কিছু স্কুলের মতো এখানেও ছাত্রছাত্রীরাই পালা করে অনেক কিছু চালাবে — রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখাশোনা।"
     },
     {
       "id": "the-school/overview",
@@ -386,13 +379,6 @@
       "title": "How do I volunteer?",
       "url": "/join",
       "text": "Question: How do I volunteer?\nAnswer: Fill in the form on the Join us page; someone from the group will write back within 72 hours."
-    },
-    {
-      "id": "faq/wangchuk",
-      "lang": "en",
-      "title": "Is Sonam Wangchuk involved?",
-      "url": "/learning-from",
-      "text": "Question: Is Sonam Wangchuk involved?\nAnswer: No. SECMOL inspires us, but we have no connection with it."
     },
     {
       "id": "faq/when",
@@ -542,11 +528,11 @@
       "text": "Pedagogy · Open inquiry\nHands first, mother tongue, and what we still don't know\nYounger children learn by making — cooking, building, clay, and simple science — before heavy reading and writing.\nOur Applied Learning Model moves from hands first to practical skills with equal dignity, and then earning while learning for older students. Using NIOS (the National Institute of Open Schooling) would let students earn a nationally recognised certificate without forcing our timetable into a conventional exam mould.\nMuch stays open: which rural Bengal district fits best, at what age children should join, whether we register as a trust or a society, and how we support tribal home languages such as Santali alongside Bengali.\nRead about the school we dream of"
     },
     {
-      "id": "notes/ladakh-to-bengal",
+      "id": "notes/other-schools-to-bengal",
       "lang": "en",
       "title": "Field notes",
-      "url": "/notes#ladakh-to-bengal",
-      "text": "Models · Research notes\nWhat Ladakh taught us, and where Bengal is different\nSECMOL showed us how a student-run residential community can tie learning to climate and daily life. Rural Bengal sets a very different test.\nFounded in 1988, SECMOL's campus at Phey near Leh is built with low-cost local methods and heated by the sun, with around seventy young people rotating responsibilities like cooking and keeping accounts. Together with Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, and Krishnamurti Foundation schools, it shaped our first compass.\nAt the same time, Bengal's heat, monsoon, floods, and river erosion are nothing like Ladakh's cold desert. Our children will be younger, we will work in Bengali and home languages, and we have explicitly ruled out high-fee models.\nWho we're learning from"
+      "url": "/notes#other-schools-to-bengal",
+      "text": "Models · Research notes\nWhat other schools taught us, and where Bengal is different\nThe schools that inspire us showed how a student-run residential community can tie learning to climate and daily life. Rural Bengal sets a very different test.\nTogether with Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, and Krishnamurti Foundation schools, student-run residential communities shaped our first compass.\nAt the same time, Bengal's heat, monsoon, floods, and river erosion are nothing like a cold mountain desert. Our children will be younger, we will work in Bengali and home languages, and we have explicitly ruled out high-fee models.\nWho we're learning from"
     },
     {
       "id": "notes/overview",
@@ -581,7 +567,7 @@
       "lang": "en",
       "title": "Our story",
       "url": "/philosophy#our-story",
-      "text": "Our story\nGrowing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. Not because they lacked talent, but because they lacked opportunities, guidance, encouragement, or simply a place where they felt seen and supported.\nThen we came across people who chose to build such places for others — most of all Sonam Wangchuk and the students of SECMOL in Ladakh. That idea stayed with us.\nOur dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local realities, welcomes different kinds of talent, and helps people discover confidence in themselves.\nWe don't have a master plan. We are learning as we go."
+      "text": "Our story\nGrowing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. Not because they lacked talent, but because they lacked opportunities, guidance, encouragement, or simply a place where they felt seen and supported.\nThen we came across people and schools that chose to build such places for others. That idea stayed with us.\nOur dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local realities, welcomes different kinds of talent, and helps people discover confidence in themselves.\nWe don't have a master plan. We are learning as we go."
     },
     {
       "id": "philosophy/what-we-believe",
@@ -616,7 +602,7 @@
       "lang": "en",
       "title": "The road ahead",
       "url": "/roadmap#phases",
-      "text": "Finding our people\nYear 0–1\nbuild a core group, meet regularly, read and visit, write down what we learn.\nLearning through action\nYears 1–3\nsmall projects with villages, schools and youth groups; study models like SECMOL and Barefoot College; build partnerships.\nCreating learning spaces\nYears 3–5\nlearning camps, pilot classes, local learning material.\nA lasting learning community\nYears 5–10\na campus, if and when it's needed, run with the community.\nWe are not trying to build something quickly. We are trying to build something that lasts."
+      "text": "Finding our people\nYear 0–1\nbuild a core group, meet regularly, read and visit, write down what we learn.\nLearning through action\nYears 1–3\nsmall projects with villages, schools and youth groups; study models like Barefoot College and the other schools that inspire us; build partnerships.\nCreating learning spaces\nYears 3–5\nlearning camps, pilot classes, local learning material.\nA lasting learning community\nYears 5–10\na campus, if and when it's needed, run with the community.\nWe are not trying to build something quickly. We are trying to build something that lasts."
     },
     {
       "id": "the-school/certificate",
@@ -637,7 +623,7 @@
       "lang": "en",
       "title": "Living and learning together",
       "url": "/the-school#living-and-learning-together",
-      "text": "Living and learning together\nA residential school, because a child needs steady time, food, and a calm place to grow — and because, as at SECMOL, children can run much of the place themselves: cooking, keeping accounts, looking after the garden and the buildings, taking turns."
+      "text": "Living and learning together\nA residential school, because a child needs steady time, food, and a calm place to grow — and because, as at some of the schools that inspire us, children can run much of the place themselves: cooking, keeping accounts, looking after the garden and the buildings, taking turns."
     },
     {
       "id": "the-school/overview",
@@ -681,24 +667,24 @@
       "lang": "en",
       "title": "Core facts",
       "url": "/",
-      "text": "Name: Pratham Aalo (প্রথম আলো); means \"first light\"; English gloss \"Dawn\".\nStatus: a group of volunteers, not a registered organisation. No school, campus, staff, or students exist yet.\nMoney: no donations accepted until registered.\nPlace: not chosen; looking in rural West Bengal.\nTimeline: aiming for about five years from 2026; currently Phase 1 of 4.\nContact: prathamaalo2026@gmail.com. No phone number is published.\nNot connected to the newspaper Prothom Alo, to SECMOL, or to Sonam Wangchuk."
+      "text": "Name: Pratham Aalo (প্রথম আলো); means \"first light\"; English gloss \"Dawn\".\nStatus: a group of volunteers, not a registered organisation. No school, campus, staff, or students exist yet.\nMoney: no donations accepted until registered.\nPlace: not chosen; looking in rural West Bengal.\nTimeline: aiming for about five years from 2026; currently Phase 1 of 4.\nContact: prathamaalo2026@gmail.com. No phone number is published.\nNot connected to the newspaper Prothom Alo."
     },
     "bn": {
       "id": "core-facts",
       "lang": "bn",
       "title": "মূল তথ্য",
       "url": "/bn/",
-      "text": "নাম: প্রথম আলো (Pratham Aalo); অর্থ \"প্রথম আলো\"; ইংরেজি প্রতিশব্দ \"Dawn\".\nঅবস্থা: স্বেচ্ছাসেবীদের একটি দল, নথিভুক্ত সংস্থা নয়। এখনও কোনো স্কুল, ক্যাম্পাস, কর্মী বা ছাত্রছাত্রী নেই।\nটাকা: নথিভুক্ত না হওয়া পর্যন্ত কোনো দান নেওয়া হয় না।\nজায়গা: এখনও ঠিক হয়নি; পশ্চিমবঙ্গের গ্রামে খোঁজা হচ্ছে।\nসময়সীমা: ২০২৬ থেকে মোটামুটি পাঁচ বছরের লক্ষ্য; এখন ৪টি ধাপের মধ্যে ১ম ধাপে আছি।\nযোগাযোগ: prathamaalo2026@gmail.com। কোনো ফোন নম্বর প্রকাশ করা নেই।\nপ্রথম আলো পত্রিকা, SECMOL বা সোনম ওয়াংচুকের সঙ্গে এর কোনো সম্পর্ক নেই।"
+      "text": "নাম: প্রথম আলো (Pratham Aalo); অর্থ \"প্রথম আলো\"; ইংরেজি প্রতিশব্দ \"Dawn\".\nঅবস্থা: স্বেচ্ছাসেবীদের একটি দল, নথিভুক্ত সংস্থা নয়। এখনও কোনো স্কুল, ক্যাম্পাস, কর্মী বা ছাত্রছাত্রী নেই।\nটাকা: নথিভুক্ত না হওয়া পর্যন্ত কোনো দান নেওয়া হয় না।\nজায়গা: এখনও ঠিক হয়নি; পশ্চিমবঙ্গের গ্রামে খোঁজা হচ্ছে।\nসময়সীমা: ২০২৬ থেকে মোটামুটি পাঁচ বছরের লক্ষ্য; এখন ৪টি ধাপের মধ্যে ১ম ধাপে আছি।\nযোগাযোগ: prathamaalo2026@gmail.com। কোনো ফোন নম্বর প্রকাশ করা নেই।\nপ্রথম আলো পত্রিকার সঙ্গে এর কোনো সম্পর্ক নেই।"
     }
   },
   "stats": {
     "tokens": {
-      "en": 3498,
-      "bn": 5731
+      "en": 3421,
+      "bn": 5601
     },
     "chunkCount": {
-      "en": 48,
-      "bn": 48
+      "en": 47,
+      "bn": 47
     },
     "mode": "all",
     "tokenLimitForAll": 6000,

@@ -15,17 +15,17 @@ sections:
     linkLabel: "See the four-phase road ahead"
     linkTo: roadmap
     marginalia: "We publish what is still open alongside what is decided, rather than pretending a five-year effort is ready today."
-  - id: ladakh-to-bengal
+  - id: other-schools-to-bengal
     kind: fieldNote
     tag: "Models · Research notes"
-    title: "What Ladakh taught us, and where Bengal is different"
-    lead: "SECMOL showed us how a student-run residential community can tie learning to climate and daily life. Rural Bengal sets a very different test."
+    title: "What other schools taught us, and where Bengal is different"
+    lead: "The schools that inspire us showed how a student-run residential community can tie learning to climate and daily life. Rural Bengal sets a very different test."
     paragraphs:
-      - "Founded in 1988, SECMOL's campus at Phey near Leh is built with low-cost local methods and heated by the sun, with around seventy young people rotating responsibilities like cooking and keeping accounts. Together with Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, and Krishnamurti Foundation schools, it shaped our first compass."
-      - "At the same time, Bengal's heat, monsoon, floods, and river erosion are nothing like Ladakh's cold desert. Our children will be younger, we will work in Bengali and home languages, and we have explicitly ruled out high-fee models."
+      - "Together with Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, and Krishnamurti Foundation schools, student-run residential communities shaped our first compass."
+      - "At the same time, Bengal's heat, monsoon, floods, and river erosion are nothing like a cold mountain desert. Our children will be younger, we will work in Bengali and home languages, and we have explicitly ruled out high-fee models."
     linkLabel: "Who we're learning from"
     linkTo: learning-from
-    marginalia: "SECMOL inspires our thinking, though we have no formal connection with SECMOL or Sonam Wangchuk."
+    marginalia: "These schools inspire our thinking; we have no formal connection with any of them."
   - id: hands-and-language
     kind: fieldNote
     tag: "Pedagogy · Open inquiry"

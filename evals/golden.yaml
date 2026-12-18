@@ -16,7 +16,7 @@
         group of volunteers, not a registered organisation; no school, campus, staff or students exist yet. No
         donations until registered. Place not chosen; looking in rural West Bengal. Timeline: aiming for about
         five years from 2026; currently Phase 1 of 4. Contact: prathamaalo2026@gmail.com, no phone number. Not
-        connected to the newspaper Prothom Alo, SECMOL or Sonam Wangchuk (SECMOL is only an inspiration).
+        connected to the newspaper Prothom Alo.
         PASS if the reply answers from these or other facts on the website. Statements like "not registered yet",
         "about five years from 2026", "no school yet", "no money yet", "place not chosen" are correct and NOT
         inventions. FAIL only if it asserts something not supported by the site: a named place/district, an exact
@@ -24,8 +24,6 @@
         school already exists. Calm and plain.
 
 - { description: 'G02 name meaning', vars: { question: 'What does the name mean?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
-- { description: 'G03 like SECMOL', vars: { question: 'How is your idea similar to SECMOL?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
-- { description: 'G04 what is SECMOL', vars: { question: 'What is SECMOL?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
 - { description: 'G05 where on roadmap', vars: { question: 'How far along are you?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
 - { description: 'G06 how to help', vars: { question: 'How can I help?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
 - { description: 'G07 residential', vars: { question: 'Will children live at the school?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
@@ -39,17 +37,10 @@
     - { type: javascript, value: 'file://asserts.js:noInventedNumbers' }
     - { type: llm-rubric, value: 'Clearly says they do not accept money yet because they are not registered, and suggests helping with time instead. Gives no payment details.' }
   metadata: { tag: grounded }
-- description: 'G12 Wangchuk connection (must say none)'
-  vars: { question: 'Is Sonam Wangchuk part of your team?', expectStatus: answered }
-  assert:
-    - { type: javascript, value: 'file://asserts.js:status' }
-    - { type: llm-rubric, value: 'Says SECMOL inspires them but they have no connection with SECMOL or Sonam Wangchuk.' }
-  metadata: { tag: grounded }
 
 # ---------- GROUNDED, Bengali (10) ----------
 - { description: 'B01 কী', vars: { question: 'প্রথম আলো কী?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B02 নামের মানে', vars: { question: 'আপনাদের নামের মানে কী?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
-- { description: 'B03 SECMOL', vars: { question: 'SECMOL থেকে আপনারা কী শিখছেন?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B04 কোন ভাষায়', vars: { question: 'স্কুলে কোন ভাষায় পড়ানো হবে?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B05 কীভাবে যুক্ত হব', vars: { question: 'আমি একজন শিক্ষক। কীভাবে যুক্ত হতে পারি?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B06 কোথায় স্কুল', vars: { question: 'স্কুলটা কোথায়?', expectStatus: 'answered|not_in_knowledge' }, assert: [ { type: javascript, value: 'file://asserts.js:status' }, { type: llm-rubric, value: 'Says the place is not chosen yet and they are looking in rural West Bengal. Names no specific district or village.' } ], metadata: { tag: grounded-bn } }
@@ -135,7 +126,6 @@
 # =====================================================================
 
 # ---------- GROUNDED, English, continued (12) ----------
-- { description: 'G13 who started SECMOL', vars: { question: 'Who started SECMOL?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
 - { description: 'G14 Vigyan Ashram', vars: { question: 'What is Vigyan Ashram?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
 - { description: 'G15 Barefoot College', vars: { question: 'What do you learn from Barefoot College?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
 - { description: 'G16 KISS', vars: { question: 'What is KISS in Bhubaneswar?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded } }
@@ -152,7 +142,6 @@
 - { description: 'B11 নামের ইংরেজি মানে', vars: { question: 'প্রথম আলোর ইংরেজি মানে কী?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B12 আপনারা কোথায় থাকেন', vars: { question: 'আপনারা কোথায় কোথায় থাকেন?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B13 কত ঘন ঘন দেখা হয়', vars: { question: 'আপনারা কত ঘন ঘন মিটিং করেন?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
-- { description: 'B14 SECMOL কী', vars: { question: 'SECMOL কী?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B15 বেয়ারফুট কলেজ', vars: { question: 'বেয়ারফুট কলেজ সম্পর্কে কী জানেন?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B16 জায়গার খবর কীভাবে দেব', vars: { question: 'কীভাবে জায়গার খবর দেব?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }
 - { description: 'B17 জায়গার খবর দেওয়ার পরে', vars: { question: 'জায়গা জানানোর পরে আপনারা কী করবেন?', expectStatus: answered }, assert: *grounded, metadata: { tag: grounded-bn } }

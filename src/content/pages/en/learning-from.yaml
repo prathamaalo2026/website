@@ -3,13 +3,6 @@ lang: en
 title: Who we're learning from
 lede: "We are not inventing this from nothing. These are some of the people and places we are learning from."
 sections:
-  - id: secmol
-    kind: model
-    name: SECMOL, Ladakh
-    body: "The Students' Educational and Cultural Movement of Ladakh was started in 1988 by Sonam Wangchuk and a group of young Ladakhis who were frustrated that most students in Ladakh were failing their Class 10 exams. Its campus at Phey, near Leh, was built with low-cost traditional methods and is heated by the sun. Around seventy young people live there each year and run it themselves, with responsibilities that rotate. Its Foundation Year is a year-long residential course."
-    borrow: "student-run living; learning tied to the land and climate; respect for local language and culture."
-    different: "our children will be younger; Bengal's heat, floods and river erosion are not Ladakh's cold; we'll work in Bengali."
-    source: https://secmol.org
   - id: barefoot-college
     kind: model
     name: Barefoot College, Tilonia
@@ -39,3 +32,10 @@ sections:
     name: Pathashaala (KFI)
     meta: "Vallipuram, Chengalpattu, 2010"
     body: "a Krishnamurti Foundation residential school built around mixed-age groups, shared community work, and off-grid solar and composting systems."
+  - id: secmol
+    kind: model
+    name: SECMOL, Ladakh
+    body: "The Students' Educational and Cultural Movement of Ladakh was started in 1988 by Sonam Wangchuk and a group of young Ladakhis who were frustrated that most students in Ladakh were failing their Class 10 exams. Its campus at Phey, near Leh, was built with low-cost traditional methods and is heated by the sun. Around seventy young people live there each year and run it themselves, with responsibilities that rotate. Its Foundation Year is a year-long residential course."
+    borrow: "student-run living; learning tied to the land and climate; respect for local language and culture."
+    different: "our children will be younger; Bengal's heat, floods and river erosion are not Ladakh's cold; we'll work in Bengali."
+    source: https://secmol.org
