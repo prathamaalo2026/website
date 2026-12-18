@@ -1,61 +1,86 @@
 /*
  * Pratham Aalo — design tokens
- * Direction: "Dawn on mud walls" (docs/design-system.md).
- * Every colour, size, radius, border and shadow used anywhere else on the site
- * comes from this file. If a value can't name the principle it serves, it does
- * not belong here.
+ * Direction: "Primer & slate" (docs/design-system.md).
+ * The page is a lesson sheet from a Bengali school primer / exercise book.
+ * Dark bands are the blackboard. Every colour, size, border and rule used
+ * anywhere else comes from this file.
  */
 
 :root {
   /* ------------------------------------------------------------------
-   * Colour — sampled from materials in Bengal, never from a UI kit (§2)
+   * Colour — objects from a school bag and a classroom
    * ------------------------------------------------------------------ */
-  --ink: #1f1a17;            /* lamp soot / kajal      · body, headings      */
-  --ink-soft: #4a413b;       /* old ink on newsprint   · secondary, caption  */
-  --alpana: #ffffff;         /* rice-paste alpana      · the page itself     */
-  --red-oxide: #7a2e22;      /* polished red-oxide floor · primary actions   */
-  --red-oxide-deep: #5e2118; /* deeper red-oxide         · primary hover     */
-  --neel: #24346a;           /* Bengal indigo          · footer, sky, accents */
-  --haldi: #e3a224;          /* turmeric               · sun, focus ring     */
-  --haldi-deep: #8a5a00;     /* dried turmeric root    · warm small labels   */
-  --mati: #f3e9dd;           /* unslop-ignore: mud-wall band, sampled from sun-dried mud walls, not a default cream */
-  --moss: #3f5f2e;           /* pond-side kolmi leaves · "decided", success  */
-  --dawn-1: #f7d9a8;         /* first light            · sunrise illustration */
-  --dawn-2: #f0a65e;         /* sun at the horizon     · sunrise illustration */
-  --line: #d9cfc4;           /* chalk on slate         · hairlines, stitches */
+  --paper: #ffffff;            /* exercise-book paper         · the page          */
+  --graphite: #202226;         /* pencil                      · body, headings    */
+  --graphite-soft: #4a4f58;    /* worn pencil                 · captions          */
+  --rule: #7fa2d4;             /* printed blue ruling          · decorative lines only */
+  --rule-soft: #d6e1f2;        /* faint ruling                · hairlines         */
+  --tint: #f2f6fc;            /* unslop-ignore: ruled-paper blue tint for bands, sampled from exercise-book paper, not a cream */
+  --red: #98241b;              /* teacher's correction pen    · actions, key links */
+  --red-deep: #7f1d17;         /* pressed correction pen      · hover             */
+  --red-line: #c8372d;         /* the red margin line         · decorative only   */
+  --board: #1d2326;            /* classroom blackboard        · dark bands, footer */
+  --chalk: #f3f1ea;            /* unslop-ignore: chalk text on the board, not a page background */
+  --chalk-soft: #b9c0c4;       /* rubbed chalk                · secondary on board */
+  --chalk-yellow: #f2d45c;     /* yellow chalk                · board highlight only, never on white */
+  --tick-green: #265c35;       /* teacher's tick              · "decided" status  */
 
   /* Text/icon pairs on filled surfaces (contrast-checked in /system) */
-  --on-red-oxide: #ffffff;
-  --on-neel: #ffffff;
-  --on-haldi: #1f1a17;
-  --on-dawn-1: #1f1a17;
-  --on-mati: #1f1a17;
-  --link-on-neel: #ffffff;
+  --on-red: #ffffff;
+  --on-board: var(--chalk);
+  --on-board-soft: var(--chalk-soft);
+  --on-chalk-yellow: #202226;
+  --on-tint: #202226;
 
-  /* Translucent ink for hand-drawn strokes (alpana border on white) */
-  --ink-stroke-soft: color-mix(in srgb, var(--ink) 22%, transparent);
-  --ink-stroke-faint: color-mix(in srgb, var(--ink) 12%, transparent);
-  --alpana-stroke-soft: color-mix(in srgb, var(--alpana) 60%, transparent);
+  /* Translucent graphite for hand-drawn strokes */
+  --graphite-stroke-soft: color-mix(in srgb, var(--graphite) 22%, transparent);
+  --graphite-stroke-faint: color-mix(in srgb, var(--graphite) 10%, transparent);
+
+  /* ---- Compatibility aliases for components not yet rebuilt (retired at rollout) ---- */
+  --ink: var(--graphite);
+  --ink-soft: var(--graphite-soft);
+  --alpana: var(--paper);
+  --red-oxide: var(--red);
+  --red-oxide-deep: var(--red-deep);
+  --neel: var(--board);
+  --haldi: var(--chalk-yellow);
+  --haldi-deep: var(--red);
+  --mati: var(--tint);
+  --moss: var(--tick-green);
+  --dawn-1: var(--rule-soft);
+  --dawn-2: var(--chalk-yellow);
+  --line: var(--rule-soft);
+  --on-red-oxide: var(--on-red);
+  --on-neel: var(--on-board);
+  --on-haldi: var(--on-chalk-yellow);
+  --on-dawn-1: var(--graphite);
+  --on-mati: var(--on-tint);
+  --link-on-neel: var(--chalk);
+  --ink-stroke-soft: var(--graphite-stroke-soft);
+  --ink-stroke-faint: var(--graphite-stroke-faint);
+  --alpana-stroke-soft: color-mix(in srgb, var(--chalk) 60%, transparent);
 
   /* ------------------------------------------------------------------
-   * Type families (§3) — self-hosted in public/fonts, see fonts.css
+   * Type families — one serif display + one text face, both with Bengali + Latin
    * ------------------------------------------------------------------ */
-  --font-display: "Tiro Bangla", "Noto Serif Bengali", Georgia, "Times New Roman", serif;
-  --font-text: "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-display: "Noto Serif Bengali", "Tiro Bangla", Georgia, "Times New Roman", serif;
+  --font-text: "Anek Bangla", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
 
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
+  --font-weight-display: 700;
   --tracking-wordmark: 0.02em;
   --tracking-label: 0.04em;
 
-  /* Type scale — English base, Bengali +6 % on display sizes (§3) */
-  --step-5: clamp(2.6rem, 6vw, 4.2rem);  /* home hero name only */
-  --step-4: clamp(2rem, 4vw, 3rem);      /* page titles */
-  --step-3: 1.75rem;                     /* section heads */
-  --step-2: 1.35rem;                     /* sub heads, lead paragraph */
-  --step-1: 1.125rem;                    /* body (18px) */
-  --step-0: 1rem;                        /* UI, captions */
-  --step--1: 0.875rem;                   /* small labels, marginal notes */
+  /* Type scale — English base, Bengali +6 % on display sizes */
+  --step-6: clamp(9rem, 34vw, 22rem);      /* the giant primer letter (graphic) */
+  --step-5: clamp(2.9rem, 8vw, 5.6rem);    /* home wordmark */
+  --step-4: clamp(2.1rem, 4.4vw, 3.2rem);  /* page titles */
+  --step-3: 1.8rem;                        /* section heads */
+  --step-2: 1.35rem;                       /* sub heads, lead paragraph */
+  --step-1: 1.125rem;                      /* body (18px) */
+  --step-0: 1rem;                          /* UI, captions */
+  --step--1: 0.875rem;                     /* small labels, marginal notes */
 
   --leading-heading: 1.2;
   --leading-body: 1.6;
@@ -65,6 +90,10 @@
   --underline-offset: 0.18em;
   --underline-thickness: 0.08em;
   --underline-thickness-hover: 0.14em;
+
+  /* Ruled-paper rhythm: one ruling interval, used for vertical spacing and lines */
+  --ruling: 2.25rem;
+  --margin-line-width: 2px;
 
   /* ------------------------------------------------------------------
    * Space — rem scale (§4)
@@ -81,25 +110,28 @@
   --space-10: 8rem;
 
   /* ------------------------------------------------------------------
-   * Shape — printed paper has square corners (§4)
+   * Shape — printed paper has square corners
    * ------------------------------------------------------------------ */
   --radius-0: 0;
-  --radius-1: 4px;           /* inputs, buttons */
-  --radius-round: 50%;       /* only the sun and the lamp */
+  --radius-1: 8px;           /* buttons, inputs, small controls */
+  --radius-2: 14px;          /* panels, cards, the chat window */
+  --radius-pill: 999px;      /* the language switch and chat chips only */
+  --radius-round: 50%;       /* the lamp, the chat launcher, dots */
 
   --border-hairline: 1px;
   --border-ink: 1.5px;
-  --border-rule: var(--border-hairline) solid var(--line);
-  --border-stitch: var(--border-hairline) dashed var(--line);
-  --border-accent: 3px solid var(--red-oxide);
-  --border-accent-haldi: 3px solid var(--haldi-deep);
+  --border-rule: var(--border-hairline) solid var(--rule-soft);
+  --border-stitch: var(--border-hairline) dashed var(--rule);
+  --border-accent: 3px solid var(--red);
+  --border-accent-haldi: 3px solid var(--red);
   --border-accent-width: 3px;
-  --shadow: none;            /* depth comes from colour bands and borders (§4) */
-  --shadow-focus: inset 0 0 0 var(--focus-inner-width) var(--ink);
-  --shadow-focus-on-dark: inset 0 0 0 var(--focus-inner-width) var(--alpana);
+  --shadow: none;            /* depth comes from rules, bands and borders */
+  --shadow-float: 0 1px 2px rgb(32 34 38 / 0.12), 0 10px 28px rgb(32 34 38 / 0.16); /* floating chat only */
+  --shadow-focus: inset 0 0 0 var(--focus-inner-width) var(--graphite);
+  --shadow-focus-on-dark: inset 0 0 0 var(--focus-inner-width) var(--board);
 
   /* ------------------------------------------------------------------
-   * Focus ring — 3px haldi outline + 2px ink inner outline (§2)
+   * Focus ring — 3px yellow outline + 2px graphite inner outline
    * ------------------------------------------------------------------ */
   --focus-width: 3px;
   --focus-inner-width: 2px;
@@ -113,9 +145,9 @@
   --gutter-lg: var(--space-7);
   --grid-cols: 12;
   --grid-gap: var(--space-5);
-  --col-main: 2 / span 7;
+  --col-main: 1 / span 8;
   --col-title: 1 / span 9;
-  --col-margin: 9 / span 3;
+  --col-margin: 9 / span 4;
   --col-full: 1 / -1;
   --section-gap: clamp(3.5rem, 6.5vw, 5.5rem);
   --section-gap-small: clamp(2.75rem, 5vw, 4.25rem);
@@ -129,7 +161,7 @@
   --touch-min: 44px;
   --button-min-h: 46px;
   --input-min-h: 50px;
-  --header-bar-min-h: 4.5rem;
+  --header-bar-min-h: 4.25rem;
   --content-max: 46rem;
 
   /* Header / footer */
@@ -203,12 +235,13 @@
 }
 
 /* ------------------------------------------------------------------
- * Bengali — never second-class: same layout, same or larger size (§3)
+ * Bengali — never second-class: same layout, same or larger size
  * ------------------------------------------------------------------ */
 :lang(bn) {
-  --step-5: clamp(2.76rem, 6.36vw, 4.45rem);
-  --step-4: clamp(2.12rem, 4.24vw, 3.18rem);
-  --step-3: 1.85rem;
+  --step-6: clamp(9rem, 34vw, 22rem);
+  --step-5: clamp(3.1rem, 8.5vw, 5.9rem);
+  --step-4: clamp(2.25rem, 4.7vw, 3.4rem);
+  --step-3: 1.9rem;
   --step-2: 1.45rem;
   --step-1: 1.2rem;
   --step-0: 1.05rem;
@@ -217,6 +250,7 @@
   --leading-body: 1.75;
   --leading-tight: 1.25;
   --measure: 52ch;
+  --ruling: 2.5rem;
   font-feature-settings: normal;
   letter-spacing: normal;
 }

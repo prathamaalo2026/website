@@ -6,7 +6,7 @@ for this build. They are marked `// drafted` in `src/i18n/ui.ts` and listed belo
 page copy; please read each line on a phone and mark it OK or write a better version. The English reference is only
 for meaning.
 
-Also note: Bengali text is set in Hind Siliguri ≥ 19px with line-height ≥ 1.75, headings in Tiro Bangla, and
+Also note: Bengali text is set in Anek Bangla ≥ 19px with line-height ≥ 1.75, headings in Noto Serif Bengali, and
 Bengali numerals (০১২৩) are used in running text and counters. If a wording change needs different length, test it
 at 360px.
 

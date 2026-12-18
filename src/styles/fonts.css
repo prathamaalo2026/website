@@ -5,70 +5,60 @@
  * Separate Bengali and Latin files with unicode-range: an English page never
  * downloads Bengali glyphs it does not show, and Bengali pages use the full
  * Bengali block so new copy never falls through to a missing glyph.
- * Weights per docs/design-system.md §3: Tiro Bangla 400 (+ Latin italic),
- * Hind Siliguri 400 + 600.
+ * Noto Serif Bengali 700 (display) · Anek Bangla 400 + 600 (text, UI).
  */
 
-/* ---- Tiro Bangla — display, Bengali + Latin ---- */
+/* ---- Noto Serif Bengali — display, Bengali + Latin ---- */
 @font-face {
-  font-family: "Tiro Bangla";
+  font-family: "Noto Serif Bengali";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
-  src: url("/fonts/tiro-bangla-bengali-400.woff2") format("woff2");
+  src: url("/fonts/noto-serif-bengali-bengali-700.woff2") format("woff2");
   unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }
 @font-face {
-  font-family: "Tiro Bangla";
+  font-family: "Noto Serif Bengali";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-display: swap;
-  src: url("/fonts/tiro-bangla-latin-400.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B,
-    U+200E-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Tiro Bangla";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/tiro-bangla-latin-400-italic.woff2") format("woff2");
+  src: url("/fonts/noto-serif-bengali-latin-700.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B,
     U+200E-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ---- Hind Siliguri — text + UI, Bengali + Latin, 400 + 600 ---- */
+/* ---- Anek Bangla — text + UI, Bengali + Latin ---- */
 @font-face {
-  font-family: "Hind Siliguri";
+  font-family: "Anek Bangla";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/hind-siliguri-bengali-400.woff2") format("woff2");
+  src: url("/fonts/anek-bangla-bengali-400.woff2") format("woff2");
   unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }
 @font-face {
-  font-family: "Hind Siliguri";
+  font-family: "Anek Bangla";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/hind-siliguri-latin-400.woff2") format("woff2");
+  src: url("/fonts/anek-bangla-latin-400.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B,
     U+200E-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Hind Siliguri";
+  font-family: "Anek Bangla";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/hind-siliguri-bengali-600.woff2") format("woff2");
+  src: url("/fonts/anek-bangla-bengali-600.woff2") format("woff2");
   unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }
 @font-face {
-  font-family: "Hind Siliguri";
+  font-family: "Anek Bangla";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/hind-siliguri-latin-600.woff2") format("woff2");
+  src: url("/fonts/anek-bangla-latin-600.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B,
     U+200E-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
 }

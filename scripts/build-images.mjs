@@ -3,11 +3,10 @@
  * Builds the static raster images:
  *   public/og/en.png           1200×630  Open Graph card (English)
  *   public/og/bn.png           1200×630  Open Graph card (Bengali)
- *   public/apple-touch-icon.png 180×180  lamp on white
+ *   public/apple-touch-icon.png 180×180  brand mark on white
  *
  * Rendered with the system Chrome via playwright-core, using the same fonts
- * and flat colours as the site (tokens: neel, dawn-1, dawn-2, haldi,
- * red-oxide, ink, alpana). Re-run after changing fonts or the wordmark:
+ * and flat colours as the site (tokens: paper, graphite, red, rule). Re-run after changing fonts or the wordmark:
  *   npm run build:images
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -21,14 +20,14 @@ const PUBLIC = join(ROOT, 'public');
 const FONTS = join(PUBLIC, 'fonts');
 
 const TOKENS = {
-  ink: '#1f1a17',
-  alpana: '#ffffff',
-  redOxide: '#7a2e22',
-  neel: '#24346a',
-  haldi: '#e3a224',
-  dawn1: '#f7d9a8',
-  dawn2: '#f0a65e',
-  inkSoft: '#4a413b',
+  paper: '#ffffff',
+  graphite: '#202226',
+  graphiteSoft: '#4a4f58',
+  red: '#98241b',
+  redLine: '#c8372d',
+  rule: '#7fa2d4',
+  ruleSoft: '#d6e1f2',
+  yellow: '#f2d45c',
 };
 
 function fileUrl(path) {
@@ -36,91 +35,62 @@ function fileUrl(path) {
 }
 
 const fontCSS = `
-  @font-face {
-    font-family: 'Tiro Bangla';
-    src: url('${fileUrl(join(FONTS, 'tiro-bangla-bengali-400.woff2'))}') format('woff2');
-    font-weight: 400;
-    unicode-range: U+0980-09FF;
-  }
-  @font-face {
-    font-family: 'Tiro Bangla';
-    src: url('${fileUrl(join(FONTS, 'tiro-bangla-latin-400.woff2'))}') format('woff2');
-    font-weight: 400;
-    unicode-range: U+0000-00FF;
-  }
-  @font-face {
-    font-family: 'Hind Siliguri';
-    src: url('${fileUrl(join(FONTS, 'hind-siliguri-latin-600.woff2'))}') format('woff2');
-    font-weight: 600;
-    unicode-range: U+0000-00FF;
-  }
-  @font-face {
-    font-family: 'Hind Siliguri';
-    src: url('${fileUrl(join(FONTS, 'hind-siliguri-bengali-400.woff2'))}') format('woff2');
-    font-weight: 400;
-    unicode-range: U+0980-09FF;
-  }
+  @font-face { font-family: 'Noto Serif Bengali'; font-weight: 700; unicode-range: U+0980-09FF;
+    src: url('${fileUrl(join(FONTS, 'noto-serif-bengali-bengali-700.woff2'))}') format('woff2'); }
+  @font-face { font-family: 'Noto Serif Bengali'; font-weight: 700; unicode-range: U+0000-00FF;
+    src: url('${fileUrl(join(FONTS, 'noto-serif-bengali-latin-700.woff2'))}') format('woff2'); }
+  @font-face { font-family: 'Anek Bangla'; font-weight: 600; unicode-range: U+0000-00FF;
+    src: url('${fileUrl(join(FONTS, 'anek-bangla-latin-600.woff2'))}') format('woff2'); }
+  @font-face { font-family: 'Anek Bangla'; font-weight: 400; unicode-range: U+0000-00FF;
+    src: url('${fileUrl(join(FONTS, 'anek-bangla-latin-400.woff2'))}') format('woff2'); }
+  @font-face { font-family: 'Anek Bangla'; font-weight: 400; unicode-range: U+0980-09FF;
+    src: url('${fileUrl(join(FONTS, 'anek-bangla-bengali-400.woff2'))}') format('woff2'); }
 `;
 
-function sunriseSVG(width, height) {
-  return `
-  <svg width="${width}" height="${height}" viewBox="0 0 360 280" aria-hidden="true" style="display:block">
-    <rect x="0" y="0" width="360" height="92" fill="${TOKENS.neel}"/>
-    <rect x="0" y="92" width="360" height="64" fill="${TOKENS.dawn1}"/>
-    <rect x="0" y="156" width="360" height="76" fill="${TOKENS.dawn2}"/>
-    <path d="M 94 232 A 86 86 0 0 1 266 232 Z" fill="${TOKENS.haldi}"/>
-    <path d="M 18 244 C 90 250, 270 250, 342 244" fill="none" stroke="${TOKENS.ink}" stroke-width="3" stroke-linecap="round"/>
-    <path d="M 48 260 C 120 265, 240 265, 312 260" fill="none" stroke="${TOKENS.redOxide}" stroke-width="2.4" stroke-linecap="round"/>
-  </svg>`;
-}
-
-const LAMP_SVG = readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8')
-  .replace('<svg ', '<svg style="display:block;width:100%;height:100%" ')
-  .replace(/width="64" height="64"/, '');
+const MARK_SVG = readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8').replace(
+  '<svg ',
+  '<svg style="display:block;width:100%;height:100%" ',
+);
 
 function ogHtml(lang) {
   const isBn = lang === 'bn';
-  const wordmark = 'প্রথম আলো';
-  const sub = 'Pratham Aalo · Dawn';
   const tagline = isBn
     ? 'গ্রামবাংলার শিশুদের জন্য একটি গড়ে-ওঠা স্কুল'
     : 'A school-in-the-making for the children of rural Bengal';
-  const langAttr = isBn ? 'bn' : 'en';
   return `<!doctype html>
-<html lang="${langAttr}">
+<html lang="${isBn ? 'bn' : 'en'}">
 <head>
 <meta charset="utf-8" />
 <style>
 ${fontCSS}
   * { box-sizing: border-box; }
-  html, body { margin: 0; width: 1200px; height: 630px; background: ${TOKENS.alpana}; color: ${TOKENS.ink}; overflow: hidden; }
-  body { font-family: 'Hind Siliguri', sans-serif; }
-  .card { position: relative; width: 1200px; height: 630px; background: ${TOKENS.alpana}; display: flex; align-items: stretch; }
-  .alpana { position: absolute; top: 0; left: 0; right: 0; height: 26px; opacity: 0.9; }
-  .left { flex: 1; padding: 96px 36px 72px 84px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
-  .wordmark { font-family: 'Tiro Bangla', serif; font-size: ${isBn ? '118px' : '124px'}; line-height: 1.12; margin: 0; white-space: nowrap; }
-  .sub { font-family: 'Hind Siliguri', sans-serif; font-weight: 600; font-size: 34px; letter-spacing: 0.02em; color: ${TOKENS.inkSoft}; margin: 0; }
-  .rule { width: 132px; height: 8px; background: ${TOKENS.redOxide}; }
-  .tagline { font-family: 'Hind Siliguri', sans-serif; font-weight: 400; font-size: ${isBn ? '33px' : '33px'}; line-height: ${isBn ? '1.55' : '1.45'}; margin: 0; max-width: 560px; }
-  .right { flex: none; width: 440px; padding: 70px 64px 70px 0; display: flex; align-items: center; }
-  .sun { width: 376px; height: 292px; border: 3px solid ${TOKENS.ink}; }
+  html, body { margin: 0; width: 1200px; height: 630px; background: ${TOKENS.paper}; color: ${TOKENS.graphite}; overflow: hidden; }
+  body { font-family: 'Anek Bangla', sans-serif; }
+  .card { position: relative; width: 1200px; height: 630px; display: flex; }
+  /* exercise-book ruling + red margin line */
+  .ruling { position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 53px, ${TOKENS.ruleSoft} 53px, ${TOKENS.ruleSoft} 54px); }
+  .margin { position: absolute; top: 0; bottom: 0; left: 76px; width: 4px; background: ${TOKENS.redLine}; }
+  .left { position: relative; flex: 1; padding: 92px 24px 64px 124px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .wordmark { font-family: 'Noto Serif Bengali', serif; font-weight: 700; font-size: ${isBn ? '112px' : '116px'}; line-height: 1.15; margin: 0; white-space: nowrap; }
+  .sub { font-weight: 600; font-size: 34px; letter-spacing: 0.02em; color: ${TOKENS.graphiteSoft}; margin: 0; }
+  .tagline { font-size: 33px; line-height: ${isBn ? '1.6' : '1.45'}; margin: 8px 0 0; max-width: 600px; }
+  .right { position: relative; flex: none; width: 400px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 56px 78px 0; }
+  .letter { width: 330px; height: 270px; overflow: hidden; border-bottom: 5px solid ${TOKENS.rule};
+    display: flex; align-items: flex-end; justify-content: flex-end;
+    font-family: 'Noto Serif Bengali', serif; font-weight: 700; font-size: 320px; line-height: 1; }
+  .letter span { display: block; margin-bottom: -60px; }
 </style>
 </head>
 <body>
   <div class="card">
-    <svg class="alpana" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
-      <rect width="1200" height="26" fill="${TOKENS.alpana}"/>
-      <path d="M0 20 C 30 10, 60 10, 90 20 S 150 30, 180 20 S 240 10, 270 20 S 330 30, 360 20 S 420 10, 450 20 S 510 30, 540 20 S 600 10, 630 20 S 690 30, 720 20 S 780 10, 810 20 S 870 30, 900 20 S 960 10, 990 20 S 1050 30, 1080 20 S 1140 10, 1170 20 S 1195 24, 1200 22" fill="none" stroke="${TOKENS.ink}" stroke-opacity="0.24" stroke-width="2"/>
-    </svg>
+    <div class="ruling"></div><div class="margin"></div>
     <div class="left">
-      <h1 class="wordmark">${wordmark}</h1>
-      <p class="sub">${sub}</p>
-      <div class="rule"></div>
+      <h1 class="wordmark">প্রথম আলো</h1>
+      <p class="sub">Pratham Aalo · Dawn</p>
       <p class="tagline">${tagline}</p>
     </div>
-    <div class="right">
-      <div class="sun">${sunriseSVG(370, 286)}</div>
-    </div>
+    <div class="right"><div class="letter"><span>আ</span></div></div>
   </div>
 </body>
 </html>`;
@@ -130,12 +100,11 @@ function iconHtml() {
   return `<!doctype html>
 <html><head><meta charset="utf-8" />
 <style>
-${fontCSS}
-  html, body { margin: 0; width: 180px; height: 180px; background: ${TOKENS.alpana}; }
-  .wrap { width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; background: ${TOKENS.alpana}; }
-  .lamp { width: 132px; height: 132px; }
+  html, body { margin: 0; width: 180px; height: 180px; background: ${TOKENS.paper}; }
+  .wrap { width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; }
+  .mark { width: 140px; height: 140px; }
 </style></head>
-<body><div class="wrap"><div class="lamp">${LAMP_SVG}</div></div></body></html>`;
+<body><div class="wrap"><div class="mark">${MARK_SVG}</div></div></body></html>`;
 }
 
 async function render(page, html, width, height, outPath) {

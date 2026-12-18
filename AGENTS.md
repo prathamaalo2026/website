@@ -22,24 +22,25 @@ residential, mother-tongue school for marginalised children in rural West Bengal
 - Read each skill's licence and SKILL.md before installing. Do not run install scripts you have not read.
 
 ## Design guardrails (summary — full spec in docs/design-system.md)
-Direction: **"Dawn on mud walls."** Colours sampled from things in rural Bengal: red-oxide floors, indigo, turmeric,
-rice-paste alpana, soot ink, gamchha check. Flat shapes, hand-drawn SVG, letterpress-primer typography.
+Direction: **"Primer & slate"**. A Bengali school primer and exercise book: white paper, blue ruling, a red margin line,
+graphite text, a blackboard for dark bands. The first letter of আলো (আ) is the main graphic.
 
 Banned unless a spec says otherwise:
-- Cream/beige page backgrounds (`#faf8f5`, `stone-50`, etc.). The page is **white** (#FFFFFF).
+- Cream/beige page backgrounds. The page is **white** (#FFFFFF). Tints are bands, never the page.
 - Indigo/violet as the button colour; purple→blue gradients; gradient text; glow shadows.
-- Terracotta near `#D97757`. Our red is red-oxide `#7A2E22`.
-- Inter or Geist as the only font. Fonts are Tiro Bangla + Hind Siliguri only.
+- Terracotta near `#D97757`. Our red is the correction-pen red `#98241B`.
+- Inter or Geist as the only font. Fonts are Noto Serif Bengali + Anek Bangla only.
 - Centered hero + three identical cards + CTA. Uniform `rounded-2xl` everywhere. Pill buttons everywhere.
-- Fade-up on every section, scale-on-hover on every card, scroll-jacking, parallax.
+- Fade-up on every section, scale-on-hover on every card, scroll-jacking, parallax. Nothing moves.
 - Emoji as icons. Stock photos. Fake stats/counters. Testimonials.
+- Yellow chalk on white. It appears on the blackboard only.
 - Copy clichés: "transform", "empower", "unlock", "journey" (as filler), "holistic", "nurture the leaders of
   tomorrow", "join the movement", rhetorical triplets.
 - Tailwind/shadcn. We use plain CSS.
 
 ## Bengali
 - Every page has an English and a Bengali file. `scripts/check-parity.mjs` must pass.
-- Bengali body: Hind Siliguri, ≥ 19px, line-height ≥ 1.75. Headings: Tiro Bangla. Never italicise Bengali; never
+- Bengali body: Anek Bangla, ≥ 19px, line-height ≥ 1.75. Headings: Noto Serif Bengali. Never italicise Bengali; never
   letter-space it; never set it in all-caps-style transforms.
 - Use Bengali digits (০১২৩) in Bengali running text; Western digits are OK in URLs, emails, phone numbers.
 - Test conjuncts render correctly (e.g. ক্ষ, জ্ঞ, ন্ত্র, স্ক্র) at every size on the `/system` page.

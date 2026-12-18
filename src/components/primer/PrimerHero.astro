@@ -1,0 +1,130 @@
+---
+/**
+ * PrimerHero — the home opening. Wordmark, the one-line vision and two actions
+ * on the left; on the right a ruled "at a glance" sheet with the four facts from
+ * ui.trustStrip. Everything is existing copy.
+ */
+import { pagePath, ui, type Lang } from '../../i18n/ui';
+import ActionLink from '../ActionLink.astro';
+
+interface Props {
+  wordmark: string;
+  sub: string;
+  line: string;
+  lang: Lang;
+  titleId?: string;
+  /** Heading level of the wordmark. 1 on the home page; deeper only in the style guide. */
+  level?: 1 | 4;
+}
+const { wordmark, sub, line, lang, titleId = 'home-title', level = 1 } = Astro.props;
+const t = ui[lang];
+const Title = (level === 1 ? 'h1' : 'h4') as 'h1' | 'h4';
+---
+
+<section class="primer-hero" aria-labelledby={level === 1 ? titleId : undefined}>
+  <div class="container primer-hero__grid">
+    <div class="primer-hero__copy">
+      <Title class="primer-hero__name" id={titleId}>
+        <span lang="bn">{wordmark}</span>
+        <span class="primer-hero__sub" lang="en">{sub}</span>
+      </Title>
+      <p class="primer-hero__line">{line}</p>
+      <div class="primer-hero__actions">
+        <ActionLink href={pagePath(lang, 'join')} variant="primary" lang={lang} arrow>{t.hero.primaryCta}</ActionLink>
+        <ActionLink href={pagePath(lang, 'philosophy')} variant="secondary" lang={lang}>{t.hero.secondaryCta}</ActionLink>
+      </div>
+    </div>
+    <dl class="primer-hero__facts">
+      {
+        t.trustStrip.map((item) => (
+          <div class="primer-hero__fact">
+            <dt class="eyebrow">{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .primer-hero {
+    padding-block: var(--space-8) var(--space-9);
+    border-bottom: var(--border-hairline) solid var(--rule-soft);
+  }
+  .primer-hero__grid {
+    display: grid;
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .primer-hero__name {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--step-5);
+    line-height: var(--leading-tight);
+  }
+  .primer-hero__sub {
+    font-family: var(--font-text);
+    font-size: var(--step-1);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wordmark);
+    color: var(--graphite-soft);
+  }
+  .primer-hero__line {
+    max-width: 40ch;
+    margin-top: var(--space-5);
+    font-size: var(--step-2);
+    line-height: var(--leading-body);
+  }
+  .primer-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  /* "At a glance": a ruled sheet with a red margin line */
+  .primer-hero__facts {
+    position: relative;
+    margin: 0;
+    padding: var(--space-3) var(--space-5) var(--space-3) calc(var(--space-6) + var(--space-3));
+    background-color: var(--paper);
+    border: var(--border-hairline) solid var(--rule);
+    border-radius: var(--radius-2);
+    overflow: hidden;
+  }
+  .primer-hero__facts::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--space-6);
+    width: var(--margin-line-width);
+    background: var(--red-line);
+  }
+  .primer-hero__fact {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-bottom: var(--border-hairline) solid var(--rule);
+  }
+  .primer-hero__fact:last-child {
+    border-bottom: 0;
+  }
+  .primer-hero__fact dd {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-heading);
+  }
+
+  @media (min-width: 56rem) {
+    .primer-hero {
+      padding-block: var(--space-9) calc(var(--space-9) + var(--space-3));
+    }
+    .primer-hero__grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

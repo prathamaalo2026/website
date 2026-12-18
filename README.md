@@ -12,7 +12,7 @@ Specs are the source of truth: `AGENTS.md`, `PLAN.md`, `docs/design-system.md`, 
 - **Astro 5** static output + two server routes (`src/pages/api/jonaki.ts`, `src/pages/api/submit.ts`), deployed with `@astrojs/vercel`
 - **Plain CSS** with custom-property tokens in `src/styles/tokens.css` (no Tailwind, no UI kit)
 - **Content collections**: one YAML file per page per language in `src/content/pages/{en,bn}/`
-- **Self-hosted fonts** (Tiro Bangla + Hind Siliguri subsets) in `public/fonts/`, built by `scripts/build-fonts.py`
+- **Self-hosted fonts** (Noto Serif Bengali + Anek Bangla subsets) in `public/fonts/`, built by `scripts/build-fonts.py`
 - **Jonaki**, the site's quiet question-answering helper: Groq (`openai/gpt-oss-120b`) behind a deterministic
   guard pipeline in `src/lib/jonaki/`, rate-limited with Upstash
 

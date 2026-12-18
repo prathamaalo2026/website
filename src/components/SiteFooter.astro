@@ -6,7 +6,6 @@
  */
 import { FOOTER_PAGES, pagePath, ui, formatDate, type Lang, type PageSlug } from '../i18n/ui';
 import { SITE } from '../config';
-import GamchhaRule from './motifs/GamchhaRule.astro';
 import BrandMark from './motifs/BrandMark.astro';
 
 interface Props {
@@ -19,9 +18,6 @@ const t = ui[lang];
 const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated));
 ---
 
-<div class="site-footer__rule">
-  <GamchhaRule />
-</div>
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
@@ -66,9 +62,10 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
   }
 
   .site-footer {
-    background: var(--neel);
-    color: var(--on-neel);
+    background: var(--board);
+    color: var(--on-board);
     padding-block: var(--footer-pad-block);
+    border-top: 6px solid var(--red-line);
   }
 
   .site-footer__inner {
@@ -99,7 +96,8 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
   .site-footer__bn {
     font-family: var(--font-display);
     font-size: var(--step-2);
-    color: var(--on-neel);
+    font-weight: var(--font-weight-display);
+    color: var(--on-board);
   }
 
   .site-footer__sub {
@@ -157,8 +155,8 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
   }
 
   .site-footer a:hover {
-    background: var(--alpana);
-    color: var(--neel);
+    background: var(--chalk-yellow);
+    color: var(--on-chalk-yellow);
     text-decoration: none;
   }
 

@@ -1,0 +1,118 @@
+---
+/**
+ * ThreeWays — the three entry points as numbered rows, not cards. The numeral
+ * is the primer lesson mark; the whole row is the link. "Join us" (job 2) is
+ * the one filled row, because recruiting is the action the site most needs.
+ */
+import { digits, pagePath, type Lang, type PageSlug } from '../../i18n/ui';
+
+interface Props {
+  id: string;
+  heading: string;
+  items: { title: string; text: string; to: PageSlug }[];
+  lang: Lang;
+}
+const { id, heading, items, lang } = Astro.props;
+---
+
+<section class="ways" id={id} aria-labelledby={`${id}-title`}>
+  <div class="container">
+    <h2 id={`${id}-title`}>{heading}</h2>
+    <ol class="ways__list">
+      {
+        items.map((item, i) => (
+          <li>
+            <a class:list={['way', item.to === 'join' && 'way--primary']} href={pagePath(lang, item.to)}>
+              <span class="way__num lesson-num" aria-hidden="true">{digits(lang, i + 1)}</span>
+              <span class="way__body">
+                <span class="way__title">{item.title}</span>
+                <span class="way__text">{item.text}</span>
+              </span>
+              <svg class="way__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M3 12.2 C 8 11.8, 14 12.4, 20 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M14.5 6.4 C 16 8.4, 18 10.6, 20.4 12 C 18 13.6, 16.2 15.8, 14.6 17.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ways {
+    padding-block: var(--section-gap);
+  }
+  .ways__list {
+    list-style: none;
+    margin-top: var(--space-6);
+    border-top: 2px solid var(--graphite);
+  }
+  .way {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-5) var(--space-3);
+    border-bottom: var(--border-hairline) solid var(--rule);
+    color: var(--graphite);
+    text-decoration: none;
+  }
+  .way__num {
+    font-size: var(--step-5);
+  }
+  .way__body {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .way__title {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    font-size: var(--step-3);
+    line-height: var(--leading-heading);
+  }
+  .way__text {
+    max-width: 52ch;
+    font-size: var(--step-1);
+  }
+  .way__arrow {
+    width: 2rem;
+    height: 2rem;
+    color: var(--red);
+    transition: transform var(--motion-fast) var(--ease-calm);
+  }
+  .way:hover {
+    background: var(--tint);
+  }
+  .way:hover .way__arrow {
+    transform: translateX(var(--arrow-glide));
+  }
+  .way--primary {
+    background: var(--red);
+    color: var(--on-red);
+  }
+  .way--primary .way__num,
+  .way--primary .way__arrow {
+    color: var(--on-red);
+  }
+  .way--primary:hover {
+    background: var(--red-deep);
+  }
+  .way:focus-visible {
+    outline-offset: -3px;
+  }
+
+  @media (min-width: 56rem) {
+    .way {
+      grid-template-columns: 6rem minmax(0, 1fr) auto;
+      padding-block: var(--space-6);
+      padding-inline: var(--space-5);
+    }
+    .way__body {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: var(--space-6);
+      align-items: baseline;
+    }
+  }
+</style>

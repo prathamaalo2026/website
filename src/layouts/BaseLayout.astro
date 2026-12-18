@@ -85,46 +85,15 @@ const ogImage = new URL(`/og/${lang === 'bn' ? 'bn' : 'en'}.png`, SITE.url).href
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link
-      rel="preload"
-      href="/fonts/tiro-bangla-bengali-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/tiro-bangla-latin-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/noto-serif-bengali-latin-700.woff2" as="font" type="font/woff2" crossorigin />
     {
       lang === 'bn' ? (
         <>
-          <link
-            rel="preload"
-            href="/fonts/hind-siliguri-bengali-400.woff2"
-            as="font"
-            type="font/woff2"
-            crossorigin
-          />
-          <link
-            rel="preload"
-            href="/fonts/hind-siliguri-latin-600.woff2"
-            as="font"
-            type="font/woff2"
-            crossorigin
-          />
+          <link rel="preload" href="/fonts/noto-serif-bengali-bengali-700.woff2" as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href="/fonts/anek-bangla-bengali-400.woff2" as="font" type="font/woff2" crossorigin />
         </>
       ) : (
-        <link
-          rel="preload"
-          href="/fonts/hind-siliguri-latin-400.woff2"
-          as="font"
-          type="font/woff2"
-          crossorigin
-        />
+        <link rel="preload" href="/fonts/anek-bangla-latin-400.woff2" as="font" type="font/woff2" crossorigin />
       )
     }
   </head>
@@ -195,9 +164,9 @@ const ogImage = new URL(`/og/${lang === 'bn' ? 'bn' : 'en'}.png`, SITE.url).href
 
     <style is:global>
       .bn-suggestion {
-        background: var(--dawn-1); /* unslop-ignore: first-light band for the Bengali suggestion, from the sunrise palette */
-        color: var(--on-dawn-1);
-        border-bottom: var(--border-stitch);
+        background: var(--tint);
+        color: var(--graphite);
+        border-bottom: var(--border-rule);
       }
       .bn-suggestion__inner {
         display: flex;
@@ -211,7 +180,7 @@ const ogImage = new URL(`/og/${lang === 'bn' ? 'bn' : 'en'}.png`, SITE.url).href
         display: inline-flex;
         align-items: center;
         min-height: var(--touch-min);
-        color: var(--on-dawn-1);
+        color: var(--graphite);
         font-family: var(--font-text);
         font-size: var(--step-0);
         font-weight: var(--font-weight-semibold);

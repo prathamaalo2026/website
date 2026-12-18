@@ -101,10 +101,10 @@ const noteTags =
   .notes-filter__btn {
     min-height: var(--touch-min);
     padding: var(--space-2) var(--space-4);
-    background: var(--alpana);
-    color: var(--ink);
-    border: var(--border-rule);
-    border-radius: var(--radius-1);
+    background: var(--paper);
+    color: var(--graphite);
+    border: var(--border-hairline) solid var(--rule);
+    border-radius: var(--radius-pill);
     font-family: var(--font-text);
     font-size: var(--step--1);
     font-weight: var(--font-weight-semibold);
@@ -116,13 +116,12 @@ const noteTags =
   }
 
   .notes-filter__btn:hover {
-    background: var(--mati); /* unslop-ignore: mud-wall filter hover, sampled from sun-dried mud walls */
-    border-color: var(--ink-stroke-soft);
+    border-color: var(--graphite);
   }
 
   .notes-filter__btn[aria-pressed='true'] {
-    background: var(--red-oxide);
-    border-color: var(--red-oxide);
-    color: var(--on-red-oxide);
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--on-red);
   }
 </style>

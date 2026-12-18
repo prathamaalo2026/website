@@ -9,6 +9,6 @@ export const SITE = {
   email: 'prathamaalo2026@gmail.com',
   /** Footer "last updated" date (ISO yyyy-mm-dd). Update when copy changes. */
   updated: '2026-12-17',
-  /** Bengal indigo --neel, for the browser theme-color meta tag. */
-  themeColor: '#24346a',
+  /** Blackboard --board, for the browser theme-color meta tag. */
+  themeColor: '#1d2326',
 } as const;

@@ -1,15 +1,17 @@
 ---
 /**
- * Home page: alpana top border, hero with sunrise, "Where we are" strip,
- * three doors. Everything comes from src/content/pages/{lang}/home.yaml.
+ * Home page, "Primer & slate": giant primer letter hero, "Where we are" as
+ * numbered lessons, the applied-learning steps, three ways in, field notes on
+ * the blackboard, the Jonaki invite. Every word comes from
+ * src/content/pages/{lang}/home.yaml, the-school.yaml, roadmap.yaml or ui.ts.
  */
 import BaseLayout from './BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import TrustStrip from '../components/TrustStrip.astro';
-import LearningShowcase from '../components/LearningShowcase.astro';
+import PrimerHero from '../components/primer/PrimerHero.astro';
+import Lessons from '../components/primer/Lessons.astro';
+import HandsStairs from '../components/primer/HandsStairs.astro';
+import ThreeWays from '../components/primer/ThreeWays.astro';
+import BoardNotes from '../components/primer/BoardNotes.astro';
 import JonakiInvite from '../components/JonakiInvite.astro';
-import SectionRenderer from '../components/SectionRenderer.astro';
-import AlpanaBorder from '../components/motifs/AlpanaBorder.astro';
 import TodoBlock from '../components/TodoBlock.astro';
 import { getHands, getPage, getPhases, metaDescription } from '../lib/content';
 import type { Lang } from '../i18n/ui';
@@ -35,20 +37,26 @@ const fieldNotes = data.sections.find((s) => s.id === 'field-notes');
   description={description}
   showBnSuggestion={lang === 'en'}
 >
-  <AlpanaBorder />
-  <Hero wordmark={data.hero.wordmark} sub={data.hero.sub} line={data.hero.line} lang={lang} />
-  <TrustStrip lang={lang} />
-  {whereWeAre && <SectionRenderer section={whereWeAre} lang={lang} slug="home" phases={phases} />}
-  <LearningShowcase items={hands} lang={lang} />
-  {doors && (
-    <>
-      <div class="container">
-        <hr class="stitch-rule" />
-      </div>
-      <SectionRenderer section={doors} lang={lang} slug="home" />
-    </>
-  )}
-  {fieldNotes && <SectionRenderer section={fieldNotes} lang={lang} slug="home" />}
+  <PrimerHero wordmark={data.hero.wordmark} sub={data.hero.sub} line={data.hero.line} lang={lang} />
+  {
+    whereWeAre && whereWeAre.kind === 'phases-mini' && (
+      <Lessons
+        id={whereWeAre.id}
+        heading={whereWeAre.heading}
+        body={whereWeAre.body}
+        marginalia={whereWeAre.marginalia}
+        phases={phases}
+        lang={lang}
+      />
+    )
+  }
+  <HandsStairs items={hands} lang={lang} />
+  {doors && doors.kind === 'doors' && <ThreeWays id={doors.id} heading={doors.heading ?? ''} items={doors.items} lang={lang} />}
+  {
+    fieldNotes && fieldNotes.kind === 'notesPreview' && (
+      <BoardNotes id={fieldNotes.id} heading={fieldNotes.heading} lead={fieldNotes.lead} items={fieldNotes.items} lang={lang} />
+    )
+  }
   <JonakiInvite lang={lang} />
   <div class="container">
     <TodoBlock text={data.teamNote} lang={lang} />

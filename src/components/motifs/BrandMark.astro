@@ -1,8 +1,7 @@
 ---
 /**
- * BrandMark — Pratham Aalo's hand-drawn emblem: a rising dawn disc behind
- * an open primer horizon, crowned by a small flame.
- * Flat token colours, uneven hand-drawn strokes, works from 24px to 64px.
+ * BrandMark — a ruled exercise-book page with a red margin line and a yellow
+ * sun rising on the lower rule. Flat shapes, token colours, 24–64px.
  */
 interface Props {
   class?: string;
@@ -18,62 +17,25 @@ const { class: className, size = 'md', onDark = false } = Astro.props;
   aria-hidden="true"
   focusable="false"
 >
-  <!-- rising dawn sun -->
-  <path
-    d="M11 26 A 11 11 0 0 1 33 26 Z"
-    fill="var(--dawn-1)"
-  />
-  <path
-    d="M14.5 26 A 7.5 7.5 0 0 1 29.5 26 Z"
-    fill="var(--haldi)"
-  />
-  <!-- flame at the crest -->
-  <path
-    d="M22 6 C 24 9.5, 25.4 11.8, 24.5 14.2 C 23.9 15.6, 22.8 16.4, 22 16.6 C 21.1 16.3, 20.1 15.5, 19.6 14.1 C 18.9 11.9, 20.2 9.6, 22 6 Z"
-    fill="var(--red-oxide)"
-  />
-  <!-- open primer pages / horizon cradle -->
-  <path
-    d="M6 27.5 C 12.5 25.5, 18.5 27, 22 30.2 C 25.5 27, 31.5 25.5, 38 27.5"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2.1"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M8.5 32.5 C 14 31, 18.5 32.2, 22 35 C 25.5 32.2, 30 31, 35.5 32.5"
-    fill="none"
-    stroke="var(--red-oxide)"
-    stroke-width="1.8"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <!-- three quiet sun rays -->
-  <path d="M12.5 14.5 L10 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-  <path d="M31.5 14.5 L34 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+  <rect x="1.5" y="1.5" width="41" height="41" fill="var(--paper)" stroke="var(--graphite)" stroke-width="2" />
+  <path d="M10.5 1.5 V42.5" stroke="var(--red-line)" stroke-width="2" />
+  <path d="M10.5 33 H42.5 M10.5 38.5 H42.5" stroke="var(--rule)" stroke-width="1.4" />
+  <path d="M19 33 A 9 9 0 0 1 37 33 Z" fill="var(--chalk-yellow)" stroke="var(--graphite)" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M28 18.5 V21.5 M20.8 21.2 L22.8 23.2 M35.2 21.2 L33.2 23.2" stroke="var(--graphite)" stroke-width="1.8" stroke-linecap="round" />
 </svg>
 
 <style>
   .brand-mark {
-    display: block;
     flex: none;
     width: var(--brand-mark-size);
     height: var(--brand-mark-size);
-    color: var(--ink);
   }
-
   .brand-mark--sm {
-    width: var(--lamp-size-sm);
-    height: var(--lamp-size-sm);
+    width: calc(var(--brand-mark-size) * 0.8);
+    height: calc(var(--brand-mark-size) * 0.8);
   }
-
   .brand-mark--lg {
-    width: var(--lamp-size-lg);
-    height: var(--lamp-size-lg);
-  }
-
-  .brand-mark--on-dark {
-    color: var(--on-neel);
+    width: calc(var(--brand-mark-size) * 1.6);
+    height: calc(var(--brand-mark-size) * 1.6);
   }
 </style>

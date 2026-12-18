@@ -7,8 +7,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SystemEntry from '../components/SystemEntry.astro';
 import LangToggle from '../components/LangToggle.astro';
-import Hero from '../components/Hero.astro';
-import Door from '../components/Door.astro';
+import PrimerHero from '../components/primer/PrimerHero.astro';
+import Lessons from '../components/primer/Lessons.astro';
+import HandsStairs from '../components/primer/HandsStairs.astro';
+import ThreeWays from '../components/primer/ThreeWays.astro';
+import BoardNotes from '../components/primer/BoardNotes.astro';
 import Prose from '../components/Prose.astro';
 import Marginalia from '../components/Marginalia.astro';
 import PrincipleList from '../components/PrincipleList.astro';
@@ -19,14 +22,9 @@ import ModelCard from '../components/ModelCard.astro';
 import PersonRow from '../components/PersonRow.astro';
 import ActionLink from '../components/ActionLink.astro';
 import FormHandoff from '../components/FormHandoff.astro';
-import Sunrise from '../components/motifs/Sunrise.astro';
-import AlpanaBorder from '../components/motifs/AlpanaBorder.astro';
-import GamchhaRule from '../components/motifs/GamchhaRule.astro';
 import Lamp from '../components/motifs/Lamp.astro';
-import PathDots from '../components/motifs/PathDots.astro';
-import DoorIcon from '../components/motifs/DoorIcon.astro';
 import BrandMark from '../components/motifs/BrandMark.astro';
-import { getPage, getPhases, type PageData, type Section } from '../lib/content';
+import { getHands, getPage, getPhases, type PageData, type Section } from '../lib/content';
 
 function section<K extends Section['kind']>(data: PageData, kind: K): Extract<Section, { kind: K }> {
   const found = data.sections.find((s) => s.kind === kind);
@@ -63,37 +61,45 @@ const personBn = section(people.bn, 'people').items[0];
 const formEn = section(join.en, 'formHandoff');
 const formBn = section(join.bn, 'formHandoff');
 
+const hands = { en: await getHands('en'), bn: await getHands('bn') };
+const whereEn = section(home.en, 'phases-mini');
+const whereBn = section(home.bn, 'phases-mini');
+const notesEn = section(home.en, 'notesPreview');
+const notesBn = section(home.bn, 'notesPreview');
+
 const principlesTable = [
   ['Nobody should feel invisible', 'Body text ≥ 18px EN / 19px BN, contrast ≥ 7:1, ≤ 300 KB first load, works without JS (except Jonaki), Bengali given the same size and care.'],
-  ['Rooted in the realities of Bengal', 'Colours from red-oxide floors, indigo, turmeric, rice-paste alpana, lamp soot; motifs drawn by hand; no UI-kit defaults.'],
-  ['Learning by doing', 'Hand-drawn motifs with slightly uneven strokes, flat colour only, visible dashed "stitches".'],
-  ['Progress over perfection', '<RoadPhases> always says "we are here"; <OpenQuestion> shows what is undecided; footer shows "last updated".'],
+  ['Rooted in the realities of Bengal', 'The school primer (বর্ণপরিচয়), the exercise book, the blackboard: the first objects a Bengali child learns from. The ruled sheet and red margin line carry the identity.'],
+  ['Learning by doing', 'Ruled lines, a red margin line, numbered lessons. Content looks like a worked page, not a template.'],
+  ['Progress over perfection', 'The four phases are numbered lessons with a red "we are here" tick; <OpenQuestion> shows what is undecided; footer shows "last updated".'],
   ['Openness and transparency', '<DecisionList> shows decided vs still deciding; no hidden pricing, no vague "coming soon".'],
   ['Curiosity over certainty', 'Jonaki the lamp; headings phrased as questions where natural ("Who is it for?").'],
   ['People before positions', '<PersonRow>: name, city, what they do. No titles, no hierarchy order.'],
   ['Collaboration over competition', 'No counters, no "10,000+ lives touched", no logo walls.'],
   ['Space to fail and grow', 'Friendly 404 and error states; Jonaki says "I don\'t know" plainly.'],
-  ['Calm', 'One quiet motion: the sunrise on the home hero (1.2 s, once). Everything else is still; reduced motion stops it too.'],
+  ['Calm', 'Nothing moves. Hover states are colour changes. Reduced motion changes nothing because there is no motion to remove.'],
 ];
 
 const colours = [
-  { token: '--ink', hex: '#1F1A17', use: 'body text, headings (soot)', contrast: '17.2:1 on white' },
-  { token: '--ink-soft', hex: '#4A413B', use: 'secondary text, captions', contrast: '9.9:1 on white' },
-  { token: '--alpana', hex: '#FFFFFF', use: 'the page itself (never cream)', contrast: '—' },
-  { token: '--red-oxide', hex: '#7A2E22', use: 'primary buttons, links, toggle', contrast: '9.4:1 on white' },
-  { token: '--neel', hex: '#24346A', use: 'accents, footer, pre-dawn sky', contrast: '11.8:1 on white' },
-  { token: '--haldi', hex: '#E3A224', use: 'sun disc, highlights, focus ring — never text on white', contrast: '2.2:1 ✗ text' },
-  { token: '--haldi-deep', hex: '#8A5A00', use: 'warm small labels ("still deciding")', contrast: '5.9:1 large/UI' },
-  { token: '--mati', hex: '#F3E9DD', use: 'mud-wall band only, never the page background', contrast: 'band only' },
-  { token: '--moss', hex: '#3F5F2E', use: '"decided", success', contrast: '7.3:1 on white' },
-  { token: '--dawn-1', hex: '#F7D9A8', use: 'first light — sunrise illustration only', contrast: 'illusion only' },
-  { token: '--dawn-2', hex: '#F0A65E', use: 'sun at the horizon — sunrise only', contrast: 'illusion only' },
-  { token: '--line', hex: '#D9CFC4', use: 'hairlines, dashed stitches', contrast: 'decorative' },
+  { token: '--paper', hex: '#FFFFFF', use: 'exercise-book paper: the page itself (never cream)', contrast: '—' },
+  { token: '--graphite', hex: '#202226', use: 'pencil: body text, headings', contrast: '15.9:1 on white' },
+  { token: '--graphite-soft', hex: '#4A4F58', use: 'worn pencil: captions, secondary', contrast: '8.2:1 on white' },
+  { token: '--red', hex: '#98241B', use: "teacher's correction pen: buttons, links, lesson numerals", contrast: '8.1:1 on white' },
+  { token: '--red-deep', hex: '#7F1D17', use: 'pressed correction pen: hover', contrast: '10.1:1 on white' },
+  { token: '--red-line', hex: '#C8372D', use: 'the red margin line: decoration only, never text', contrast: 'decorative' },
+  { token: '--rule', hex: '#7FA2D4', use: 'printed blue ruling: lines only, never text', contrast: 'decorative' },
+  { token: '--rule-soft', hex: '#D6E1F2', use: 'faint ruling, hairlines', contrast: 'decorative' },
+  { token: '--tint', hex: '#F2F6FC', use: 'ruled-paper blue tint: bands only, never the page', contrast: 'band only' },
+  { token: '--board', hex: '#1D2326', use: 'classroom blackboard: dark bands, footer', contrast: '14.1:1 with --chalk' },
+  { token: '--chalk', hex: '#F3F1EA', use: 'chalk text on the board only', contrast: '14.1:1 on board' },
+  { token: '--chalk-soft', hex: '#B9C0C4', use: 'rubbed chalk: secondary text on board', contrast: '8.6:1 on board' },
+  { token: '--chalk-yellow', hex: '#F2D45C', use: 'yellow chalk: highlight on the board, focus ring fill. Never on white', contrast: '10.9:1 on board' },
+  { token: '--tick-green', hex: '#265C35', use: "teacher's tick: \"decided\" status", contrast: '7.9:1 on white' },
 ];
 
 const typeSteps = [
-  { token: '--step-5', note: 'home hero name only' },
-  { token: '--step-4', note: 'page titles' },
+  { token: '--step-5', note: 'home wordmark only' },
+  { token: '--step-4', note: 'page titles, lesson numerals' },
   { token: '--step-3', note: 'section heads' },
   { token: '--step-2', note: 'sub heads, lead paragraph' },
   { token: '--step-1', note: 'body · 18px EN / 19px BN' },
@@ -117,12 +123,11 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
   <div class="sys container" id="system-top">
     <header class="sys-head">
       <p class="small-label">Internal · noindex</p>
-      <h1>Design system — “Dawn on mud walls”</h1>
+      <h1>Design system — “Primer &amp; slate”</h1>
       <p class="lede">
         Every decision here traces back to something the group believes. If a token or component cannot name the
         principle it serves, it does not belong. English and Bengali are shown side by side at every step.
       </p>
-      <AlpanaBorder />
     </header>
 
     <!-- Principles -->
@@ -146,8 +151,8 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
     <section class="sys-section" aria-labelledby="sys-colour">
       <h2 id="sys-colour">2. Colour</h2>
       <p class="sys-lead">
-        Sampled from objects, not from a framework. The page is white — the rice-paste white of alpana. Contrast values
-        are measured on white; body text needs ≥ 7:1.
+        Every colour is an object from a school bag or classroom. The page is white, like exercise-book paper. Red is the only
+        action colour. Yellow chalk appears on the blackboard only. Contrast is measured against the stated background; body text needs ≥ 7:1.
       </p>
       <ul class="sys-swatches">
         {colours.map((c) => (
@@ -163,8 +168,8 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
         ))}
       </ul>
       <p class="sys-note">
-        Focus ring: <code>3px --haldi</code> outline + <code>2px --ink</code> inner outline, visible on every background.
-        No dark mode in v1; the footer is already indigo.
+        Focus ring: <code>3px --chalk-yellow</code> outline + <code>2px --graphite</code> inner outline, visible on every background.
+        No dark mode in v1; the blackboard bands are the dark moments.
       </p>
     </section>
 
@@ -172,7 +177,7 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
     <section class="sys-section" aria-labelledby="sys-type">
       <h2 id="sys-type">3. Typography</h2>
       <p class="sys-lead">
-        Headings in <strong>Tiro Bangla</strong> (Bengali + Latin, 400 + italic). Text and UI in <strong>Hind Siliguri</strong>
+        Headings in <strong>Noto Serif Bengali</strong> (Bengali + Latin, 700). Text and UI in <strong>Anek Bangla</strong>
         (Bengali + Latin, 400 + 600). Bengali headings are +6% and body line-height is 1.75; Bengali is never italicised
         or letter-spaced (emphasis becomes weight 600).
       </p>
@@ -218,8 +223,8 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
     <section class="sys-section" aria-labelledby="sys-conjuncts">
       <h2 id="sys-conjuncts">4. Bengali conjuncts at every size</h2>
       <p class="sys-lead">
-        Check <span lang="bn">ক্ষ, জ্ঞ, ন্ত্র, স্ক্র</span> in both families at every step — headings (Tiro Bangla) and
-        body (Hind Siliguri). They must not break into separate glyphs or boxes.
+        Check <span lang="bn">ক্ষ, জ্ঞ, ন্ত্র, স্ক্র</span> in both families at every step — headings (Noto Serif Bengali) and
+        body (Anek Bangla). They must not break into separate glyphs or boxes.
       </p>
       <div class="sys-conjuncts">
         {conjunctSizes.map((step) => (
@@ -258,12 +263,12 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
           <p><code>--radius-0</code> default — printed paper has square corners</p>
         </div>
         <div class="sys-shape">
-          <div class="sys-shape-box sys-shape-box--1">4px</div>
-          <p><code>--radius-1</code> inputs and buttons only</p>
+          <div class="sys-shape-box sys-shape-box--1">2px</div>
+          <p><code>--radius-1</code> 2px: inputs and buttons only</p>
         </div>
         <div class="sys-shape">
           <div class="sys-shape-box sys-shape-box--round">50%</div>
-          <p><code>--radius-round</code> the sun and the lamp only — no pills</p>
+          <p><code>--radius-round</code> the lamp and dots only — no pills</p>
         </div>
         <div class="sys-shape">
           <div class="sys-shape-box sys-shape-box--outline">Outline</div>
@@ -271,49 +276,36 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
         </div>
         <div class="sys-shape">
           <div class="sys-shape-box sys-shape-box--focus">Focus</div>
-          <p>3px <code>--haldi</code> outline + 2px <code>--ink</code> inner ring</p>
+          <p>3px <code>--chalk-yellow</code> outline + 2px <code>--graphite</code> inner ring</p>
         </div>
       </div>
-      <p class="sys-note"><code>--shadow: none</code> — depth comes from colour bands and borders. Dashed “stitches”
-        (<code>--border-stitch</code>) separate sections.</p>
+      <p class="sys-note"><code>--shadow: none</code> — depth comes from rules, bands and borders. Blue hairlines
+        (<code>--rule</code>) separate lessons; dashed chalk lines separate notes on the board.</p>
     </section>
 
     <!-- Motifs -->
     <section class="sys-section" aria-labelledby="sys-motifs">
-      <h2 id="sys-motifs">6. Motifs — hand-drawn SVG</h2>
+      <h2 id="sys-motifs">6. Motifs and textures</h2>
       <div class="sys-motifs">
-        <figure class="sys-motif">
-          <Sunrise />
-          <figcaption><strong>Sunrise bands</strong> — home hero only. Flat bands <code>--neel → --dawn-1 → --dawn-2</code>,
-            <code>--haldi</code> half-disc. The disc rises 24px once, over 1.2s. No CSS gradients.</figcaption>
-        </figure>
-        <figure class="sys-motif">
-          <AlpanaBorder />
-          <figcaption><strong>Alpana border</strong> — one stroked line: lotus petals + dots. Home page top and 404.</figcaption>
-        </figure>
-        <figure class="sys-motif">
-          <GamchhaRule />
-          <figcaption><strong>Gamchha check rule</strong> — red-oxide / white woven check above the footer.</figcaption>
-        </figure>
         <figure class="sys-motif sys-motif--center">
           <BrandMark size="lg" />
-          <figcaption><strong>Brand mark</strong> — rising dawn disc behind an open primer horizon, crowned by a flame. Header, footer, and favicon.</figcaption>
+          <figcaption><strong>Brand mark</strong> — a ruled page, a red margin line, a yellow sun rising on the lower rule. Header, footer, favicon.</figcaption>
+        </figure>
+        <figure class="sys-motif">
+          <div class="sys-ruled ruled" aria-hidden="true"></div>
+          <figcaption><strong>Ruled paper</strong> — <code>.ruled</code>: faint blue lines, one interval = <code>--ruling</code>.</figcaption>
+        </figure>
+        <figure class="sys-motif">
+          <div class="sys-margin container sheet-line"><div>Text clears the red margin line by <code>--space-5</code>.</div></div>
+          <figcaption><strong>Margin line</strong> — <code>.sheet-line</code>: a 2px <code>--red-line</code> down the left of a section. Lesson numerals sit in the margin.</figcaption>
         </figure>
         <figure class="sys-motif sys-motif--center">
           <Lamp title="প্রদীপ — clay lamp" />
-          <figcaption><strong>Lamp (প্রদীপ)</strong> — favicon, Jonaki's avatar, 404.</figcaption>
+          <figcaption><strong>Lamp (প্রদীপ)</strong> — Jonaki's avatar and the 404.</figcaption>
         </figure>
         <figure class="sys-motif">
-          <PathDots orientation="horizontal" />
-          <figcaption><strong>Path dots</strong> — dotted footpath connecting the four phases on /roadmap (horizontal mini, vertical full).</figcaption>
-        </figure>
-        <figure class="sys-motif">
-          <div class="sys-door-icons">
-            <DoorIcon shape="page" />
-            <DoorIcon shape="hand" />
-            <DoorIcon shape="house" />
-          </div>
-          <figcaption><strong>Door icons</strong> — a page, an open hand, a house: three different shapes so the three doors never read as identical cards.</figcaption>
+          <div class="sys-board">Chalk on the board: <span>--chalk-yellow</span> only here.</div>
+          <figcaption><strong>Blackboard band</strong> — <code>.band--board</code>: field notes, footer, nothing else.</figcaption>
         </figure>
       </div>
     </section>
@@ -342,34 +334,6 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
       >
         <div slot="en" class="sys-inline"><LangToggle lang="en" slug="home" /></div>
         <div slot="bn" class="sys-inline" lang="bn"><LangToggle lang="bn" slug="home" /></div>
-      </SystemEntry>
-
-      <SystemEntry
-        name="Hero"
-        principle="Rooted in Bengal; calm — one quiet moment of motion."
-        dos="Text left, sun right; one-line vision from the content file; the sunrise runs once (1.2 s); reduced motion shows it still."
-        donts="Never centre the hero; no gradient sky; no stock photos of children; no extra motion."
-      >
-        <div slot="en">
-          <Hero wordmark={heroEn.wordmark} sub={heroEn.sub} line={heroEn.line} headingLevel={4} headingId="sys-hero-en" />
-        </div>
-        <div slot="bn" lang="bn">
-          <Hero wordmark={heroBn.wordmark} sub={heroBn.sub} line={heroBn.line} headingLevel={4} headingId="sys-hero-bn" />
-        </div>
-      </SystemEntry>
-
-      <SystemEntry
-        name="Door"
-        principle="Learning by doing; rooted in Bengal."
-        dos="Three different shapes and outline icons (page, hand, house); bold hand-drawn outlines; each answers one job on the home page."
-        donts="Never three identical rounded cards in a row; no icons from an icon set; no shadow."
-      >
-        <div slot="en" class="sys-doors">
-          {doorsEn.map((d) => <Door href="#system-top" title={d.title} text={d.text} shape={d.shape} />)}
-        </div>
-        <div slot="bn" class="sys-doors" lang="bn">
-          {doorsBn.map((d) => <Door href="#system-top" title={d.title} text={d.text} shape={d.shape} />)}
-        </div>
       </SystemEntry>
 
       <SystemEntry
@@ -425,7 +389,7 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
       <SystemEntry
         name="DecisionList"
         principle="Openness and transparency."
-        dos="Two columns: Decided ✓ (moss) / Still deciding (haldi-deep); status written in words, never colour alone; TODO items stay visible in dev only."
+        dos="Two columns: Decided ✓ (tick-green) / Still deciding (red); status written in words, never colour alone; TODO items stay visible in dev only."
         donts="No green/red pill badges; never hide what is undecided."
       >
         <div slot="en">
@@ -511,9 +475,59 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
       </SystemEntry>
 
       <SystemEntry
+        name="PrimerHero"
+        principle="Nobody should feel invisible; calm."
+        dos="Wordmark, the one-line vision, two actions on the left; the four facts as a ruled sheet on the right."
+        donts="No centred hero; no photos; no counters; no oversized decorative glyphs."
+      >
+        <div slot="en" class="sys-bleed"><PrimerHero wordmark={heroEn.wordmark} sub={heroEn.sub} line={heroEn.line} lang="en" titleId="sys-hero-en" level={4} /></div>
+        <div slot="bn" lang="bn" class="sys-bleed"><PrimerHero wordmark={heroBn.wordmark} sub={heroBn.sub} line={heroBn.line} lang="bn" titleId="sys-hero-bn" level={4} /></div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="Lessons"
+        principle="Progress over perfection."
+        dos="Numerals in the margin; the current phase has a tint and a red tick with 'we are here'; all four phases always visible."
+        donts="No percentages; no fake progress; no hiding later phases."
+      >
+        <div slot="en" class="sys-bleed"><Lessons id="sys-lessons-en" heading={whereEn.heading} body={whereEn.body} marginalia={whereEn.marginalia} phases={phases.en} lang="en" /></div>
+        <div slot="bn" lang="bn" class="sys-bleed"><Lessons id="sys-lessons-bn" heading={whereBn.heading} body={whereBn.body} marginalia={whereBn.marginalia} phases={phases.bn} lang="bn" /></div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="HandsStairs"
+        principle="Learning by doing."
+        dos="Three steps that climb to the right, all visible: the order is the idea."
+        donts="No tabs, no carousel, no hiding steps behind clicks."
+      >
+        <div slot="en" class="sys-bleed"><HandsStairs items={hands.en} lang="en" /></div>
+        <div slot="bn" lang="bn" class="sys-bleed"><HandsStairs items={hands.bn} lang="bn" /></div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="ThreeWays"
+        principle="Nobody should feel invisible."
+        dos="Numbered full-width rows; the whole row is the link; one row (Join us) is filled because it is the action the site needs most."
+        donts="No three identical cards; no icons in circles."
+      >
+        <div slot="en" class="sys-bleed"><ThreeWays id="sys-ways-en" heading={section(home.en, 'doors').heading ?? ''} items={doorsEn} lang="en" /></div>
+        <div slot="bn" lang="bn" class="sys-bleed"><ThreeWays id="sys-ways-bn" heading={section(home.bn, 'doors').heading ?? ''} items={doorsBn} lang="bn" /></div>
+      </SystemEntry>
+
+      <SystemEntry
+        name="BoardNotes"
+        principle="Openness and transparency."
+        dos="Chalk on the blackboard; tag in yellow chalk; dashed chalk dividers."
+        donts="No cards; no images; use the blackboard for notes and the footer only."
+      >
+        <div slot="en" class="sys-bleed"><BoardNotes id="sys-notes-en" heading={notesEn.heading} lead={notesEn.lead} items={notesEn.items} lang="en" /></div>
+        <div slot="bn" lang="bn" class="sys-bleed"><BoardNotes id="sys-notes-bn" heading={notesBn.heading} lead={notesBn.lead} items={notesBn.items} lang="bn" /></div>
+      </SystemEntry>
+
+      <SystemEntry
         name="ActionLink"
         principle="Nobody should feel invisible."
-        dos="Primary: red-oxide fill with white text (9.4:1). Secondary: ink outline. Minimum height 48px, radius 4px; external links say they open in a new tab."
+        dos="Primary: red fill with white text (8.1:1). Secondary: red outline on white. Minimum height 46px, radius 2px; external links say they open in a new tab."
         donts="Never indigo/violet buttons, never pill-shaped, never rely on hover alone; touch targets stay ≥ 44px."
       >
         <div slot="en" class="sys-buttons">
@@ -543,7 +557,7 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
       <SystemEntry
         name="JonakiLauncher / JonakiPanel"
         principle="Curiosity over certainty; calm."
-        dos="Lamp icon + “Ask Jonaki” / “জোনাকিকে জিজ্ঞেস করুন”, 48px tall, red-oxide outline on white. Loaded only on click or after 5s; dialog traps focus, Esc closes, focus returns to the launcher; messages in an aria-live log; answers cite sources as links; 600-character counter; plain text only."
+        dos="Lamp icon + “Ask Jonaki” / “জোনাকিকে জিজ্ঞেস করুন”, 48px tall, red outline on white. Loaded only on click or after 5s; dialog traps focus, Esc closes, focus returns to the launcher; messages in an aria-live log; answers cite sources as links; 600-character counter; plain text only."
         donts="Never a floating purple bubble; no streaming; no stored conversations; thinking flame is static under reduced motion."
       >
         <span slot="en">Rendered live on every page at the bottom-right (see this page).</span>
@@ -883,5 +897,29 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
     flex-direction: column;
     gap: var(--space-3);
     font-size: var(--step-0);
+  }
+
+  .sys-bleed {
+    margin-inline: calc(-1 * var(--space-3));
+    overflow: hidden;
+    border: var(--border-rule);
+  }
+  .sys-ruled {
+    height: calc(var(--ruling) * 3);
+    border: var(--border-rule);
+  }
+  .sys-margin {
+    padding-block: var(--space-4);
+    --line-x: var(--space-3);
+    border: var(--border-rule);
+  }
+  .sys-board {
+    padding: var(--space-5);
+    background: var(--board);
+    color: var(--on-board);
+  }
+  .sys-board span {
+    color: var(--chalk-yellow);
+    font-weight: var(--font-weight-semibold);
   }
 </style>

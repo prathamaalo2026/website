@@ -104,10 +104,11 @@ const home = pagePath(lang, 'home');
 
 <style>
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: var(--header-z);
-    background: var(--alpana);
-    border-bottom: var(--border-stitch);
+    background: var(--paper);
+    border-bottom: var(--border-hairline) solid var(--rule-soft);
   }
 
   .site-header__inner {
@@ -141,8 +142,8 @@ const home = pagePath(lang, 'home');
   .wordmark__bn {
     font-family: var(--font-display);
     font-size: var(--wordmark-bn-size);
-    font-weight: var(--font-weight-regular);
-    color: var(--ink);
+    font-weight: var(--font-weight-display);
+    color: var(--graphite);
     line-height: var(--leading-tight);
   }
 
@@ -153,6 +154,7 @@ const home = pagePath(lang, 'home');
     letter-spacing: var(--tracking-wordmark);
     color: var(--ink-soft);
     line-height: var(--leading-tight);
+    white-space: nowrap;
   }
 
   .site-nav {
@@ -183,13 +185,13 @@ const home = pagePath(lang, 'home');
   }
 
   .site-nav__link:hover {
-    color: var(--red-oxide);
-    border-bottom-color: var(--red-oxide);
+    color: var(--red);
+    border-bottom-color: var(--red-line);
   }
 
   .site-nav__link[aria-current='page'] {
-    color: var(--red-oxide);
-    border-bottom-color: var(--red-oxide);
+    color: var(--red);
+    border-bottom: 2px solid var(--red-line);
   }
 
   .site-header__actions {
@@ -212,9 +214,9 @@ const home = pagePath(lang, 'home');
     font-size: var(--step-0);
     font-weight: var(--font-weight-semibold);
     color: var(--ink);
-    border: var(--border-ink) solid var(--ink);
+    border: var(--border-hairline) solid var(--rule);
     border-radius: var(--radius-1);
-    background: var(--alpana);
+    background: var(--paper);
     cursor: pointer;
     list-style: none;
     user-select: none;
@@ -276,7 +278,7 @@ const home = pagePath(lang, 'home');
     line-height: var(--leading-heading);
     color: var(--ink);
     text-decoration: none;
-    border-bottom: var(--border-stitch);
+    border-bottom: var(--border-hairline) solid var(--rule);
   }
 
   .mobile-menu__link:hover,
@@ -291,11 +293,6 @@ const home = pagePath(lang, 'home');
   }
 
   @media (min-width: 60rem) {
-    .site-header {
-      position: sticky;
-      top: 0;
-    }
-
     .site-nav {
       display: block;
       margin-inline-start: auto;
@@ -303,6 +300,35 @@ const home = pagePath(lang, 'home');
 
     .mobile-menu {
       display: none;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .site-header__inner {
+      gap: var(--space-2);
+    }
+    .wordmark {
+      gap: var(--space-2);
+      min-width: 0;
+    }
+    .wordmark__sub {
+      font-size: 0.75rem;
+      letter-spacing: 0;
+    }
+    .site-header__actions {
+      gap: 0;
+    }
+    .mobile-menu__button {
+      padding-inline: var(--space-3);
+    }
+    .mobile-menu__label-open,
+    .mobile-menu__label-close {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
     }
   }
 </style>
