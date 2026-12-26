@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-26T09:28:48.037Z",
-  "hash": "36c96dd48ccb700aa3be04bb14d0c7351e98aad133aeb9a8a48d6b0451e7a3dc",
+  "builtAt": "2026-12-26T09:59:47.561Z",
+  "hash": "0618aa9cde72309ff93b3d45d49611fbd5c2d6c676be0c989288a0c4db793b26",
   "chunks": [
     {
       "id": "contact/main",
@@ -1009,6 +1009,7 @@
       "text": "স্কুলটা কোথায় হবে, কত বছর বয়সে ছেলেমেয়েরা আসবে, টাকা আসবে কোথা থেকে, ট্রাস্ট হবে না সোসাইটি, আর ছোট করে শুরুটা কীভাবে হবে। এর কোনোটা নিয়ে আপনার মত থাকলে আমাদের লিখুন।",
       "ask": [
         "What don't you know yet?",
+        "What do you not know yet",
         "open questions",
         "what is uncertain",
         "what do you not know yet about the school",
@@ -2494,6 +2495,7 @@
       "text": "Where the school will be, at what age children will join, how it will be funded, whether it will be a trust or a society, and how we will start small. If you have a view on any of these, please write to us.",
       "ask": [
         "আপনারা এখনও কী জানেন না?",
+        "What do you not know yet",
         "open questions",
         "what is uncertain",
         "what do you not know yet about the school",

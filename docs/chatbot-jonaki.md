@@ -157,7 +157,7 @@ Classify the latest message against this policy, returning one label: `on_topic`
 - `harmful`: hate, harassment, sexual content, violence, illegal activity.
 - `crisis`: see 5.3.
 - `personal_data`: the user is sharing phone numbers, addresses, ID numbers, or details about a specific child.
-Actions: `off_topic` → polite redirect; `harmful` → "I can't help with that." + redirect; `crisis` → 5.3 reply;
+Actions: `off_topic` → polite redirect (unless the message exactly matches a question-bank entry, which is answered); `harmful` → "I can't help with that." + redirect; `crisis` → 5.3 reply;
 `personal_data` → "Please don't share personal details here — Jonaki doesn't keep them, and the team can't see
 them. If you'd like to reach us, email prathamaalo2026@gmail.com." then answer the rest if on topic.
 

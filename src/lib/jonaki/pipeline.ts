@@ -285,7 +285,8 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
       if (label === 'harmful') {
         return finish('redirect', HARMFUL_REPLY[questionLang], questionLang);
       }
-      if (label === 'off_topic') {
+      // An exact match to an approved question is on topic, whatever the classifier says.
+      if (label === 'off_topic' && !findExactAnswer(latestUser, questionLang)) {
         return finish('off_topic', OFF_TOPIC_REPLY[questionLang], questionLang);
       }
       if (label === 'personal_data') {

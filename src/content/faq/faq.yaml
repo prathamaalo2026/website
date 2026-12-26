@@ -261,7 +261,7 @@ items:
   - id: unknown
     q_en: "What don't you know yet?"
     q_bn: "আপনারা এখনও কী জানেন না?"
-    ask: ["open questions", "what is uncertain", "what do you not know yet about the school", "যা এখনও অজানা", "ki janen na"]
+    ask: ["What do you not know yet", "open questions", "what is uncertain", "what do you not know yet about the school", "যা এখনও অজানা", "ki janen na"]
     a_en: "Where the school will be, at what age children will join, how it will be funded, whether it will be a trust or a society, and how we will start small. If you have a view on any of these, please write to us."
     a_bn: "স্কুলটা কোথায় হবে, কত বছর বয়সে ছেলেমেয়েরা আসবে, টাকা আসবে কোথা থেকে, ট্রাস্ট হবে না সোসাইটি, আর ছোট করে শুরুটা কীভাবে হবে। এর কোনোটা নিয়ে আপনার মত থাকলে আমাদের লিখুন।"
     page: the-school#what-we-dont-know-yet

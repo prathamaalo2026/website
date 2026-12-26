@@ -354,3 +354,15 @@ test('with every model down, a close question still gets the approved answer and
   assert.deepEqual(res.body.citations, ['faq/fees']);
   assert.ok(res.body.reply.startsWith(findChunk('faq/fees', 'en').title));
 });
+
+test('a misjudged off_topic label does not reject an approved question', async () => {
+  const deps = {
+    flags: { usePromptGuard: false, useSafeguard: true },
+    chat: async () => groqReply({ label: 'off_topic' }),
+  };
+  const known = await run(ask('What do you not know yet?'), deps);
+  assert.equal(known.body.status, 'answered');
+  assert.deepEqual(known.body.citations, ['faq/unknown']);
+  const other = await run(ask('How do I make biryani?'), deps);
+  assert.equal(other.body.status, 'off_topic');
+});
