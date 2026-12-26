@@ -4,8 +4,8 @@
  * kites over the paddy, above what the school says about language and knowledge.
  */
 import { grass } from './scene';
-interface Props { heading: string; body: string; rootedHeading: string; rooted: string; above?: string }
-const { heading, body, rootedHeading, rooted, above = 'var(--paper)' } = Astro.props;
+interface Props { id: string; rootedId: string; heading: string; body: string; rootedHeading: string; rooted: string; above?: string }
+const { id, rootedId, heading, body, rootedHeading, rooted, above = 'var(--paper)' } = Astro.props;
 const kites = [
   { l: 'অ', x: 690, y: 250, s: 1.5, c: 'var(--sun)', k: 'var(--on-night)', gx: 640 },
   { l: 'ক', x: 920, y: 130, s: 1.15, c: 'var(--dawn-gold)', k: 'var(--night)', gx: 760 },
@@ -15,7 +15,7 @@ const kites = [
 ];
 ---
 
-<section class="kites" aria-labelledby="kites-title" data-scene>
+<section class="kites" aria-labelledby={`${id}-title`} data-scene>
   <svg class="kites__edge" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path d="M0 0H1600V30C1330 104 1080 92 800 62S260 6 0 74z" fill={above} />
   </svg>
@@ -37,11 +37,11 @@ const kites = [
     <path class="kites__grass" d={grass(71, -20, 1620, 862, 110, 20, 60)} fill="var(--paddy)" />
   </svg>
   <div class="container kites__copy">
-    <div>
-      <h2 class="kites__title" id="kites-title">{heading}</h2>
+    <div id={id}>
+      <h2 class="kites__title" id={`${id}-title`}>{heading}</h2>
       <p>{body}</p>
     </div>
-    <div>
+    <div id={rootedId}>
       <h2 class="kites__title">{rootedHeading}</h2>
       <p>{rooted}</p>
     </div>
@@ -53,7 +53,7 @@ const kites = [
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    min-height: 48rem;
+    min-height: 46rem;
     background: var(--morning);
   }
   .kites__edge {
@@ -82,8 +82,8 @@ const kites = [
     padding-block: clamp(5rem, 10vw, 9rem) 15rem;
   }
   .kites__copy > div { max-width: 22rem; }
-  .kites__title { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
-  .kites__copy p { margin-top: var(--space-3); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+  .kites__title { font-size: var(--step-5); }
+  .kites__copy p { margin-top: var(--space-3); font-size: var(--step-2); }
 
   .kites__kite { animation: fly 9s ease-in-out calc(var(--i) * -2.1s) infinite alternate; }
   .kites__dance { animation: dance 3.4s ease-in-out calc(var(--i) * -0.9s) infinite alternate; }

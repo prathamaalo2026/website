@@ -1,861 +1,233 @@
 ---
 /**
- * Renders one content section (src/content/pages/{lang}/*.yaml) with the design
- * system's components. Section ids are shared between languages and become the
- * anchor (#id) Jonaki cites.
+ * Renders one content section (src/content/pages/{lang}/*.yaml) with the design system's components.
+ * Section ids are shared between languages and become the anchor (#id) Jonaki cites.
  */
-import { ui, digits, pagePath, type Lang, type PageSlug } from '../i18n/ui';
+import { ui, pagePath, type Lang } from '../i18n/ui';
 import { SITE } from '../config';
 import { mdInline } from '../lib/markdown';
 import type { Section } from '../lib/content';
+import ActionLink from './ActionLink.astro';
 import PrincipleList from './PrincipleList.astro';
-import RoadPhases from './RoadPhases.astro';
-import DecisionList from './DecisionList.astro';
 import OpenQuestion from './OpenQuestion.astro';
 import ModelCard from './ModelCard.astro';
 import PersonRow from './PersonRow.astro';
 import FormHandoff from './FormHandoff.astro';
-import Door from './Door.astro';
 import Marginalia from './Marginalia.astro';
 import Prose from './Prose.astro';
+import Split from './Split.astro';
 import TodoBlock from './TodoBlock.astro';
+import DreamTree from './dawn/DreamTree.astro';
+import LearningPath from './dawn/LearningPath.astro';
 
 interface Props {
   section: Section;
   lang: Lang;
-  slug: PageSlug;
-  /** Phases for the home page's `phases-mini` strip. */
-  phases?: { title: string; years: string; text: string; here?: boolean }[];
+  /** Inside another layout: words only, no section padding or columns. */
+  compact?: boolean;
 }
 
-const { section, lang, phases = [] } = Astro.props;
+const { section: s, lang, compact = false } = Astro.props;
 const t = ui[lang];
-const titleId = `${section.id}-title`;
-const s = section;
 
-// Compile-time exhaustiveness check: adding a new `kind` to Section without
-// rendering it here makes `astro check` fail.
+// Kinds drawn elsewhere: `teaser` and `links` by HomePage, `phases` and `decisions` by PageView (RoadNow).
 type HandledKind =
-  | 'phases-mini'
-  | 'doors'
-  | 'story'
-  | 'belief'
-  | 'principles'
-  | 'bullets'
-  | 'prose'
-  | 'hands'
-  | 'openQuestions'
-  | 'model'
-  | 'phases'
-  | 'decisions'
-  | 'roles'
-  | 'formHandoff'
-  | 'callout'
-  | 'criteria'
-  | 'notesPreview'
-  | 'fieldNote'
-  | 'people';
-const _exhaustive: Section['kind'] extends HandledKind
-  ? HandledKind extends Section['kind']
-    ? true
-    : never
-  : never = true;
+  | 'teaser' | 'links' | 'phases' | 'decisions'
+  | 'story' | 'belief' | 'principles' | 'bullets' | 'prose' | 'hands' | 'openQuestions'
+  | 'model' | 'roles' | 'formHandoff' | 'criteria' | 'fieldNote' | 'people';
+// Adding a new `kind` to Section without handling it makes `astro check` fail.
+const _exhaustive: Exclude<Section['kind'], HandledKind> extends never ? true : never = true;
 void _exhaustive;
 ---
 
 {
-  s.kind === 'doors' ? (
-    <section class="page-section page-section--doors" id={s.id} aria-labelledby={s.heading ? titleId : undefined} aria-label={s.heading ? undefined : t.primaryNav}>
-      <div class="container">
-        {s.heading && <h2 class="section-title doors__heading" id={titleId}>{s.heading}</h2>}
-        <div class="doors">
-          {s.items.map((item) => (
-            <Door
-              href={`${lang === 'bn' ? '/bn' : ''}/${item.to}`}
-              title={item.title}
-              text={item.text}
-              shape={item.shape}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'phases-mini' ? (
-    <section class="page-section band--mati phases-mini-band" id={s.id} aria-labelledby={titleId}>
-      <div class="container">
-        <div class="phases-mini-band__top">
-          <div class="phases-mini-band__intro">
-            <h2 class="section-title" id={titleId}>{s.heading}</h2>
-            <p class="phases-mini-band__lead">{s.body}</p>
-          </div>
-          {s.marginalia && (
-            <div class="phases-mini-band__margin">
-              <Marginalia>
-                <p set:html={mdInline(s.marginalia)} />
-              </Marginalia>
-            </div>
-          )}
-        </div>
-        <div class="phases-mini-band__stepper">
-          <RoadPhases phases={phases} variant="mini" lang={lang} headingId={titleId} />
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'story' ? (
-    <section class="page-section" id={s.id} aria-labelledby={titleId}>
-      <div class="container grid">
-        <div class="col-title">
-          <h2 class="section-title" id={titleId}>{s.heading}</h2>
-        </div>
-        <div class="col-main section-body">
-          <Prose>
-            {s.paragraphs.map((p) => (
-              <p set:html={mdInline(p)} />
-            ))}
-          </Prose>
-        </div>
-        {s.marginalia && (
-          <div class="col-margin section-margin">
-            <Marginalia>
-              <p set:html={mdInline(s.marginalia)} />
-            </Marginalia>
-          </div>
-        )}
-      </div>
-    </section>
+  s.kind === 'story' ? (
+    <Split id={s.id} heading={s.heading}>
+      <Prose class="opens">
+        {s.paragraphs.map((p) => <p set:html={mdInline(p)} />)}
+      </Prose>
+      {s.marginalia && <Marginalia><p set:html={mdInline(s.marginalia)} /></Marginalia>}
+    </Split>
   ) : s.kind === 'belief' ? (
-    <section class="page-section" id={s.id} aria-labelledby={titleId}>
-      <div class="container grid">
-        <div class="col-title">
-          <h2 class="section-title" id={titleId}>{s.heading}</h2>
-        </div>
-        <div class="col-main section-body">
-          <figure class="belief">
-            <blockquote class="belief__quote">
-              <p>{s.quote}</p>
-            </blockquote>
-          </figure>
-          <Prose>
-            <p set:html={mdInline(s.body)} />
-          </Prose>
-        </div>
-        {s.marginalia && (
-          <div class="col-margin section-margin">
-            <Marginalia>
-              <p set:html={mdInline(s.marginalia)} />
-            </Marginalia>
-          </div>
-        )}
-      </div>
-    </section>
+    <DreamTree id={s.id} quote={s.quote} paragraphs={[s.body]} branches={s.branches} />
   ) : s.kind === 'principles' ? (
-    <section class="page-section" id={s.id} aria-labelledby={titleId}>
-      <div class="container grid">
-        <div class="col-title">
-          <h2 class="section-title" id={titleId}>{s.heading}</h2>
-        </div>
-        <div class="col-wide section-body">
-          <PrincipleList items={s.items} lang={lang} />
-          <p class="principles-closing">{s.closing}</p>
-        </div>
+    <section class="section band" id={s.id} aria-labelledby={`${s.id}-title`}>
+      <div class="container">
+        <h2 id={`${s.id}-title`}>{s.heading}</h2>
+        <PrincipleList items={s.items} lang={lang} />
+        <p class="closing">{s.closing}</p>
       </div>
     </section>
   ) : s.kind === 'bullets' ? (
-    <section class="page-section" id={s.id} aria-labelledby={titleId}>
-      <div class="container grid">
-        <div class="col-title">
-          <h2 class="section-title" id={titleId}>{s.heading}</h2>
-        </div>
-        <div class="col-main section-body">
-          <ul class="bullets">
-            {s.items.map((item) => (
-              <li set:html={mdInline(item)} />
-            ))}
-          </ul>
-          <TodoBlock text={s.todo} lang={lang} />
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'prose' ? (
-    <section class="page-section page-section--prose" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
-      <div class="container grid">
-        {s.heading && (
-          <div class="col-title">
-            <h2 class="section-title" id={titleId}>{s.heading}</h2>
-          </div>
-        )}
-        <div class:list={['col-main', 'section-body', !s.heading && 'col-start-main']}>
-          <Prose>
-            <p set:html={mdInline(s.body)} />
-          </Prose>
-          <TodoBlock text={s.todo} lang={lang} />
-        </div>
-        {s.marginalia && (
-          <div class="col-margin section-margin">
-            <Marginalia>
-              <p set:html={mdInline(s.marginalia)} />
-            </Marginalia>
-          </div>
-        )}
-      </div>
-    </section>
-  ) : s.kind === 'hands' ? (
-    <section class="page-section" id={s.id} aria-labelledby={titleId}>
-      <div class="container grid">
-        <div class="col-title">
-          <h2 class="section-title" id={titleId}>{s.heading}</h2>
-        </div>
-        <div class="col-main section-body">
-          <ol class="hands">
-            {s.items.map((item, i) => (
-              <li class="hands__item">
-                <span class="hands__num" aria-hidden="true">
-                  {digits(lang, i + 1)}
-                </span>
-                <div class="hands__body">
-                  <p class="hands__lead">{item.lead}</p>
-                  <p class="hands__text" set:html={mdInline(item.text)} />
-                </div>
-              </li>
-            ))}
-          </ol>
-          <TodoBlock text={s.todo} lang={lang} />
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'openQuestions' ? (
-    <section class="page-section" id={s.id} aria-labelledby={titleId}>
-      <div class="container grid">
-        <div class="col-title">
-          <h2 class="section-title" id={titleId}>{s.heading}</h2>
-        </div>
-        <div class="col-main section-body">
-          <ul class="open-questions">
-            {s.items.map((item) => (
-              <li>
-                <OpenQuestion question={item} />
-              </li>
-            ))}
-          </ul>
-          <p class="open-questions__write">
-            {t.openQuestionHint}: <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(t.mailtoSubject)}`}>{SITE.email}</a>
-          </p>
-          <TodoBlock text={s.todo} lang={lang} />
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'model' ? (
-    <section class="page-section page-section--model" id={s.id} aria-labelledby={titleId}>
-      <div class="container">
-        <ModelCard
-          name={s.name}
-          meta={s.meta}
-          body={s.body}
-          borrow={s.borrow}
-          different={s.different}
-          source={s.source}
-          todo={s.todo}
-          lang={lang}
-          headingId={titleId}
-        />
-      </div>
-    </section>
-  ) : s.kind === 'phases' ? (
-    <section class="page-section" id={s.id}>
-      <div class="container grid">
-        <div class="col-title section-body">
-          <RoadPhases phases={s.items} variant="full" lang={lang} />
-          <p class="guiding-line">{s.guidingLine}</p>
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'decisions' ? (
-    <section class="page-section" id={s.id}>
-      <div class="container">
-        <DecisionList decided={s.decided} deciding={s.deciding} lang={lang} />
-      </div>
-    </section>
-  ) : s.kind === 'roles' ? (
-    <section class="page-section" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
-      <div class="container grid">
-        {s.heading && (
-          <div class="col-title">
-            <h2 class="section-title" id={titleId}>{s.heading}</h2>
-          </div>
-        )}
-        <div class="col-title section-body">
-          <ul class="roles">
-            {s.items.map((item) => (
-              <li class="role">
-                <div class="role__head">
-                  {s.heading ? (
-                    <h3 class="role__title">{item.title}</h3>
-                  ) : (
-                    <h2 class="role__title">{item.title}</h2>
-                  )}
-                  {item.note && <span class="role__note">{item.note}</span>}
-                </div>
-                <p class="role__text" set:html={mdInline(item.text)} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'formHandoff' ? (
-    <section class="page-section" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
-      <div class="container grid">
-        {s.heading && (
-          <div class="col-title">
-            <h2 class="section-title" id={titleId}>{s.heading}</h2>
-          </div>
-        )}
-        <div class="col-main section-body">
-          <FormHandoff body={s.body} form={s.form} todo={s.todo} lang={lang} />
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'callout' ? (
-    <section class="page-section page-section--tight" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
-      <div class="container grid">
-        <div class="col-main col-start-main">
-          {s.heading && (
-            <h2 class="section-title" id={titleId}>{s.heading}</h2>
-          )}
-          <p class="callout">
-            <span class="callout__mark" aria-hidden="true">—</span>
-            <span set:html={mdInline(s.body)} />
-          </p>
-          <TodoBlock text={s.todo} lang={lang} />
-        </div>
-      </div>
-    </section>
+    <Split id={s.id} heading={s.heading}>
+      <ul class="ruled points">
+        {s.items.map((item) => <li set:html={mdInline(item)} />)}
+      </ul>
+      <TodoBlock text={s.todo} lang={lang} />
+    </Split>
   ) : s.kind === 'criteria' ? (
-    <section class="page-section" id={s.id} aria-labelledby={titleId}>
-      <div class="container grid">
-        <div class="col-title">
-          <h2 class="section-title" id={titleId}>{s.heading}</h2>
-        </div>
-        <div class="col-main section-body">
-          <ul class="bullets">
-            {s.items
-              .filter((item) => item.text)
-              .map((item) => (
-                <li set:html={mdInline(item.text!)} />
-              ))}
-          </ul>
-          <TodoBlock text={s.todo} lang={lang} />
-          {s.items.map((item) => (
-            <TodoBlock text={item.todo} lang={lang} />
-          ))}
-        </div>
-      </div>
-    </section>
-  ) : s.kind === 'notesPreview' ? (
-    <section class="page-section band--mati notes-preview" id={s.id} aria-labelledby={titleId}>
-      <div class="container">
-        <div class="notes-preview__head">
-          <div>
-            <h2 class="section-title" id={titleId}>{s.heading}</h2>
-            {s.lead && <p class="notes-preview__lead">{s.lead}</p>}
-          </div>
-          <a class="notes-preview__all" href={pagePath(lang, 'notes')}>
-            {t.notes.allNotesLink} →
-          </a>
-        </div>
-        {s.items.length > 0 && (
-          <div class="notes-preview__grid">
-            <article class="notes-preview__lead-card">
-              <p class="notes-preview__tag small-label">{s.items[0].tag}</p>
-              <h3 class="notes-preview__title">
-                <a href={`${pagePath(lang, 'notes')}#${s.items[0].toSection}`}>{s.items[0].title}</a>
-              </h3>
-              <p class="notes-preview__summary">{s.items[0].summary}</p>
-              <a class="notes-preview__more" href={`${pagePath(lang, 'notes')}#${s.items[0].toSection}`}>
-                {t.notes.readMore} →
-              </a>
-            </article>
-            <div class="notes-preview__stack">
-              {s.items.slice(1).map((item) => (
-                <article class="notes-preview__row">
-                  <p class="notes-preview__tag small-label">{item.tag}</p>
-                  <h3 class="notes-preview__row-title">
-                    <a href={`${pagePath(lang, 'notes')}#${item.toSection}`}>{item.title}</a>
-                  </h3>
-                  <p class="notes-preview__summary">{item.summary}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
+    <div id={s.id}>
+      <h2>{s.heading}</h2>
+      <ul class="ruled points points--small">
+        {s.items.filter((item) => item.text).map((item) => <li set:html={mdInline(item.text!)} />)}
+      </ul>
+      <TodoBlock text={s.todo} lang={lang} />
+      {s.items.map((item) => <TodoBlock text={item.todo} lang={lang} />)}
+    </div>
+  ) : s.kind === 'prose' && compact ? (
+    <div id={s.id}>
+      <h2>{s.heading}</h2>
+      <p class="compact" set:html={mdInline(s.body)} />
+    </div>
+  ) : s.kind === 'prose' ? (
+    <Split id={s.id} heading={s.heading}>
+      <Prose class="opens"><p set:html={mdInline(s.body)} /></Prose>
+      {s.marginalia && <Marginalia><p set:html={mdInline(s.marginalia)} /></Marginalia>}
+      <TodoBlock text={s.todo} lang={lang} />
+    </Split>
+  ) : s.kind === 'hands' ? (
+    <LearningPath heading={s.heading} items={s.items} id={s.id} />
+  ) : s.kind === 'openQuestions' ? (
+    <Split id={s.id} heading={s.heading} band>
+      <p slot="head" class="write">
+        {t.openQuestionHint}: <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(t.mailtoSubject)}`}>{SITE.email}</a>
+      </p>
+      <ul class="ruled">
+        {s.items.map((item) => <li><OpenQuestion question={item} /></li>)}
+      </ul>
+      <TodoBlock text={s.todo} lang={lang} />
+    </Split>
+  ) : s.kind === 'model' ? (
+    <ModelCard {...s} lang={lang} id={s.id} />
+  ) : s.kind === 'roles' ? (
+    <ul class="ruled" id={s.id}>
+      {s.items.map((item) => (
+        <li>
+          <h2 class="role">{item.title}</h2>
+          {item.note && <p class="role__note">{item.note}</p>}
+          <p class="role__text" set:html={mdInline(item.text)} />
+        </li>
+      ))}
+    </ul>
+  ) : s.kind === 'formHandoff' ? (
+    <section id={s.id} aria-labelledby={s.heading ? `${s.id}-title` : undefined}>
+      <FormHandoff heading={s.heading} body={s.body} form={s.form} todo={s.todo} lang={lang} headingId={`${s.id}-title`} />
     </section>
   ) : s.kind === 'fieldNote' ? (
-    <article class="page-section field-note" id={s.id} aria-labelledby={titleId} data-note-tag={s.tag}>
-      <div class="container grid">
-        <div class="col-title">
-          <p class="field-note__tag small-label">{s.tag}</p>
-          <h2 class="section-title field-note__title" id={titleId}>{s.title}</h2>
-          <p class="field-note__lead lede">{s.lead}</p>
+    <article class="section note" id={s.id} aria-labelledby={`${s.id}-title`} data-note-tag={s.tag}>
+      <div class="container split">
+        <div>
+          <p class="note__tag">{s.tag}</p>
+          <h2 id={`${s.id}-title`}>{s.title}</h2>
         </div>
-        <div class="col-main section-body">
+        <div>
+          <p class="lede">{s.lead}</p>
           <Prose>
-            {s.paragraphs.map((p) => (
-              <p set:html={mdInline(p)} />
-            ))}
+            {s.paragraphs.map((p) => <p set:html={mdInline(p)} />)}
           </Prose>
-          {s.linkLabel && s.linkTo && (
-            <p class="field-note__link">
-              <a href={pagePath(lang, s.linkTo)}>{s.linkLabel} →</a>
-            </p>
-          )}
+          {s.marginalia && <Marginalia><p set:html={mdInline(s.marginalia)} /></Marginalia>}
+          {s.linkLabel && s.linkTo && <ActionLink href={pagePath(lang, s.linkTo)} variant="text" lang={lang}>{s.linkLabel}</ActionLink>}
           <TodoBlock text={s.todo} lang={lang} />
         </div>
-        {s.marginalia && (
-          <div class="col-margin section-margin">
-            <Marginalia>
-              <p set:html={mdInline(s.marginalia)} />
-            </Marginalia>
-          </div>
-        )}
       </div>
     </article>
   ) : s.kind === 'people' ? (
-    <section class="page-section" id={s.id} aria-labelledby={s.heading ? titleId : undefined}>
-      <div class="container grid">
-        {s.heading && (
-          <div class="col-title">
-            <h2 class="section-title" id={titleId}>{s.heading}</h2>
-          </div>
-        )}
-        <div class="col-full section-body">
-          <TodoBlock text={s.todo} lang={lang} />
-          <div class="people">
-            {s.items.map((person) => (
-              <PersonRow
-                name={person.name}
-                city={person.city}
-                cityTodo={person.cityTodo}
-                doing={person.doing}
-                doingTodo={person.doingTodo}
-                todo={person.todo}
-                lang={lang}
-              />
-            ))}
-          </div>
-        </div>
+    <section class="section" id={s.id} aria-label={s.heading ?? t.pageNames.people}>
+      <div class="container">
+        <TodoBlock text={s.todo} lang={lang} />
+        <ul class="people">
+          {s.items.map((person) => <li><PersonRow {...person} lang={lang} /></li>)}
+        </ul>
       </div>
     </section>
   ) : null
 }
 
 <style>
-  .page-section {
-    padding-block: var(--section-gap-small);
-  }
-
-  /* Heading on the left, words on the right: the eye has one short line to cross and no half-empty page. */
-  @media (min-width: 64rem) {
-    .page-section {
-      --col-title: 1 / span 4;
-      --col-main: 5 / span 8;
-      --col-margin: 5 / span 8;
-    }
-    .page-section .section-body { margin-top: 0; }
-    .page-section .col-wide { grid-column: var(--col-main); }
-    .page-section .col-start-main { grid-column: 1 / span 9; }
-  }
-
-  .page-section--tight {
-    padding-block: var(--space-6);
-  }
-
-  .page-section--doors {
-    padding-block: var(--section-gap);
-  }
-
-  .phases-mini-band__top {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
-    align-items: start;
-    margin-bottom: var(--space-6);
-  }
-
-  .phases-mini-band__lead {
-    margin-top: var(--space-3);
-    max-width: var(--measure);
+  /* The first paragraph of a section is its lead. */
+  :global(.opens .prose > p:first-child) {
     font-size: var(--step-2);
-    line-height: var(--leading-body);
-    color: var(--ink);
   }
 
-  .phases-mini-band__stepper {
-    min-width: 0;
-  }
-
-  .section-title {
-    font-size: var(--step-3);
-  }
-
-  .section-body {
-    margin-top: var(--space-4);
-  }
-
-  .section-lead {
-    max-width: var(--measure);
-    font-size: var(--step-2);
-    line-height: var(--leading-body);
-    margin-bottom: var(--space-6);
-  }
-
-  .col-wide {
-    grid-column: 1 / span 10;
-    min-width: 0;
-  }
-
-  .col-start-main {
-    grid-column: 2 / span 7;
-  }
-
-  .belief {
-    margin: 0 0 var(--space-6);
-  }
-
-  .belief__quote {
-    margin: 0;
-  }
-
-  .belief__quote p {
+  .closing {
+    max-width: 30ch;
+    margin-top: var(--space-8);
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);
-    font-size: clamp(1.7rem, 3.4vw, 2.7rem);
+    font-size: var(--step-5);
     line-height: var(--leading-heading);
     color: var(--red);
-    max-width: 24ch;
     text-wrap: balance;
   }
 
-  .principles-closing {
-    margin-top: var(--space-6);
+  .points > li {
     max-width: var(--measure);
     font-size: var(--step-2);
-    line-height: var(--leading-body);
-    color: var(--ink);
   }
-
-  .bullets {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: var(--measure);
+  .points--small {
+    margin-top: var(--space-4);
   }
-
-  .bullets li {
-    position: relative;
-    padding-left: var(--space-5);
-    padding-block: var(--space-2);
-  }
-
-  .bullets li + li {
-    margin-top: var(--space-1);
-  }
-
-  .bullets li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    top: var(--space-2);
-    color: var(--red-oxide);
-  }
-
-  .hands {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .hands__item {
-    display: grid;
-    grid-template-columns: var(--principle-num-width) minmax(0, 1fr);
-    gap: var(--space-3);
+  .points--small > li {
     padding-block: var(--space-4);
+    font-size: var(--step-1);
   }
 
-  .hands__num {
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    line-height: var(--leading-heading);
-    color: var(--red-oxide);
-  }
-
-  .hands__lead {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    line-height: var(--leading-heading);
-    color: var(--ink);
-  }
-
-  .hands__text {
-    margin-top: var(--space-2);
+  .compact {
     max-width: var(--measure);
-    color: var(--ink);
+    margin-top: var(--space-4);
   }
 
-  .open-questions {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6) var(--space-7);
+  .write {
+    margin-top: var(--space-4);
   }
-
-  .open-questions__write {
-    margin-top: var(--space-6);
-  }
-  @media (min-width: 48rem) {
-    .open-questions { grid-template-columns: 1fr 1fr; }
-  }
-
-  .guiding-line {
-    margin: var(--space-6) 0 0;
-    max-width: var(--measure);
-    font-family: var(--font-display);
-    font-size: var(--step-2);
-    line-height: var(--leading-heading);
-    color: var(--ink);
-  }
-
-  .roles {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: var(--content-max);
+  .write a {
+    overflow-wrap: anywhere;
   }
 
   .role {
-    padding-block: var(--space-4);
+    font-size: var(--step-3);
   }
-
-  .role:first-child {
-    padding-top: 0;
-  }
-
-  .role__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-2) var(--space-4);
-  }
-
-  .role__title {
-    font-size: var(--step-2);
-    line-height: var(--leading-heading);
-  }
-
   .role__note {
-    font-size: var(--step--1);
+    margin-top: var(--space-1);
+    font-size: var(--step-0);
     font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-label);
-    color: var(--haldi-deep);
+    color: var(--red);
   }
-
-  .role__text::first-letter { text-transform: uppercase; }
   .role__text {
     margin-top: var(--space-2);
     max-width: var(--measure);
-    color: var(--ink);
   }
 
-  .callout {
-    display: flex;
-    gap: var(--space-3);
-    margin: var(--space-4) 0 0;
-    max-width: var(--measure);
-    font-size: var(--step-2);
-    line-height: var(--leading-body);
-    color: var(--ink);
-  }
-
-  .callout__mark {
-    flex: none;
-    color: var(--red-oxide);
-  }
-
-  .doors {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-  }
-
-  .doors__heading {
-    margin-bottom: var(--space-5);
-  }
-
-  .section-margin {
-    margin-top: var(--space-4);
-  }
-
-  .notes-preview__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin-bottom: var(--space-6);
-  }
-
-  .notes-preview__lead {
-    margin-top: var(--space-2);
-    max-width: var(--measure);
-    color: var(--ink-soft);
-  }
-
-  .notes-preview__all {
-    font-weight: var(--font-weight-semibold);
-    color: var(--red-oxide);
-  }
-
-  .notes-preview__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-5);
-  }
-
-  .notes-preview__lead-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--card-pad);
-    background: var(--alpana);
-    border: var(--border-rule);
-    border-top: var(--border-accent);
-    border-radius: var(--radius-0);
-    transition: border-color var(--motion-fast) var(--ease-calm);
-  }
-
-  .notes-preview__lead-card:hover {
-    border-color: var(--ink-stroke-soft);
-    border-top-color: var(--red-oxide);
-  }
-
-  .notes-preview__tag,
-  .field-note__tag {
-    color: var(--haldi-deep);
-  }
-
-  :lang(bn) .notes-preview__tag,
-  :lang(bn) .field-note__tag {
-    letter-spacing: normal;
-  }
-
-  .notes-preview__title {
-    font-size: var(--step-3);
-    line-height: var(--leading-heading);
-  }
-
-  .notes-preview__title a,
-  .notes-preview__row-title a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .notes-preview__title a:hover,
-  .notes-preview__row-title a:hover {
-    color: var(--red-oxide);
-    text-decoration: underline;
-  }
-
-  .notes-preview__summary {
-    max-width: var(--measure);
-    font-size: var(--step-0);
-    line-height: var(--leading-body);
-    color: var(--ink-soft);
-  }
-
-  .notes-preview__more {
-    margin-top: auto;
-    padding-top: var(--space-2);
-    font-weight: var(--font-weight-semibold);
-    color: var(--red-oxide);
-  }
-
-  .notes-preview__stack {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .notes-preview__row {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding-block: var(--space-4);
+  .note + .note .split {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: calc(var(--page-max) - 2 * var(--gutter));
+    padding-inline: 0;
+    padding-top: var(--section-gap);
     border-top: var(--border-rule);
   }
-
-  .notes-preview__row:last-child {
-    border-bottom: var(--border-rule);
-  }
-
-  .notes-preview__row-title {
-    font-size: var(--step-2);
-    line-height: var(--leading-heading);
-  }
-
-  .field-note__title {
-    margin-top: var(--space-2);
-  }
-
-  .field-note__lead {
-    margin-top: var(--space-3);
-  }
-
-  .field-note__link {
-    margin-top: var(--space-4);
+  .note + :global(.note) { padding-top: 0; }
+  .note__tag {
+    margin-bottom: var(--space-2);
+    font-size: var(--step-0);
     font-weight: var(--font-weight-semibold);
+    color: var(--graphite-soft);
+  }
+  .note :global(.text-link) {
+    margin-top: var(--space-4);
+  }
+  .note .lede {
+    margin-bottom: var(--space-4);
   }
 
-  @media (min-width: 56rem) {
-    .doors {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--grid-gap);
-      align-items: stretch;
-    }
-
-    .doors > :global(.door) {
-      height: 100%;
-    }
-
-    .notes-preview__grid {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-      gap: var(--grid-gap);
-      align-items: stretch;
-    }
-
-    .notes-preview__lead-card {
-      padding: var(--card-pad-lg);
-    }
-
-    .phases-mini-band__top {
-      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-      gap: var(--grid-gap);
-    }
+  .people {
+    list-style: none;
+    display: grid;
+    gap: var(--space-6) var(--space-7);
   }
-
-  @media (max-width: 56rem) {
-    .col-wide,
-    .col-start-main {
-      grid-column: 1 / -1;
-    }
-
-    .section-body {
-      margin-top: var(--space-3);
-    }
-
-    .page-section {
-      padding-block: var(--space-6);
-    }
+  @media (min-width: 40rem) {
+    .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .people { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); }
   }
 </style>

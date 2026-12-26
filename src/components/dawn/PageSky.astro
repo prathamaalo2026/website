@@ -1,13 +1,27 @@
 ---
 /** PageSky — inner-page heading on the same dawn: a low sun, far trees, then the page. */
+import type { PageSlug } from '../../i18n/ui';
 import { treeline } from './scene';
+interface Props { slug?: PageSlug }
+/** The morning moves on from page to page: the sun stands a little higher and further along on each. */
+const SUN: Partial<Record<PageSlug, [number, number]>> = {
+  philosophy: [1330, 356],
+  'the-school': [1290, 318],
+  roadmap: [1250, 284],
+  join: [1210, 256],
+  'find-a-place': [1170, 236],
+  'learning-from': [1300, 330],
+  notes: [1260, 300],
+  people: [1220, 270],
+};
+const [cx, cy] = SUN[Astro.props.slug ?? 'home'] ?? [1290, 340];
 ---
 
 <header class="sky" data-scene>
   <svg class="sky__scene" viewBox="0 0 1600 420" aria-hidden="true" focusable="false">
     <g class="sky__sun">
       {[['330', 'var(--night-2)'], ['236', 'var(--night-3)'], ['158', 'var(--dawn-clay)'], ['112', 'var(--dawn-apricot)'], ['76', 'var(--dawn-gold)'], ['44', 'var(--sun)']].map(([r, c], i) => (
-        <circle style={`--i:${i}`} cx="1290" cy="330" r={r} fill={c} />
+        <circle style={`--i:${i}`} cx={cx} cy={cy} r={r} fill={c} />
       ))}
     </g>
     <path d={treeline(53, -40, 1700, 372, 422, 10, 40)} fill="var(--trees)" />
@@ -36,10 +50,10 @@ import { treeline } from './scene';
     overflow: visible;
   }
   .sky__copy {
-    padding-block: calc(var(--header-bar-min-h) + clamp(2.5rem, 6vw, 5rem)) clamp(7rem, 12vw, 11rem);
+    padding-block: calc(var(--header-bar-min-h) + clamp(2.5rem, 5vw, 4.5rem)) clamp(6.5rem, 10vw, 9rem);
   }
   .sky__sun circle {
-    transform-origin: 1290px 360px;
+    transform-origin: 1290px 400px;
     animation: sky-open 1.8s cubic-bezier(0.16, 0.8, 0.24, 1) calc(var(--i) * 0.08s) both;
   }
   @keyframes sky-open { from { transform: translateY(90px) scale(0.3); } }

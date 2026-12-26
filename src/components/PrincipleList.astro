@@ -33,48 +33,32 @@ const { items, lang } = Astro.props;
 <style>
   .principles {
     list-style: none;
-    margin: 0;
-    padding: 0;
     display: grid;
-    gap: var(--space-5) var(--space-7);
+    gap: var(--space-6) var(--space-7);
+    margin-top: var(--space-7);
   }
-
   .principles__item {
     display: grid;
     grid-template-columns: var(--principle-num-width) minmax(0, 1fr);
-    gap: var(--space-3);
+    align-items: baseline;
   }
-
   .principles__num {
     font-family: var(--font-display);
-    font-size: var(--step-2);
-    font-weight: var(--font-weight-regular);
+    font-size: var(--step-3);
     line-height: var(--leading-heading);
-    color: var(--red-oxide);
+    color: var(--red);
     font-variant-numeric: tabular-nums;
   }
-
-  .principles__body {
-    min-width: 0;
-  }
-
   .principles__title {
-    font-family: var(--font-text);
-    font-size: var(--step-1);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--leading-heading);
-    color: var(--ink);
+    font-size: var(--step-3);
   }
-
-  .principles__text::first-letter { text-transform: uppercase; }
   .principles__text {
     margin-top: var(--space-1);
-    color: var(--ink-soft);
   }
-
+  .principles__text::first-letter {
+    text-transform: uppercase;
+  }
   @media (min-width: 48rem) {
-    .principles {
-      grid-template-columns: 1fr 1fr;
-    }
+    .principles { grid-template-columns: 1fr 1fr; }
   }
 </style>

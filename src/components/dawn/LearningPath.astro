@@ -4,15 +4,13 @@
  * stitch that sews itself as you scroll. The pot made in the first scene and the
  * gamchha woven in the second are what is on the stall in the third.
  */
-import { pagePath, ui, type Lang } from '../../i18n/ui';
-interface Props { heading: string; items: { lead: string; text: string }[]; lang: Lang; id?: string; more?: boolean }
-const { heading, items, lang, id = 'learning', more = true } = Astro.props;
-const t = ui[lang];
+interface Props { heading: string; items: { lead: string; text: string }[]; id?: string }
+const { heading, items, id = 'learning' } = Astro.props;
 const warp = Array.from({ length: 15 }, (_, i) => 96 + i * 12);
 const weft = Array.from({ length: 11 }, (_, i) => 236 - i * 13);
 ---
 
-<section class="path" id={id} aria-labelledby={`${id}-title`} data-scene>
+<section class="section path" id={id} aria-labelledby={`${id}-title`} data-scene>
   <div class="container">
     <h2 class="path__title" id={`${id}-title`}>{heading}</h2>
     <div class="path__walk">
@@ -98,12 +96,11 @@ const weft = Array.from({ length: 11 }, (_, i) => 236 - i * 13);
         </li>
       </ol>
     </div>
-    {more && <p class="path__more"><a href={pagePath(lang, 'the-school')}>{t.learning.linkLabel}</a></p>}
   </div>
 </section>
 
 <style>
-  .path { padding-block: 0 clamp(3rem, 6vw, 5rem); overflow: clip; }
+  .path { overflow: clip; }
   .path__title { max-width: 22ch; font-size: var(--step-6); }
   .path__walk { position: relative; margin-top: clamp(2rem, 4vw, 3rem); }
   .path__thread { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
@@ -111,11 +108,8 @@ const weft = Array.from({ length: 11 }, (_, i) => 236 - i * 13);
   .path__step { display: grid; gap: var(--space-5); align-items: center; }
   .path__art { width: min(100%, 27rem); height: auto; overflow: visible; }
   .path__words { max-width: 27rem; background: var(--paper); padding-block: var(--space-3); }
-  .path__words h3 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.25; }
-  :lang(bn) .path__words h3 { line-height: 1.4; }
-  .path__words p { margin-top: var(--space-3); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
-  .path__more { margin-top: var(--space-6); font-weight: var(--font-weight-semibold); }
-  .path__more a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+  .path__words h3 { font-size: var(--step-5); }
+  .path__words p { margin-top: var(--space-3); font-size: var(--step-2); }
 
   .path__spin path { stroke-dasharray: 16 34; animation: wheel 1.6s linear infinite; }
   @keyframes wheel { to { stroke-dashoffset: -50; } }
@@ -158,7 +152,7 @@ const weft = Array.from({ length: 11 }, (_, i) => 236 - i * 13);
     .path__step { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
     .path__step--flip .path__art { order: 2; justify-self: end; }
     .path__words { padding: var(--space-4); }
-    .path__step--flip .path__words { justify-self: start; }
+    .path__step--flip .path__words { justify-self: start; padding-inline-start: 0; }
   }
   @media (max-width: 55.99rem) {
     .path__thread { display: none; }
