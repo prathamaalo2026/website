@@ -5,6 +5,7 @@
  * anchor (#id) Jonaki cites.
  */
 import { ui, digits, pagePath, type Lang, type PageSlug } from '../i18n/ui';
+import { SITE } from '../config';
 import { mdInline } from '../lib/markdown';
 import type { Section } from '../lib/content';
 import PrincipleList from './PrincipleList.astro';
@@ -232,10 +233,13 @@ void _exhaustive;
           <ul class="open-questions">
             {s.items.map((item) => (
               <li>
-                <OpenQuestion question={item} lang={lang} />
+                <OpenQuestion question={item} />
               </li>
             ))}
           </ul>
+          <p class="open-questions__write">
+            {t.openQuestionHint}: <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(t.mailtoSubject)}`}>{SITE.email}</a>
+          </p>
           <TodoBlock text={s.todo} lang={lang} />
         </div>
       </div>
@@ -450,6 +454,18 @@ void _exhaustive;
     padding-block: var(--section-gap-small);
   }
 
+  /* Heading on the left, words on the right: the eye has one short line to cross and no half-empty page. */
+  @media (min-width: 64rem) {
+    .page-section {
+      --col-title: 1 / span 4;
+      --col-main: 5 / span 8;
+      --col-margin: 5 / span 8;
+    }
+    .page-section .section-body { margin-top: 0; }
+    .page-section .col-wide { grid-column: var(--col-main); }
+    .page-section .col-start-main { grid-column: 1 / span 9; }
+  }
+
   .page-section--tight {
     padding-block: var(--space-6);
   }
@@ -593,8 +609,14 @@ void _exhaustive;
     padding: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-6);
-    max-width: var(--content-max);
+    gap: var(--space-6) var(--space-7);
+  }
+
+  .open-questions__write {
+    margin-top: var(--space-6);
+  }
+  @media (min-width: 48rem) {
+    .open-questions { grid-template-columns: 1fr 1fr; }
   }
 
   .guiding-line {
@@ -640,6 +662,7 @@ void _exhaustive;
     color: var(--haldi-deep);
   }
 
+  .role__text::first-letter { text-transform: uppercase; }
   .role__text {
     margin-top: var(--space-2);
     max-width: var(--measure);

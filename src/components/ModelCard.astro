@@ -93,6 +93,8 @@ const hasDetail = Boolean(borrow || different);
     min-width: 0;
   }
 
+  .model-card__text::first-letter,
+  .model-card__note dd::first-letter { text-transform: uppercase; }
   .model-card__text {
     max-width: var(--measure);
     color: var(--ink);

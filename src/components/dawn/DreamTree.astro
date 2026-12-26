@@ -5,8 +5,8 @@
  */
 import { pagePath, ui, type Lang } from '../../i18n/ui';
 import { leafPath, leaves } from './scene';
-interface Props { heading: string; line: string; future: string; gather: string; branches: string[]; lang: Lang }
-const { heading, line, future, gather, branches, lang } = Astro.props;
+interface Props { heading: string; future: string; gather: string; branches: string[]; who: { heading: string; body: string }; lang: Lang }
+const { heading, future, who, gather, branches, lang } = Astro.props;
 const t = ui[lang];
 // bough path, tip (viewBox units), label position in %
 const boughs = [
@@ -32,10 +32,13 @@ const clumps = boughs.map((b, i) => {
 ---
 
 <section class="dream" aria-labelledby="dream-title" data-scene>
-  <div class="container">
+  <div class="container dream__in">
     <div class="dream__say">
       <h2 class="dream__title" id="dream-title">{heading}</h2>
-      <p class="dream__line">{line}</p>
+      <p class="dream__line">{future}</p>
+      <h3 class="dream__who">{who.heading}</h3>
+      <p>{who.body}</p>
+      <a class="dream__more" href={pagePath(lang, 'philosophy')}>{t.hero.secondaryCta}</a>
     </div>
 
     <figure class="dream__tree">
@@ -62,19 +65,15 @@ const clumps = boughs.map((b, i) => {
       </figcaption>
     </figure>
 
-    <div class="dream__future">
-      <p>{future}</p>
-      <a href={pagePath(lang, 'philosophy')}>{t.hero.secondaryCta}</a>
-    </div>
   </div>
 </section>
 
 <style>
-  .dream { padding-block: clamp(3rem, 7vw, 6rem) clamp(5rem, 10vw, 9rem); }
+  .dream { padding-block: clamp(2rem, 4vw, 4rem) clamp(3.5rem, 7vw, 6rem); }
   .dream__say { max-width: 60rem; }
   .dream__title { font-size: var(--step-6); }
   .dream__line {
-    max-width: 38ch;
+    max-width: 40ch;
     margin-top: var(--space-5);
     font-size: clamp(1.25rem, 2vw, 1.65rem);
     line-height: 1.6;
@@ -84,7 +83,8 @@ const clumps = boughs.map((b, i) => {
   .dream__tree {
     position: relative;
     max-width: 60rem;
-    margin: clamp(4rem, 9vw, 8rem) auto 0;
+    width: 100%;
+    margin: var(--space-8) auto 0;
   }
   .dream__tree svg { width: 100%; height: auto; overflow: visible; }
   .dream__names { list-style: none; }
@@ -102,30 +102,23 @@ const clumps = boughs.map((b, i) => {
   }
   .dream__gather {
     max-width: 34ch;
-    margin: var(--space-6) auto 0;
-    font-size: var(--step-2);
+    margin: var(--space-5) auto 0;
+    font-size: var(--step-1);
     line-height: var(--leading-body);
     text-align: center;
     text-wrap: balance;
   }
-  .dream__future {
-    max-width: 44rem;
-    margin-top: clamp(4rem, 9vw, 7rem);
-    margin-inline-start: auto;
-  }
-  .dream__future p {
-    font-family: var(--font-display);
-    font-weight: var(--font-weight-display);
-    font-size: clamp(1.35rem, 2.4vw, 2rem);
-    line-height: 1.5;
-  }
-  :lang(bn) .dream__future p { line-height: 1.7; }
-  .dream__future a {
+  .dream__who { margin-top: var(--space-6); font-size: var(--step-3); }
+  .dream__who + p { max-width: 42ch; margin-top: var(--space-3); }
+  .dream__more {
     display: inline-flex;
     align-items: center;
     min-height: var(--touch-min);
     margin-top: var(--space-4);
     font-weight: var(--font-weight-semibold);
+  }
+  @media (min-width: 64rem) {
+    .dream__in { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-7); align-items: center; }
   }
 
   @media (prefers-reduced-motion: no-preference) {

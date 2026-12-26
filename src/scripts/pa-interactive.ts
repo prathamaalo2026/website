@@ -62,15 +62,5 @@ function initNotesFilter(bar: HTMLElement): void {
   });
 }
 
-function initJonakiTriggers(): void {
-  document.querySelectorAll<HTMLButtonElement>('[data-pa-ask]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const question = btn.dataset.paAsk || '';
-      window.dispatchEvent(new CustomEvent('pa:ask-jonaki', { detail: { question } }));
-    });
-  });
-}
-
 document.querySelectorAll<HTMLElement>('[data-pa-tabs]').forEach(initTablist);
 document.querySelectorAll<HTMLElement>('[data-pa-notes-filter]').forEach(initNotesFilter);
-initJonakiTriggers();

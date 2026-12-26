@@ -7,10 +7,13 @@ import SectionRenderer from '../components/SectionRenderer.astro';
 import TodoBlock from '../components/TodoBlock.astro';
 import PageSky from '../components/dawn/PageSky.astro';
 import Dusk from '../components/dawn/Dusk.astro';
+import Courtyard from '../components/dawn/Courtyard.astro';
+import LearningPath from '../components/dawn/LearningPath.astro';
+import RoadNow from '../components/dawn/RoadNow.astro';
 import { getPage, metaDescription } from '../lib/content';
 import { ui, type Lang, type PageSlug } from '../i18n/ui';
 
-const NEXT_STEP_PAGES = new Set<PageSlug>(['philosophy', 'the-school', 'learning-from', 'roadmap', 'notes']);
+const NEXT_STEP_PAGES = new Set<PageSlug>(['philosophy', 'the-school', 'learning-from', 'roadmap', 'notes', 'people', 'contact']);
 
 interface Props {
   lang: Lang;
@@ -21,6 +24,21 @@ const { lang, slug } = Astro.props;
 const { data } = await getPage(lang, slug);
 const description = metaDescription(data);
 const t = ui[lang];
+type Block = { as: 'one' | 'row' | 'duo'; sections: (typeof data.sections)[number][] };
+/** Short neighbours share a row, and a page with a form puts it beside the words, so no page is a thin column. */
+const blocks: Block[] = [];
+if (data.sections.some((s) => s.kind === 'formHandoff')) {
+  blocks.push({ as: 'duo', sections: data.sections });
+} else {
+  const short = (s: Block['sections'][number]) =>
+    (s.kind === 'prose' && Boolean(s.heading) && s.id !== 'living-and-learning-together') || (s.kind === 'model' && !s.borrow);
+  for (const s of data.sections) {
+    const last = blocks[blocks.length - 1];
+    if (short(s) && last?.as === 'row' && last.sections[0]!.kind === s.kind) last.sections.push(s);
+    else blocks.push({ as: short(s) ? 'row' : 'one', sections: [s] });
+  }
+}
+const decisions = data.sections.find((s) => s.kind === 'decisions');
 const noteTags =
   slug === 'notes'
     ? Array.from(
@@ -56,7 +74,42 @@ const noteTags =
     </div>
   </PageSky>
 
-  {data.sections.map((section) => <SectionRenderer section={section} lang={lang} slug={slug} />)}
+  {
+    blocks.map(({ as, sections }) => {
+      const s = sections[0]!;
+      if (as === 'duo') {
+        return (
+          <div class="container duo">
+            <div>{sections.filter((x) => x.kind !== 'formHandoff').map((x) => <SectionRenderer section={x} lang={lang} slug={slug} />)}</div>
+            <div class="duo__form">{sections.filter((x) => x.kind === 'formHandoff').map((x) => <SectionRenderer section={x} lang={lang} slug={slug} />)}</div>
+          </div>
+        );
+      }
+      if (as === 'row' && sections.length > 1) {
+        return (
+          <div class:list={['container', 'row', s.kind === 'model' && 'row--two']}>
+            {sections.map((x) => <SectionRenderer section={x} lang={lang} slug={slug} />)}
+          </div>
+        );
+      }
+      if (s.kind === 'prose' && s.id === 'living-and-learning-together') return <Courtyard heading={s.heading ?? ''} body={s.body} id={s.id} />;
+      if (s.kind === 'hands') return <div class="walk"><LearningPath heading={s.heading} items={s.items} lang={lang} id={s.id} more={false} /></div>;
+      if (s.kind === 'phases') {
+        return (
+          <RoadNow
+            guidingLine={s.guidingLine}
+            phases={s.items}
+            decided={decisions?.kind === 'decisions' ? decisions.decided : []}
+            deciding={decisions?.kind === 'decisions' ? decisions.deciding : []}
+            lang={lang}
+            id={s.id}
+          />
+        );
+      }
+      if (s.kind === 'decisions') return null;
+      return <SectionRenderer section={s} lang={lang} slug={slug} />;
+    })
+  }
 
   {
     NEXT_STEP_PAGES.has(slug) && (
@@ -75,6 +128,29 @@ const noteTags =
 </script>
 
 <style>
+  /* Sections inside these wrappers give up their own container and columns. */
+  .row,
+  .duo { display: grid; gap: 0 var(--space-7); }
+  :is(.row, .duo) :global(.container) { padding-inline: 0; }
+  @media (min-width: 48rem) {
+    .row { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); padding-block: var(--space-6); }
+    .row--two { grid-template-columns: 1fr 1fr; }
+    .row :global(.page-section) {
+      --col-title: 1 / -1;
+      --col-main: 1 / -1;
+      --col-margin: 1 / -1;
+      padding-block: var(--space-5);
+    }
+    .row :global(.page-section .section-body) { margin-top: var(--space-3); }
+  }
+  @media (min-width: 64rem) {
+    .duo { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+    .duo :global(.page-section) { --col-title: 1 / -1; --col-main: 1 / -1; --col-margin: 1 / -1; padding-block: var(--space-6); }
+    .duo :global(.page-section .section-body) { margin-top: var(--space-3); }
+    .duo__form { position: sticky; top: var(--space-5); align-self: start; }
+  }
+  .walk { padding-top: clamp(3rem, 6vw, 5rem); }
+
   .page-head {
     max-width: 46rem;
   }
@@ -97,6 +173,20 @@ const noteTags =
     margin-top: var(--space-5);
   }
 
+  /* One sideways row on phones: wrapped rows changed in number when the font arrived. */
+  @media (max-width: 40rem) {
+    .notes-filter {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--space-2) * -1);
+      padding: var(--space-2);
+      scrollbar-width: none;
+    }
+    .notes-filter__btn {
+      flex: none;
+      white-space: nowrap;
+    }
+  }
   .notes-filter__btn {
     min-height: var(--touch-min);
     padding: var(--space-2) var(--space-4);

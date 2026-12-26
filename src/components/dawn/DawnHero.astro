@@ -12,12 +12,16 @@ import { grass, palmCrown, treeline } from './scene';
 
 interface Props {
   wordmark: string;
-  promise: string;
+  /** What this is, in one sentence. */
+  tagline: string;
+  line: string;
+  /** Where things stand today; links down to the road. */
+  stage: string;
   lang: Lang;
   titleId?: string;
   level?: 1 | 4;
 }
-const { wordmark, promise, lang, titleId = 'home-title', level = 1 } = Astro.props;
+const { wordmark, tagline, line, stage, lang, titleId = 'home-title', level = 1 } = Astro.props;
 const t = ui[lang];
 const Title = (level === 1 ? 'h1' : 'h4') as 'h1' | 'h4';
 const rings = [
@@ -126,12 +130,14 @@ const palms = [
 
   <div class="container dawn__copy">
     <Title class="dawn__name" id={titleId} lang="bn">{wordmark}</Title>
-    <p class="dawn__promise">{promise}</p>
+    <p class="dawn__promise">{tagline}</p>
+    <p class="dawn__line">{line}</p>
     <div class="dawn__actions">
       <ActionLink href={pagePath(lang, 'join')} variant="primary" lang={lang} arrow>{t.hero.primaryCta}</ActionLink>
       <a class="dawn__link" href={pagePath(lang, 'philosophy')}>{t.hero.secondaryCta}</a>
       <MotionToggle lang={lang} />
     </div>
+    <a class="dawn__stage" href="#now"><span aria-hidden="true"></span>{stage}</a>
   </div>
 </section>
 
@@ -225,7 +231,7 @@ const palms = [
     margin-inline-start: -0.03em;
   }
   .dawn__promise {
-    max-width: 25ch;
+    max-width: 22ch;
     margin-top: var(--space-4);
     font-family: var(--font-display);
     font-weight: var(--font-weight-display);
@@ -234,12 +240,37 @@ const palms = [
     color: var(--on-night);
     text-wrap: balance;
   }
+  .dawn__line {
+    max-width: 44ch;
+    margin-top: var(--space-4);
+    font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
+    line-height: 1.6;
+  }
+  :lang(bn) .dawn__line { max-width: 40ch; font-size: 1.2rem; line-height: 1.75; }
+  .dawn__stage {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--touch-min);
+    margin-top: var(--space-3);
+    color: var(--dawn-gold);
+    font-weight: var(--font-weight-semibold);
+    text-underline-offset: 0.3em;
+  }
+  .dawn__stage span {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: var(--radius-round);
+    background: var(--sun);
+    animation: stage-pulse 2.4s ease-in-out infinite alternate;
+  }
+  @keyframes stage-pulse { from { transform: scale(0.75); } to { transform: scale(1.15); } }
   .dawn__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-3) var(--space-5);
-    margin-top: var(--space-6);
+    margin-top: var(--space-5);
   }
   .dawn__link {
     display: inline-flex;
@@ -254,6 +285,7 @@ const palms = [
       --scene-w: 66rem;
       min-height: max(min(100svh, 56rem), 54rem);
     }
+    .dawn:lang(bn) { min-height: 60rem; }
     .dawn__scene { left: calc(62% - var(--scene-w) * 0.64); }
   }
   @media (max-width: 30rem) {

@@ -35,23 +35,26 @@ const big = belief.split(' ');
   }
   .first-light__in {
     position: relative;
-    padding-block: clamp(4rem, 11vw, 9rem) clamp(3rem, 6vw, 5rem);
+    display: grid;
+    gap: var(--space-7);
+    padding-block: clamp(3rem, 7vw, 6rem) clamp(1rem, 3vw, 2.5rem);
   }
   .first-light__story {
-    max-width: 30ch;
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 34ch;
+    font-size: clamp(1.35rem, 2.2vw, 1.95rem);
     line-height: 1.5;
   }
   :lang(bn) .first-light__story { line-height: 1.7; }
   .first-light__belief {
-    max-width: 15ch;
-    margin-top: clamp(4rem, 10vw, 8rem);
-    margin-inline-start: auto;
+    max-width: 12ch;
     font-size: var(--step-6);
     line-height: 1.2;
     color: var(--dawn-gold);
   }
   :lang(bn) .first-light__belief { line-height: 1.4; }
+  @media (min-width: 56rem) {
+    .first-light__in { grid-template-columns: 7fr 5fr; align-items: end; }
+  }
   .first-light__edge {
     position: absolute;
     top: calc(100% - 1px);

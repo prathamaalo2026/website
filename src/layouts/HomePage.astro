@@ -1,7 +1,7 @@
 ---
 /**
  * Home, "First light": one day from dawn to dusk. Every sentence is the team's
- * own, from src/content/pages/{lang}/{home,philosophy,the-school}.yaml.
+ * own, from src/content/pages/{lang}/*.yaml.
  */
 import BaseLayout from './BaseLayout.astro';
 import DawnHero from '../components/dawn/DawnHero.astro';
@@ -9,9 +9,13 @@ import FirstLight from '../components/dawn/FirstLight.astro';
 import DreamTree from '../components/dawn/DreamTree.astro';
 import LearningPath from '../components/dawn/LearningPath.astro';
 import Kites from '../components/dawn/Kites.astro';
+import Courtyard from '../components/dawn/Courtyard.astro';
+import Teachers from '../components/dawn/Teachers.astro';
+import RoadNow from '../components/dawn/RoadNow.astro';
+import HelpNow from '../components/dawn/HelpNow.astro';
 import Dusk from '../components/dawn/Dusk.astro';
 import { getHands, getPage, metaDescription } from '../lib/content';
-import type { Lang } from '../i18n/ui';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -21,28 +25,44 @@ const { data } = await getPage(lang, 'home');
 const philosophy = (await getPage(lang, 'philosophy')).data;
 const school = (await getPage(lang, 'the-school')).data;
 const hands = await getHands(lang);
+const roadmap = (await getPage(lang, 'roadmap')).data;
+const joinPage = (await getPage(lang, 'join')).data;
+const models = (await getPage(lang, 'learning-from')).data;
+const notes = (await getPage(lang, 'notes')).data;
 const { hero, dream } = data;
 
 const story = philosophy.sections.find((s) => s.kind === 'story');
 const principles = philosophy.sections.find((s) => s.kind === 'principles');
+const who = school.sections.find((s) => s.id === 'who-is-it-for');
+const living = school.sections.find((s) => s.id === 'living-and-learning-together');
 const language = school.sections.find((s) => s.id === 'own-language');
 const rooted = school.sections.find((s) => s.id === 'rooted-in-local-life');
+const phases = roadmap.sections.find((s) => s.kind === 'phases');
+const decisions = roadmap.sections.find((s) => s.kind === 'decisions');
+const roles = joinPage.sections.find((s) => s.kind === 'roles');
+const firstNote = notes.sections.find((s) => s.id === 'people-before-buildings');
 const doors = data.sections.find((s) => s.kind === 'doors');
 if (
-  !hero || !dream || story?.kind !== 'story' || principles?.kind !== 'principles' ||
-  language?.kind !== 'prose' || rooted?.kind !== 'prose' || doors?.kind !== 'doors'
+  !hero || !dream || story?.kind !== 'story' || principles?.kind !== 'principles' || who?.kind !== 'prose' ||
+  living?.kind !== 'prose' || language?.kind !== 'prose' || rooted?.kind !== 'prose' || phases?.kind !== 'phases' ||
+  decisions?.kind !== 'decisions' || roles?.kind !== 'roles' || firstNote?.kind !== 'fieldNote' || doors?.kind !== 'doors'
 ) {
   throw new Error(`home.${lang}: a section the home page draws on is missing`);
 }
-const join = doors.items.find((d) => d.to === 'join')!;
 const place = doors.items.find((d) => d.to === 'find-a-place')!;
+const schools = models.sections.flatMap((s) => (s.kind === 'model' ? [{ id: s.id, name: s.name }] : []));
+const t = ui[lang];
 ---
 
 <BaseLayout lang={lang} slug="home" title={data.title} description={metaDescription(data)} showBnSuggestion={lang === 'en'} sky>
-  <DawnHero wordmark={hero.wordmark} promise={hero.promise} lang={lang} />
+  <DawnHero wordmark={hero.wordmark} tagline={t.footer.tagline} line={hero.line} stage={firstNote.tag} lang={lang} />
   <FirstLight story={story.paragraphs[0]!} belief={dream.belief} />
-  <DreamTree heading={dream.heading} line={hero.line} future={dream.future} gather={dream.gather} branches={dream.branches} lang={lang} />
+  <DreamTree heading={dream.heading} future={dream.future} who={{ heading: who.heading ?? '', body: who.body }} gather={dream.gather} branches={dream.branches} lang={lang} />
   <LearningPath heading={school.title} items={hands} lang={lang} />
-  <Kites heading={language.heading ?? ''} body={language.body} rootedHeading={rooted.heading ?? ''} rooted={rooted.body} />
-  <Dusk id="doors" closing={principles.closing} join={join} place={place} lang={lang} />
+  <Courtyard heading={living.heading ?? ''} body={living.body} below="var(--morning)" />
+  <Kites heading={language.heading ?? ''} body={language.body} rootedHeading={rooted.heading ?? ''} rooted={rooted.body} above="var(--morning)" />
+  <Teachers heading={models.title} lead={models.lede ?? ''} items={schools} lang={lang} />
+  <RoadNow heading={roadmap.title} guidingLine={phases.guidingLine} phases={phases.items} decided={decisions.decided} deciding={decisions.deciding} lang={lang} more />
+  <HelpNow lead={joinPage.lede ?? ''} items={roles.items} lang={lang} />
+  <Dusk id="doors" closing={principles.closing} place={place} lang={lang} above="var(--morning)" />
 </BaseLayout>

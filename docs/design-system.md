@@ -76,7 +76,8 @@ body 19px+, line-height 1.75, measure 52ch, never italic, never letter-spaced.
 
 ## 6. Components
 
-Scenes in `src/components/dawn/`: `DawnHero`, `FirstLight`, `DreamTree`, `LearningPath`, `Kites`, `Dusk` (home, and the
+Scenes in `src/components/dawn/`: `DawnHero`, `FirstLight`, `DreamTree`, `LearningPath`, `Courtyard` (children running the
+place), `Kites`, `Teachers` (schools we learn from), `RoadNow` (phases and decisions), `HelpNow` (roles), `Dusk` (home, and the
 foot of inner pages), `PageSky` (inner page heads), `Fireflies`, `MotionToggle`, `scene.ts` (seeded drawing helpers).
 Brand mark: dawn rings in a circle. Lamp (প্রদীপ): Jonaki and the 404. `/system` shows the content components.
 
