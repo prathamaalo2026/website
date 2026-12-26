@@ -35,15 +35,14 @@ const { items, lang } = Astro.props;
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: var(--border-stitch);
+    display: grid;
+    gap: var(--space-5) var(--space-7);
   }
 
   .principles__item {
     display: grid;
     grid-template-columns: var(--principle-num-width) minmax(0, 1fr);
     gap: var(--space-3);
-    padding-block: var(--space-4);
-    border-bottom: var(--border-stitch);
   }
 
   .principles__num {
@@ -70,5 +69,11 @@ const { items, lang } = Astro.props;
   .principles__text {
     margin-top: var(--space-1);
     color: var(--ink-soft);
+  }
+
+  @media (min-width: 48rem) {
+    .principles {
+      grid-template-columns: 1fr 1fr;
+    }
   }
 </style>

@@ -1,19 +1,16 @@
 ---
 /**
- * Home page, "Primer & slate": giant primer letter hero, "Where we are" as
- * numbered lessons, the applied-learning steps, three ways in, field notes on
- * the blackboard, the Jonaki invite. Every word comes from
- * src/content/pages/{lang}/home.yaml, the-school.yaml, roadmap.yaml or ui.ts.
+ * Home, "First light": one day from dawn to dusk. Every sentence is the team's
+ * own, from src/content/pages/{lang}/{home,philosophy,the-school}.yaml.
  */
 import BaseLayout from './BaseLayout.astro';
-import PrimerHero from '../components/primer/PrimerHero.astro';
-import Lessons from '../components/primer/Lessons.astro';
-import HandsStairs from '../components/primer/HandsStairs.astro';
-import ThreeWays from '../components/primer/ThreeWays.astro';
-import BoardNotes from '../components/primer/BoardNotes.astro';
-import JonakiInvite from '../components/JonakiInvite.astro';
-import TodoBlock from '../components/TodoBlock.astro';
-import { getHands, getPage, getPhases, metaDescription } from '../lib/content';
+import DawnHero from '../components/dawn/DawnHero.astro';
+import FirstLight from '../components/dawn/FirstLight.astro';
+import DreamTree from '../components/dawn/DreamTree.astro';
+import LearningPath from '../components/dawn/LearningPath.astro';
+import Kites from '../components/dawn/Kites.astro';
+import Dusk from '../components/dawn/Dusk.astro';
+import { getHands, getPage, metaDescription } from '../lib/content';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -21,44 +18,31 @@ interface Props {
 }
 const { lang } = Astro.props;
 const { data } = await getPage(lang, 'home');
-const phases = await getPhases(lang);
+const philosophy = (await getPage(lang, 'philosophy')).data;
+const school = (await getPage(lang, 'the-school')).data;
 const hands = await getHands(lang);
-const description = metaDescription(data);
-if (!data.hero) throw new Error(`home.${lang} is missing its hero block`);
-const whereWeAre = data.sections.find((s) => s.id === 'where-we-are');
-const doors = data.sections.find((s) => s.id === 'doors');
-const fieldNotes = data.sections.find((s) => s.id === 'field-notes');
+const { hero, dream } = data;
+
+const story = philosophy.sections.find((s) => s.kind === 'story');
+const principles = philosophy.sections.find((s) => s.kind === 'principles');
+const language = school.sections.find((s) => s.id === 'own-language');
+const rooted = school.sections.find((s) => s.id === 'rooted-in-local-life');
+const doors = data.sections.find((s) => s.kind === 'doors');
+if (
+  !hero || !dream || story?.kind !== 'story' || principles?.kind !== 'principles' ||
+  language?.kind !== 'prose' || rooted?.kind !== 'prose' || doors?.kind !== 'doors'
+) {
+  throw new Error(`home.${lang}: a section the home page draws on is missing`);
+}
+const join = doors.items.find((d) => d.to === 'join')!;
+const place = doors.items.find((d) => d.to === 'find-a-place')!;
 ---
 
-<BaseLayout
-  lang={lang}
-  slug="home"
-  title={data.title}
-  description={description}
-  showBnSuggestion={lang === 'en'}
->
-  <PrimerHero wordmark={data.hero.wordmark} sub={data.hero.sub} line={data.hero.line} lang={lang} />
-  {
-    whereWeAre && whereWeAre.kind === 'phases-mini' && (
-      <Lessons
-        id={whereWeAre.id}
-        heading={whereWeAre.heading}
-        body={whereWeAre.body}
-        marginalia={whereWeAre.marginalia}
-        phases={phases}
-        lang={lang}
-      />
-    )
-  }
-  <HandsStairs items={hands} lang={lang} />
-  {doors && doors.kind === 'doors' && <ThreeWays id={doors.id} heading={doors.heading ?? ''} items={doors.items} lang={lang} />}
-  {
-    fieldNotes && fieldNotes.kind === 'notesPreview' && (
-      <BoardNotes id={fieldNotes.id} heading={fieldNotes.heading} lead={fieldNotes.lead} items={fieldNotes.items} lang={lang} />
-    )
-  }
-  <JonakiInvite lang={lang} />
-  <div class="container">
-    <TodoBlock text={data.teamNote} lang={lang} />
-  </div>
+<BaseLayout lang={lang} slug="home" title={data.title} description={metaDescription(data)} showBnSuggestion={lang === 'en'} sky>
+  <DawnHero wordmark={hero.wordmark} promise={hero.promise} lang={lang} />
+  <FirstLight story={story.paragraphs[0]!} belief={dream.belief} />
+  <DreamTree heading={dream.heading} line={hero.line} future={dream.future} gather={dream.gather} branches={dream.branches} lang={lang} />
+  <LearningPath heading={school.title} items={hands} lang={lang} />
+  <Kites heading={language.heading ?? ''} body={language.body} rootedHeading={rooted.heading ?? ''} rooted={rooted.body} />
+  <Dusk id="doors" closing={principles.closing} join={join} place={place} lang={lang} />
 </BaseLayout>

@@ -1,0 +1,167 @@
+---
+/**
+ * LearningPath — hands, then skills, then earning, joined by a running kantha
+ * stitch that sews itself as you scroll. The pot made in the first scene and the
+ * gamchha woven in the second are what is on the stall in the third.
+ */
+import { pagePath, ui, type Lang } from '../../i18n/ui';
+interface Props { heading: string; items: { lead: string; text: string }[]; lang: Lang }
+const { heading, items, lang } = Astro.props;
+const t = ui[lang];
+const warp = Array.from({ length: 15 }, (_, i) => 96 + i * 12);
+const weft = Array.from({ length: 11 }, (_, i) => 236 - i * 13);
+---
+
+<section class="path" id="learning" aria-labelledby="path-title" data-scene>
+  <div class="container">
+    <h2 class="path__title" id="path-title">{heading}</h2>
+    <div class="path__walk">
+      <svg class="path__thread" viewBox="0 0 1000 1500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="sewn" maskUnits="userSpaceOnUse" x="-20" y="0" width="1040" height="1500">
+            <path class="path__reveal" pathLength="1" d="M250 40C250 330 760 300 760 700S260 1060 260 1440" fill="none" stroke="#fff" stroke-width="40" />
+          </mask>
+        </defs>
+        <path mask="url(#sewn)" d="M250 40C250 330 760 300 760 700S260 1060 260 1440" fill="none" stroke="var(--sun)" stroke-width="4" stroke-dasharray="20 14" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+      </svg>
+
+      <ol class="path__list">
+        <li class="path__step">
+          <svg class="path__art" viewBox="0 0 360 340" aria-hidden="true" focusable="false">
+            <circle cx="180" cy="190" r="132" fill="var(--dawn-apricot)" />
+            <ellipse cx="180" cy="276" rx="112" ry="20" fill="var(--trees)" />
+            <path d="M158 286h44l10 40h-64z" fill="var(--trees)" />
+            <g class="path__pot">
+              <path d="M136 268C92 226 112 164 150 150C160 146 158 132 148 126H212C202 132 200 146 210 150C248 164 268 226 224 268z" fill="var(--clay)" />
+              <ellipse cx="180" cy="126" rx="32" ry="7" fill="var(--earth)" />
+            </g>
+            <g class="path__spin" fill="none" stroke="var(--dawn-gold)" stroke-width="4" stroke-linecap="round">
+              <path d="M116 200Q180 222 244 200" pathLength="100" />
+              <path d="M118 222Q180 244 242 222" pathLength="100" />
+              <path d="M84 280Q180 304 276 280" pathLength="100" />
+            </g>
+            <g class="path__hand" fill="var(--earth)">
+              <path d="M-6 178C44 176 74 186 98 196C116 202 118 216 104 220C72 226 32 218 -6 220z" />
+              <path d="M88 192C98 182 112 178 118 186C120 194 108 200 100 206z" />
+            </g>
+            <g class="path__hand path__hand--r" fill="var(--earth)">
+              <path d="M366 168C316 166 286 178 262 190C244 198 244 212 258 216C290 222 328 212 366 212z" />
+              <path d="M272 186C262 176 248 174 242 182C240 190 252 196 260 200z" />
+            </g>
+          </svg>
+          <div class="path__words"><h3>{items[0]!.lead}</h3><p>{items[0]!.text}</p></div>
+        </li>
+
+        <li class="path__step path__step--flip">
+          <svg class="path__art" viewBox="0 0 360 340" aria-hidden="true" focusable="false">
+            <circle cx="180" cy="170" r="132" fill="var(--morning)" />
+            <g stroke="var(--trees)" stroke-width="9" stroke-linecap="round">
+              <path d="M70 62H290M70 262H290M82 44V318M278 44V318" />
+            </g>
+            <g stroke="var(--clay)" stroke-width="2">
+              {warp.map((x) => <line x1={x} x2={x} y1="66" y2="258" />)}
+            </g>
+            <g>
+              {weft.map((y, i) => (
+                <rect class="path__weft" style={`--i:${i}`} x="92" y={y} width="176" height="11" fill={i % 4 === 1 ? 'var(--dawn-gold)' : 'var(--sun)'} />
+              ))}
+            </g>
+            <g fill="var(--paper)" fill-opacity="0.55">
+              {[116, 164, 212].map((x) => <rect class="path__check" x={x} y="106" width="9" height="141" />)}
+            </g>
+            <g class="path__shuttle"><path d="M-34 0Q0 -17 34 0Q0 17 -34 0z" fill="var(--earth)" /><path d="M-12 0H12" stroke="var(--dawn-gold)" stroke-width="5" stroke-linecap="round" /></g>
+          </svg>
+          <div class="path__words"><h3>{items[1]!.lead}</h3><p>{items[1]!.text}</p></div>
+        </li>
+
+        <li class="path__step">
+          <svg class="path__art" viewBox="0 0 360 340" aria-hidden="true" focusable="false">
+            <circle cx="180" cy="150" r="132" fill="var(--dawn-gold)" />
+            <g stroke="var(--trees)" stroke-width="8" stroke-linecap="round"><path d="M66 90V312M294 90V312" /></g>
+            <path d="M40 104L76 48H284L320 104z" fill="var(--sun)" />
+            <path d="M94 104L118 48H146L134 104zM226 104L214 48H242L266 104z" fill="var(--paper)" />
+            <path d="M40 104q14 22 28 0q14 22 28 0q14 22 28 0q14 22 28 0q14 22 28 0q14 22 28 0q14 22 28 0q14 22 28 0q14 22 28 0q14 22 28 0z" fill="var(--sun)" />
+            <g class="path__cloth">
+              <path d="M210 120h54v84q-27 10 -54 0z" fill="var(--clay)" />
+              <path d="M210 138h54M210 160h54M210 182h54M224 120v88M250 120v88" stroke="var(--dawn-gold)" stroke-width="4" />
+            </g>
+            <g class="path__lantern"><path d="M112 116v26" stroke="var(--earth)" stroke-width="3" /><path d="M100 142h24l5 26h-34z" fill="var(--earth)" /><path d="M106 148h12l3 14h-18z" fill="var(--dawn-gold)" /></g>
+            <path d="M46 232H314V252H46z" fill="var(--trees)" />
+            <path d="M58 252H302V304H58z" fill="var(--earth)" />
+            <g fill="var(--clay)">
+              <path d="M88 232c-18 -16 -10 -38 6 -42c4 -2 2 -8 -2 -10h26c-4 2 -6 8 -2 10c16 4 24 26 6 42z" />
+              <path d="M142 232c-11 -10 -6 -25 4 -28c3 -1 1 -5 -1 -6h16c-2 1 -4 5 -1 6c10 3 15 18 4 28z" />
+            </g>
+            <path d="M196 232v-9h70v9zM202 223v-9h58v9zM208 214v-8h46v8z" fill="var(--paper)" stroke="var(--earth)" stroke-width="3" />
+          </svg>
+          <div class="path__words"><h3>{items[2]!.lead}</h3><p>{items[2]!.text}</p></div>
+        </li>
+      </ol>
+    </div>
+    <p class="path__more"><a href={pagePath(lang, 'the-school')}>{t.learning.linkLabel}</a></p>
+  </div>
+</section>
+
+<style>
+  .path { padding-block: 0 clamp(4rem, 8vw, 7rem); overflow: clip; }
+  .path__title { max-width: 16ch; font-size: var(--step-6); }
+  .path__walk { position: relative; margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .path__thread { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .path__list { position: relative; list-style: none; display: grid; gap: clamp(4rem, 9vw, 7.5rem); }
+  .path__step { display: grid; gap: var(--space-5); align-items: center; }
+  .path__art { width: min(100%, 27rem); height: auto; overflow: visible; }
+  .path__words { max-width: 27rem; background: var(--paper); padding-block: var(--space-3); }
+  .path__words h3 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.25; }
+  :lang(bn) .path__words h3 { line-height: 1.4; }
+  .path__words p { margin-top: var(--space-3); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+  .path__more { margin-top: clamp(3rem, 6vw, 5rem); font-weight: var(--font-weight-semibold); }
+  .path__more a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+
+  .path__spin path { stroke-dasharray: 16 34; animation: wheel 1.6s linear infinite; }
+  @keyframes wheel { to { stroke-dashoffset: -50; } }
+  .path__pot { transform-origin: 180px 268px; animation: throw 5s ease-in-out infinite alternate; }
+  @keyframes throw { from { transform: scale(1.07, 0.86); } to { transform: scale(0.97, 1.05); } }
+  .path__hand { animation: press 5s ease-in-out infinite alternate; }
+  .path__hand--r { animation-name: press-r; }
+  @keyframes press { from { transform: translate(-8px, 10px); } to { transform: translate(4px, -12px); } }
+  @keyframes press-r { from { transform: translate(8px, 10px); } to { transform: translate(-4px, -12px); } }
+  .path__shuttle { transform: translate(180px, 88px); animation: shuttle 1.7s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate; }
+  @keyframes shuttle { from { transform: translate(112px, 88px); } to { transform: translate(248px, 88px); } }
+  .path__cloth { transform-origin: 237px 120px; animation: hang 4s ease-in-out infinite alternate; }
+  .path__lantern { transform-origin: 112px 116px; animation: hang 3.2s ease-in-out infinite alternate-reverse; }
+  @keyframes hang { from { transform: rotate(-3deg) skewX(-2deg); } to { transform: rotate(3deg) skewX(2deg); } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .path__walk { view-timeline: --walk block; }
+      .path__reveal {
+        stroke-dasharray: 1;
+        animation: sew linear both;
+        animation-timeline: --walk;
+        animation-range: cover 18% cover 78%;
+      }
+      @keyframes sew { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      .path__step { view-timeline: --step block; }
+      .path__weft {
+        transform-origin: 92px 0;
+        animation: weave linear both;
+        animation-timeline: --step;
+        animation-range: cover calc(24% + var(--i) * 2.4%) cover calc(28% + var(--i) * 2.4%);
+      }
+      .path__check { transform-origin: 0 247px; animation: check linear both; animation-timeline: --step; animation-range: cover 24% cover 53%; }
+      @keyframes weave { from { transform: scaleX(0); } }
+      @keyframes check { from { transform: scaleY(0); } }
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .path__step { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+    .path__step--flip .path__art { order: 2; justify-self: end; }
+    .path__words { padding: var(--space-4); }
+    .path__step--flip .path__words { justify-self: start; }
+  }
+  @media (max-width: 55.99rem) {
+    .path__thread { display: none; }
+    .path__step--flip .path__art { justify-self: end; }
+  }
+</style>

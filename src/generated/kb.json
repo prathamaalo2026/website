@@ -1,6 +1,6 @@
 {
-  "builtAt": "2026-12-18T08:20:22.281Z",
-  "hash": "51a341271b223da2007ae0d1d52e7a5620a3d8ffdef96d1b6ac069016d1ecdf9",
+  "builtAt": "2026-12-26T07:55:40.546Z",
+  "hash": "9ea933f79c13cd78bf39fcd1c50011007466b088de2deaa22db8ac85724b9d54",
   "chunks": [
     {
       "id": "contact/main",
@@ -101,25 +101,11 @@
       "text": "আমরা কয়েকজন বন্ধু আর আত্মীয় মিলে গ্রামবাংলায় এমন একটা স্কুল গড়ার পথে হাঁটছি, যেখানে শিশুরা নিজের ভাষায়, হাতে-কলমে শিখবে, আর নিজেদের ওপর ভরসা নিয়ে বড় হবে।"
     },
     {
-      "id": "home/where-we-are",
-      "lang": "bn",
-      "title": "আমরা কোথায় আছি",
-      "url": "/bn/#where-we-are",
-      "text": "আমরা কোথায় আছি\nআমরা একেবারে শুরুতে আছি — নিজেদের মানুষ খুঁজছি। স্কুলটা তৈরি হতে এখনও প্রায় পাঁচ বছর।"
-    },
-    {
       "id": "join/form",
       "lang": "bn",
       "title": "যুক্ত হোন",
       "url": "/bn/join#form",
       "text": "ফর্মে আপনার নাম, যোগাযোগ, শহর, কোন কোন ভাষা পড়তে-বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন আর কী করতে চান — এসব জানতে চাওয়া হবে। মিনিট পাঁচেক লাগবে। ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
-    },
-    {
-      "id": "join/money",
-      "lang": "bn",
-      "title": "যুক্ত হোন",
-      "url": "/bn/join#money",
-      "text": "আমরা এখন টাকা নিচ্ছি না। নথিভুক্ত হলে এই পাতাতেই জানাব।"
     },
     {
       "id": "join/overview",
@@ -217,7 +203,7 @@
       "lang": "bn",
       "title": "মাঠের খাতা",
       "url": "/bn/notes#people-before-buildings",
-      "text": "১ম ধাপ · নিজেদের মানুষ খোঁজা\nইট-কাঠের আগে মানুষ খুঁজছি কেন\nদেয়াল উঠলেই স্কুল তৈরি হয় না। চার ধাপের পরিকল্পনায় ২০২৬ থেকে প্রায় পাঁচ বছর সময় রাখা হয়েছে মাটিতে নেমে শেখার জন্য।\nআমরা থাকি কলকাতা, চেন্নাই, মুর্শিদাবাদ আর অন্য নানা জায়গায়; সবাই নিজের কাজের পাশাপাশি প্রতি সপ্তাহে অনলাইনে বসি। কোনো পরিবারকে সন্তানের পড়াশোনার ভরসা দিতে বলার আগে দরকার শিক্ষক, গ্রামবাংলায় যোগাযোগ, আঁকিয়ে এবং পশ্চিমবঙ্গে ট্রাস্ট বা সোসাইটি গড়ার আইনি সাহায্য।\nআমাদের আলোচনায় বারবার ফিরে এসেছে ছোট করে শুরু করার কথা — হয়তো স্থায়ী বাড়ি তৈরির আগেই এলাকার তরুণদের দিয়ে সন্ধ্যার ক্লাস। নথিভুক্ত সংস্থা না হওয়া পর্যন্ত আমরা কোনো টাকা নিই না।\nপথচলার চার ধাপ দেখুন"
+      "text": "১ম ধাপ · নিজেদের মানুষ খোঁজা\nইট-কাঠের আগে মানুষ খুঁজছি কেন\nদেয়াল উঠলেই স্কুল তৈরি হয় না। চার ধাপের পরিকল্পনায় ২০২৬ থেকে প্রায় পাঁচ বছর সময় রাখা হয়েছে মাটিতে নেমে শেখার জন্য।\nআমরা থাকি কলকাতা, চেন্নাই, মুর্শিদাবাদ আর অন্য নানা জায়গায়; সবাই নিজের কাজের পাশাপাশি প্রতি সপ্তাহে অনলাইনে বসি। কোনো পরিবারকে সন্তানের পড়াশোনার ভরসা দিতে বলার আগে দরকার শিক্ষক, গ্রামবাংলায় যোগাযোগ, আঁকিয়ে এবং পশ্চিমবঙ্গে ট্রাস্ট বা সোসাইটি গড়ার আইনি সাহায্য।\nআমাদের আলোচনায় বারবার ফিরে এসেছে ছোট করে শুরু করার কথা — হয়তো স্থায়ী বাড়ি তৈরির আগেই এলাকার তরুণদের দিয়ে সন্ধ্যার ক্লাস।\nপথচলার চার ধাপ দেখুন"
     },
     {
       "id": "people/overview",
@@ -252,7 +238,7 @@
       "lang": "bn",
       "title": "আমরা যা করব না",
       "url": "/bn/philosophy#what-we-will-not-do",
-      "text": "আমরা যা করব না\nনথিভুক্ত সংস্থা না হওয়া পর্যন্ত আমরা টাকা নেব না।\nকোনো ধর্মকে একমাত্র সত্য হিসেবে শেখাব না। আমাদের স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।\nশিশুদের শিকড় থেকে সরিয়ে নেব না। গ্রামে থাকা বা শহরে যাওয়া — দুটো পথই যেন খোলা থাকে।\nপরিবারের লিখিত অনুমতি ছাড়া শিশুদের ছবি প্রকাশ করব না।"
+      "text": "আমরা যা করব না\nকোনো ধর্মকে একমাত্র সত্য হিসেবে শেখাব না। আমাদের স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।\nশিশুদের শিকড় থেকে সরিয়ে নেব না। গ্রামে থাকা বা শহরে যাওয়া — দুটো পথই যেন খোলা থাকে।\nপরিবারের লিখিত অনুমতি ছাড়া শিশুদের ছবি প্রকাশ করব না।"
     },
     {
       "id": "privacy/main",
@@ -266,7 +252,7 @@
       "lang": "bn",
       "title": "পথচলা",
       "url": "/bn/roadmap#decisions",
-      "text": "আমাদের নাম\nপ্রতি সপ্তাহে বসা\nঅঞ্চল হিসেবে পশ্চিমবঙ্গ\nনথিভুক্তির আগে টাকা নেওয়া বন্ধ\nসম্ভাব্য সার্টিফিকেট পথ হিসেবে NIOS\nজায়গা\nপ্রথম পরীক্ষামূলক কাজ\nট্রাস্ট না সোসাইটি\nপ্রথম শিশুরা কারা হবে\nভর্তির বয়স"
+      "text": "আমাদের নাম\nপ্রতি সপ্তাহে বসা\nঅঞ্চল হিসেবে পশ্চিমবঙ্গ\nসম্ভাব্য সার্টিফিকেট পথ হিসেবে NIOS\nজায়গা\nপ্রথম পরীক্ষামূলক কাজ\nট্রাস্ট না সোসাইটি\nপ্রথম শিশুরা কারা হবে\nভর্তির বয়স"
     },
     {
       "id": "roadmap/phases",
@@ -430,25 +416,11 @@
       "text": "We are a small group of friends and family working towards a school in rural Bengal where children learn with their hands, in their own language, and grow up confident in who they are."
     },
     {
-      "id": "home/where-we-are",
-      "lang": "en",
-      "title": "Where we are",
-      "url": "/#where-we-are",
-      "text": "Where we are\nWe are at the very beginning — finding our people. The school itself is about five years away."
-    },
-    {
       "id": "join/form",
       "lang": "en",
       "title": "Join us",
       "url": "/join#form",
       "text": "The form asks your name, contact, city, the languages you read and speak, roughly how many hours a week you can give, and what you'd like to do. It takes about five minutes. Someone from the group will write back within 72 hours."
-    },
-    {
-      "id": "join/money",
-      "lang": "en",
-      "title": "Join us",
-      "url": "/join#money",
-      "text": "We're not accepting money. When we're registered, this page will say so."
     },
     {
       "id": "join/overview",
@@ -546,7 +518,7 @@
       "lang": "en",
       "title": "Field notes",
       "url": "/notes#people-before-buildings",
-      "text": "Phase 1 · Finding our people\nWhy we are starting with people, not a building\nA school does not begin when walls go up. Our four-phase plan gives about five years from 2026 to learn on the ground first.\nWe live across Kolkata, Chennai, Murshidabad and elsewhere, meeting online every week while everyone keeps their regular work. Before we ask any family to trust us with their children's schooling, we need teachers, field contacts, illustrators, and legal help who understand trusts and societies in West Bengal.\nIn our discussions, we have kept coming back to starting small — perhaps with evening learning circles run by local young people long before any permanent building exists. Until we are a registered organisation, we do not accept donations.\nSee the four-phase road ahead"
+      "text": "Phase 1 · Finding our people\nWhy we are starting with people, not a building\nA school does not begin when walls go up. Our four-phase plan gives about five years from 2026 to learn on the ground first.\nWe live across Kolkata, Chennai, Murshidabad and elsewhere, meeting online every week while everyone keeps their regular work. Before we ask any family to trust us with their children's schooling, we need teachers, field contacts, illustrators, and legal help who understand trusts and societies in West Bengal.\nIn our discussions, we have kept coming back to starting small — perhaps with evening learning circles run by local young people long before any permanent building exists.\nSee the four-phase road ahead"
     },
     {
       "id": "people/overview",
@@ -581,7 +553,7 @@
       "lang": "en",
       "title": "What we will not do",
       "url": "/philosophy#what-we-will-not-do",
-      "text": "What we will not do\nWe won't take money until we are a registered organisation.\nWe won't teach any religion as the truth. Our school will be secular and science-minded.\nWe won't take children away from their roots. Children should be free to stay in their village or go to the city.\nWe won't publish photos of children without written permission from their families."
+      "text": "What we will not do\nWe won't teach any religion as the truth. Our school will be secular and science-minded.\nWe won't take children away from their roots. Children should be free to stay in their village or go to the city.\nWe won't publish photos of children without written permission from their families."
     },
     {
       "id": "privacy/main",
@@ -595,7 +567,7 @@
       "lang": "en",
       "title": "The road ahead",
       "url": "/roadmap#decisions",
-      "text": "our name\nmeeting every week\nWest Bengal as the region\nno money before registration\nNIOS as the likely certificate route\nthe place\nthe first pilot\ntrust or society\nwho the first children will be\nage of entry"
+      "text": "our name\nmeeting every week\nWest Bengal as the region\nNIOS as the likely certificate route\nthe place\nthe first pilot\ntrust or society\nwho the first children will be\nage of entry"
     },
     {
       "id": "roadmap/phases",
@@ -679,12 +651,12 @@
   },
   "stats": {
     "tokens": {
-      "en": 3421,
-      "bn": 5601
+      "en": 3331,
+      "bn": 5454
     },
     "chunkCount": {
-      "en": 47,
-      "bn": 47
+      "en": 45,
+      "bn": 45
     },
     "mode": "all",
     "tokenLimitForAll": 6000,

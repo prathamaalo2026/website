@@ -10,6 +10,7 @@
  * CLI: node scripts/preview-server.mjs [port]
  */
 import http from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { readFile, stat } from 'node:fs/promises';
 import { dirname, extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -65,9 +66,14 @@ export async function startPreview({ root = DEFAULT_ROOT, port = 0 } = {}) {
       const url = new URL(req.url || '/', 'http://localhost');
       const file = await resolveFile(root, url.pathname);
       if (file) {
-        const body = await readFile(file);
+        let body = await readFile(file);
+        const type = MIME[extname(file)] || 'application/octet-stream';
+        // Vercel compresses text responses, so the size and speed checks must see them compressed too.
+        const zip = /^(text|application\/json|image\/svg)/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '');
+        if (zip) body = gzipSync(body);
         res.writeHead(200, {
-          'Content-Type': MIME[extname(file)] || 'application/octet-stream',
+          'Content-Type': type,
+          ...(zip && { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' }),
           'Cache-Control': 'no-store',
           'X-Content-Type-Options': 'nosniff',
         });

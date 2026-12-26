@@ -1,0 +1,120 @@
+---
+/**
+ * Dusk — the day closes: lamp in the hut, fireflies out, two open invitations.
+ * Runs straight into the footer. Used on home and at the foot of inner pages.
+ */
+import { pagePath, ui, type Lang } from '../../i18n/ui';
+import ActionLink from '../ActionLink.astro';
+import Fireflies from './Fireflies.astro';
+import { grass, treeline } from './scene';
+interface Props {
+  closing?: string;
+  join: { title: string; text: string };
+  place: { title: string; text: string };
+  lang: Lang;
+  id?: string;
+}
+const { closing, join, place, lang, id = 'dusk' } = Astro.props;
+const t = ui[lang];
+const lines = closing ? closing.split(/(?<=[.।])\s+/) : [];
+---
+
+<section class:list={['dusk', !closing && 'dusk--short']} aria-label={t.nextStep.heading} id={id} data-scene>
+  <svg class="dusk__edge" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 121V70C300 10 560 24 820 58S1360 110 1600 34V121z" fill="var(--night)" />
+  </svg>
+  <Fireflies seed={closing ? 7 : 19} count={closing ? 26 : 14} />
+  <div class="container dusk__in">
+    {closing && (
+      <p class="dusk__closing">
+        {lines.map((l, i) => <><span style={`--i:${i}`}>{l}</span>{' '}</>)}
+      </p>
+    )}
+    <div class="dusk__ways">
+      <div>
+        <h2 class="dusk__way">{join.title}</h2>
+        <p>{join.text}</p>
+        <ActionLink href={pagePath(lang, 'join')} variant="primary" lang={lang} arrow>{t.nextStep.joinCta}</ActionLink>
+      </div>
+      <div>
+        <h2 class="dusk__way">{place.title}</h2>
+        <p>{place.text}</p>
+        <a class="dusk__link" href={pagePath(lang, 'find-a-place')}>{t.nextStep.placeCta}</a>
+      </div>
+    </div>
+  </div>
+  <svg class="dusk__land" viewBox="0 0 1600 220" aria-hidden="true" focusable="false">
+    <circle cx="1240" cy="44" r="30" fill="var(--on-night)" />
+    <path d={treeline(29, -30, 1680, 150, 222, 18, 66)} fill="var(--night-2)" />
+    <path d="M-20 176C300 150 700 188 1000 172S1420 160 1620 178V222H-20z" fill="var(--earth)" />
+    <g transform="translate(1010 86)">
+      <path d="M14 44h152v50H14z" fill="var(--earth)" />
+      <path d="M-14 52Q90 -44 194 52Q90 26 -14 52z" fill="var(--earth)" />
+      <g class="dusk__lamp"><path d="M74 58h28v36H74z" fill="var(--dawn-apricot)" /><path d="M126 60h18v14h-18z" fill="var(--dawn-gold)" /></g>
+    </g>
+    <path class="dusk__grass" d={grass(13, -20, 1620, 214, 110, 12, 44)} fill="var(--earth)" />
+  </svg>
+</section>
+
+<style>
+  .dusk {
+    position: relative;
+    margin-top: clamp(2.5rem, 7.5vw, 7.5rem);
+    background: var(--night);
+    color: var(--on-night);
+  }
+  .dusk__edge {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    width: 100%;
+    height: clamp(2.5rem, 7.5vw, 7.5rem);
+    max-width: none;
+  }
+  .dusk__in { position: relative; padding-block: clamp(3rem, 7vw, 6rem) var(--space-7); }
+  .dusk--short .dusk__in { padding-top: var(--space-7); }
+  .dusk__closing {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    font-size: var(--step-6);
+    line-height: 1.3;
+    max-width: 20ch;
+    margin-bottom: clamp(4rem, 9vw, 7.5rem);
+  }
+  :lang(bn) .dusk__closing { line-height: 1.45; }
+  .dusk__closing span { display: block; }
+  .dusk__ways { display: grid; gap: var(--space-7); }
+  .dusk__ways > div { max-width: 30rem; }
+  .dusk__way { font-size: clamp(1.6rem, 2.8vw, 2.3rem); color: var(--on-night); }
+  .dusk__ways p { margin-block: var(--space-3) var(--space-5); color: var(--on-night-soft); }
+  .dusk__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--button-min-h);
+    color: var(--dawn-gold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .dusk__land { width: 100%; min-width: 60rem; height: auto; max-width: none; margin-bottom: -2px; }
+  .dusk { overflow-x: clip; }
+  .dusk__lamp { animation: lamp 2.6s ease-in-out infinite alternate; }
+  @keyframes lamp { from { opacity: 0.72; } to { opacity: 1; } }
+  .dusk__grass { transform-origin: 800px 214px; animation: dusk-wind 5s ease-in-out infinite alternate; }
+  @keyframes dusk-wind { from { transform: skewX(-4deg); } to { transform: skewX(6deg); } }
+
+  @media (min-width: 56rem) {
+    .dusk__ways { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+  }
+  @media (max-width: 56rem) {
+    .dusk__land { margin-left: -14rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .dusk__closing span {
+        animation: dusk-line linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 38%;
+      }
+      @keyframes dusk-line { from { color: var(--unlit); } }
+    }
+  }
+</style>

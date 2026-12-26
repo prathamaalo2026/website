@@ -222,6 +222,17 @@ const pages = defineCollection({
         wordmark: z.string(),
         sub: z.string(),
         line: z.string(),
+        promise: z.string(),
+      })
+      .optional(),
+    /** Home page only: the dream, in sentences lifted from the philosophy page. */
+    dream: z
+      .object({
+        belief: z.string(),
+        heading: z.string(),
+        future: z.string(),
+        gather: z.string(),
+        branches: z.array(z.string()).length(5),
       })
       .optional(),
     sections: z.array(sectionSchema),

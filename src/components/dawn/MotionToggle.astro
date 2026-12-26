@@ -1,0 +1,42 @@
+---
+/** Pause / play for every illustrated scene (WCAG 2.2.2). Remembered per browser. */
+import { ui, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<button type="button" class="motion" data-motion-toggle data-pause={t.pauseMotion} data-play={t.playMotion} aria-label={t.pauseMotion} title={t.pauseMotion}>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor">
+    <path class="motion__pause" d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z" />
+    <path class="motion__play" d="M8 5l11 7-11 7z" />
+  </svg>
+</button>
+
+<script>
+  import '../../scripts/pa-motion.ts';
+</script>
+
+<style>
+  .motion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-round);
+    background: transparent;
+    color: var(--on-night);
+    cursor: pointer;
+  }
+  .motion:hover { background: color-mix(in srgb, var(--on-night) 14%, transparent); }
+  .motion svg { width: 1.35rem; height: 1.35rem; }
+  .motion__play { display: none; }
+  :global([data-still]) .motion__play { display: block; }
+  :global([data-still]) .motion__pause { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .motion { display: none; }
+  }
+</style>

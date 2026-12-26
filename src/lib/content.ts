@@ -90,7 +90,8 @@ export interface PageData {
   title: string;
   lede?: string;
   teamNote?: string;
-  hero?: { wordmark: string; sub: string; line: string };
+  hero?: { wordmark: string; sub: string; line: string; promise: string };
+  dream?: { belief: string; heading: string; future: string; gather: string; branches: string[] };
   sections: Section[];
 }
 

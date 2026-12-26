@@ -25,6 +25,25 @@
   --chalk-yellow: #f2d45c;     /* yellow chalk                · board highlight only, never on white */
   --tick-green: #265c35;       /* teacher's tick              · "decided" status  */
 
+  /* Dawn: flat poster steps from night to the first light (docs/design-system.md §2) */
+  --night: #10262e;            /* sky before dawn             · hero, footer      */
+  --night-2: #183943;          /* first ring of light                             */
+  --night-3: #27525c;          /* second ring, river                              */
+  --dawn-clay: #cf7a5a;        /* third ring                  · decorative only   */
+  --dawn-apricot: #eca45c;     /* fourth ring                 · decorative only   */
+  --dawn-gold: #f6c650;        /* nearest the sun             · decorative only   */
+  --sun: #d8351f;              /* sindoor-red sun             · decorative only   */
+  --earth: #0c1d1c;            /* unlit ground                · first-light band  */
+  --bank: #16332c;             /* near river bank                                 */
+  --trees: #1f463d;            /* far tree line                                   */
+  --paddy: #3f7a4a;            /* paddy in daylight           · leaves            */
+  --paddy-light: #8fb555;      /* new leaves                                      */
+  --morning: #dcebee;          /* open morning sky            · kite band         */
+  --clay: #b4552f;             /* fired clay                  · pots              */
+  --on-night: #f4efe2;         /* unslop-ignore: warm light on night sky, never a page background */
+  --on-night-soft: #b7c9cb;
+  --unlit: #7f9896;            /* words before the light reaches them (≥ 4.5:1 on --earth) */
+
   /* Text/icon pairs on filled surfaces (contrast-checked in /system) */
   --on-red: #ffffff;
   --on-board: var(--chalk);
@@ -73,10 +92,11 @@
   --tracking-label: 0.04em;
 
   /* Type scale — English base, Bengali +6 % on display sizes */
-  --step-6: clamp(9rem, 34vw, 22rem);      /* the giant primer letter (graphic) */
+  --step-7: clamp(3.9rem, 11.5vw, 9.5rem); /* home wordmark over the dawn */
+  --step-6: clamp(2.3rem, 5.6vw, 4.6rem);  /* the big statements */
   --step-5: clamp(2.9rem, 8vw, 5.6rem);    /* home wordmark */
   --step-4: clamp(2.1rem, 4.4vw, 3.2rem);  /* page titles */
-  --step-3: 1.8rem;                        /* section heads */
+  --step-3: clamp(1.75rem, 2.6vw, 2.2rem); /* section heads */
   --step-2: 1.35rem;                       /* sub heads, lead paragraph */
   --step-1: 1.125rem;                      /* body (18px) */
   --step-0: 1rem;                          /* UI, captions */
@@ -238,10 +258,9 @@
  * Bengali — never second-class: same layout, same or larger size
  * ------------------------------------------------------------------ */
 :lang(bn) {
-  --step-6: clamp(9rem, 34vw, 22rem);
   --step-5: clamp(3.1rem, 8.5vw, 5.9rem);
   --step-4: clamp(2.25rem, 4.7vw, 3.4rem);
-  --step-3: 1.9rem;
+  --step-3: clamp(1.8rem, 2.7vw, 2.25rem);
   --step-2: 1.45rem;
   --step-1: 1.2rem;
   --step-0: 1.05rem;

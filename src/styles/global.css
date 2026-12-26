@@ -259,7 +259,7 @@ ol {
   line-height: var(--leading-tight);
   text-align: center;
   text-decoration: none;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-pill);
   border: var(--border-ink) solid var(--red);
   background: var(--paper);
   color: var(--red);
@@ -303,8 +303,6 @@ ol {
 /* Ruled-paper tint band — never the page background */
 .band--mati {
   background: var(--tint);
-  border-top: var(--border-rule);
-  border-bottom: var(--border-rule);
   padding-block: var(--band-pad);
 }
 
@@ -396,50 +394,6 @@ ol {
   margin-top: var(--space-2);
 }
 
-/* ------------------------------------------------------------------
- * Primer utilities
- * ------------------------------------------------------------------ */
-
-/* Ruled paper: faint blue lines on white, one interval = --ruling */
-.ruled {
-  /* unslop-ignore: hard-stop ruling lines, not a visual gradient */
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent calc(var(--ruling) - 1px),
-    var(--rule-soft) calc(var(--ruling) - 1px),
-    var(--rule-soft) var(--ruling)
-  );
-}
-
-/* The red margin line of an exercise book (decorative), inside a .container.
-   Set --line-x on the container to move it; children clear the line. */
-.sheet-line {
-  position: relative;
-  --line-x: var(--space-3);
-}
-.sheet-line::before {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(var(--gutter) + var(--line-x));
-  width: var(--margin-line-width);
-  background: var(--red-line);
-  pointer-events: none;
-  z-index: 1;
-}
-.sheet-line > * {
-  padding-inline-start: calc(var(--line-x) + var(--space-5));
-}
-
-/* Lesson number: "১" / "1" set like a primer lesson mark */
-.lesson-num {
-  font-family: var(--font-display);
-  font-weight: var(--font-weight-display);
-  color: var(--red);
-  line-height: 1;
-}
-
 .eyebrow {
   font-size: var(--step--1);
   font-weight: var(--font-weight-semibold);
@@ -450,6 +404,16 @@ ol {
   letter-spacing: normal;
 }
 
+
+/* Illustrated scenes: paused by the visitor, or resting while off screen */
+[data-still] [data-scene],
+[data-still] [data-scene] * {
+  animation: none !important;
+}
+.is-away,
+.is-away * {
+  animation-play-state: paused !important;
+}
 
 /* ------------------------------------------------------------------
  * Reduced motion — the sunrise is the only motion; stop it too (§1 calm)

@@ -1,11 +1,10 @@
 ---
 /**
- * Site footer: indigo band under the gamchha check rule (docs/design-system.md §6).
- * Email, footer nav (learning-from, people, contact, privacy), "last updated" date,
- * and the honest status line: not yet registered, no money.
+ * Site footer: the ground after dusk. Email, footer nav, "last updated" date.
  */
 import { FOOTER_PAGES, pagePath, ui, formatDate, type Lang, type PageSlug } from '../i18n/ui';
 import { SITE } from '../config';
+import MotionToggle from './dawn/MotionToggle.astro';
 import BrandMark from './motifs/BrandMark.astro';
 
 interface Props {
@@ -19,6 +18,9 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
 ---
 
 <footer class="site-footer">
+  <svg class="site-footer__edge" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 121V70C300 10 560 24 820 58S1360 110 1600 34V121z" fill="var(--earth)" />
+  </svg>
   <div class="container site-footer__inner">
     <div class="site-footer__brand">
       <div class="site-footer__lockup">
@@ -36,6 +38,7 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
         <a href={`mailto:${SITE.email}`}>{t.footer.email}</a>
       </p>
       <p class="site-footer__status">{t.footer.status}</p>
+      <MotionToggle lang={lang} />
     </div>
 
     <nav class="site-footer__col" aria-label={t.footerNav}>
@@ -56,17 +59,23 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
 </footer>
 
 <style>
-  .site-footer__rule {
-    line-height: 0;
-    background: var(--alpana);
+  .site-footer {
+    background: var(--earth);
+    color: var(--on-night);
+    padding-block: var(--footer-pad-block);
   }
 
-  .site-footer {
-    background: var(--board);
-    color: var(--on-board);
-    padding-block: var(--footer-pad-block);
-    border-top: 6px solid var(--red-line);
+  /* The ground rises into the page, unless a dusk scene already ends in it. */
+  .site-footer__edge {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: clamp(2.5rem, 7.5vw, 7.5rem);
+    margin-top: calc(var(--footer-pad-block) * -1 - clamp(2.5rem, 7.5vw, 7.5rem) + 1px);
+    margin-bottom: calc(var(--footer-pad-block) - 1px);
   }
+  :global(body:has(.dusk)) .site-footer__edge { display: none; }
+  :global(body:not(:has(.dusk)) main) { padding-bottom: clamp(2.5rem, 7.5vw, 7.5rem); }
 
   .site-footer__inner {
     display: grid;
@@ -134,7 +143,7 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
     margin: 0 0 var(--space-4);
   }
 
-  /* White on indigo: 11.8:1; the red-oxide link colour from `a` would fail here. */
+  /* The red link colour would fail on the dark ground. */
   .site-footer__nav a,
   .site-footer__email a {
     color: var(--link-on-neel);

@@ -15,17 +15,18 @@ interface Props {
   hideToggle?: boolean;
   toggleHref?: string;
   toggleLang?: Lang;
+  sky?: boolean;
 }
 
-const { lang, slug, hideToggle = false, toggleHref, toggleLang } = Astro.props;
+const { lang, slug, hideToggle = false, toggleHref, toggleLang, sky = false } = Astro.props;
 const t = ui[lang];
 const home = pagePath(lang, 'home');
 ---
 
-<header class="site-header">
+<header class:list={['site-header', sky && 'site-header--sky']}>
   <div class="container site-header__inner">
     <a class="wordmark" href={home}>
-      <BrandMark size="md" />
+      <BrandMark size="md" onDark={sky} />
       <span class="wordmark__text">
         <span class="wordmark__bn" lang="bn">প্রথম আলো</span>
         <span class="wordmark__sub" lang="en">Pratham Aalo · Dawn</span>
@@ -145,6 +146,7 @@ const home = pagePath(lang, 'home');
     font-weight: var(--font-weight-display);
     color: var(--graphite);
     line-height: var(--leading-tight);
+    white-space: nowrap;
   }
 
   .wordmark__sub {
@@ -214,8 +216,8 @@ const home = pagePath(lang, 'home');
     font-size: var(--step-0);
     font-weight: var(--font-weight-semibold);
     color: var(--ink);
-    border: var(--border-hairline) solid var(--rule);
-    border-radius: var(--radius-1);
+    border: 0;
+    border-radius: var(--radius-pill);
     background: var(--paper);
     cursor: pointer;
     list-style: none;
@@ -246,7 +248,7 @@ const home = pagePath(lang, 'home');
   .mobile-menu__panel {
     position: fixed;
     inset: 0;
-    z-index: var(--header-z);
+    z-index: -1; /* under the logo, switch and close button of the same bar */
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
@@ -290,6 +292,23 @@ const home = pagePath(lang, 'home');
     font-family: var(--font-text);
     font-size: var(--step-1);
     font-weight: var(--font-weight-semibold);
+  }
+
+  /* On a dawn sky: no bar, no line, chalk words. White again once the menu opens. */
+  .site-header--sky {
+    position: absolute;
+    inset: 0 0 auto;
+    background: transparent;
+    border-bottom: 0;
+  }
+  .site-header--sky .site-header__inner { background: transparent; }
+  .site-header--sky:not(:has(.mobile-menu[open])) :is(.wordmark, .wordmark__bn, .site-nav__link) { color: var(--on-night); }
+  .site-header--sky:not(:has(.mobile-menu[open])) .wordmark__sub { color: var(--on-night-soft); }
+  .site-header--sky .site-nav__link:hover { border-bottom-color: var(--dawn-gold); }
+  .site-header--sky .site-nav__link[aria-current='page'] { border-bottom-color: var(--sun); }
+  .site-header--sky:not(:has(.mobile-menu[open])) .mobile-menu__button {
+    background: transparent;
+    color: var(--on-night);
   }
 
   @media (min-width: 60rem) {

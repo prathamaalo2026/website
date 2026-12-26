@@ -7,11 +7,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SystemEntry from '../components/SystemEntry.astro';
 import LangToggle from '../components/LangToggle.astro';
-import PrimerHero from '../components/primer/PrimerHero.astro';
-import Lessons from '../components/primer/Lessons.astro';
-import HandsStairs from '../components/primer/HandsStairs.astro';
-import ThreeWays from '../components/primer/ThreeWays.astro';
-import BoardNotes from '../components/primer/BoardNotes.astro';
 import Prose from '../components/Prose.astro';
 import Marginalia from '../components/Marginalia.astro';
 import PrincipleList from '../components/PrincipleList.astro';
@@ -24,7 +19,7 @@ import ActionLink from '../components/ActionLink.astro';
 import FormHandoff from '../components/FormHandoff.astro';
 import Lamp from '../components/motifs/Lamp.astro';
 import BrandMark from '../components/motifs/BrandMark.astro';
-import { getHands, getPage, getPhases, type PageData, type Section } from '../lib/content';
+import { getPage, getPhases, type PageData, type Section } from '../lib/content';
 
 function section<K extends Section['kind']>(data: PageData, kind: K): Extract<Section, { kind: K }> {
   const found = data.sections.find((s) => s.kind === kind);
@@ -32,7 +27,6 @@ function section<K extends Section['kind']>(data: PageData, kind: K): Extract<Se
   return found as Extract<Section, { kind: K }>;
 }
 
-const home = { en: (await getPage('en', 'home')).data, bn: (await getPage('bn', 'home')).data };
 const philosophy = { en: (await getPage('en', 'philosophy')).data, bn: (await getPage('bn', 'philosophy')).data };
 const roadmap = { en: (await getPage('en', 'roadmap')).data, bn: (await getPage('bn', 'roadmap')).data };
 const school = { en: (await getPage('en', 'the-school')).data, bn: (await getPage('bn', 'the-school')).data };
@@ -41,11 +35,6 @@ const join = { en: (await getPage('en', 'join')).data, bn: (await getPage('bn', 
 const people = { en: (await getPage('en', 'people')).data, bn: (await getPage('bn', 'people')).data };
 const phases = { en: await getPhases('en'), bn: await getPhases('bn') };
 
-if (!home.en.hero || !home.bn.hero) throw new Error('/system: home hero missing');
-const heroEn = home.en.hero;
-const heroBn = home.bn.hero;
-const doorsEn = section(home.en, 'doors').items;
-const doorsBn = section(home.bn, 'doors').items;
 const principlesEn = section(philosophy.en, 'principles');
 const principlesBn = section(philosophy.bn, 'principles');
 const storyEn = section(philosophy.en, 'story').paragraphs[0];
@@ -61,23 +50,18 @@ const personBn = section(people.bn, 'people').items[0];
 const formEn = section(join.en, 'formHandoff');
 const formBn = section(join.bn, 'formHandoff');
 
-const hands = { en: await getHands('en'), bn: await getHands('bn') };
-const whereEn = section(home.en, 'phases-mini');
-const whereBn = section(home.bn, 'phases-mini');
-const notesEn = section(home.en, 'notesPreview');
-const notesBn = section(home.bn, 'notesPreview');
 
 const principlesTable = [
   ['Nobody should feel invisible', 'Body text ≥ 18px EN / 19px BN, contrast ≥ 7:1, ≤ 300 KB first load, works without JS (except Jonaki), Bengali given the same size and care.'],
-  ['Rooted in the realities of Bengal', 'The school primer (বর্ণপরিচয়), the exercise book, the blackboard: the first objects a Bengali child learns from. The ruled sheet and red margin line carry the identity.'],
-  ['Learning by doing', 'Ruled lines, a red margin line, numbered lessons. Content looks like a worked page, not a template.'],
-  ['Progress over perfection', 'The four phases are numbered lessons with a red "we are here" tick; <OpenQuestion> shows what is undecided; footer shows "last updated".'],
+  ['Rooted in the realities of Bengal', 'The school primer (বর্ণপরিচয়), the exercise book, the blackboard: the first objects a Bengali child learns from. River, paddy, palms, kites and fireflies carry the identity.'],
+  ['Learning by doing', 'Hands, loom and stall are drawn at work; the stitch sews itself as you read.'],
+  ['Progress over perfection', 'The road shows "we are here"; <OpenQuestion> shows what is undecided; footer shows "last updated".'],
   ['Openness and transparency', '<DecisionList> shows decided vs still deciding; no hidden pricing, no vague "coming soon".'],
   ['Curiosity over certainty', 'Jonaki the lamp; headings phrased as questions where natural ("Who is it for?").'],
   ['People before positions', '<PersonRow>: name, city, what they do. No titles, no hierarchy order.'],
   ['Collaboration over competition', 'No counters, no "10,000+ lives touched", no logo walls.'],
   ['Space to fail and grow', 'Friendly 404 and error states; Jonaki says "I don\'t know" plainly.'],
-  ['Calm', 'Nothing moves. Hover states are colour changes. Reduced motion changes nothing because there is no motion to remove.'],
+  ['Calm', 'Motion lives only in the illustrated scenes, can be paused, and disappears under reduced motion.'],
 ];
 
 const colours = [
@@ -94,11 +78,18 @@ const colours = [
   { token: '--chalk', hex: '#F3F1EA', use: 'chalk text on the board only', contrast: '14.1:1 on board' },
   { token: '--chalk-soft', hex: '#B9C0C4', use: 'rubbed chalk: secondary text on board', contrast: '8.6:1 on board' },
   { token: '--chalk-yellow', hex: '#F2D45C', use: 'yellow chalk: highlight on the board, focus ring fill. Never on white', contrast: '10.9:1 on board' },
+  { token: '--night', hex: '#10262E', use: 'sky before dawn: hero, page heads, dusk', contrast: '13.6:1 with --on-night' },
+  { token: '--earth', hex: '#0C1D1C', use: 'unlit ground: first-light band, footer', contrast: '14.9:1 with --on-night' },
+  { token: '--dawn-gold', hex: '#F6C650', use: 'light nearest the sun; text on dark only', contrast: '9.6:1 on night' },
+  { token: '--sun', hex: '#D8351F', use: 'sindoor-red sun', contrast: 'decorative' },
+  { token: '--paddy', hex: '#3F7A4A', use: 'paddy, leaves', contrast: 'decorative' },
+  { token: '--morning', hex: '#DCEBEE', use: 'open morning sky: kite band', contrast: '13:1 with graphite' },
   { token: '--tick-green', hex: '#265C35', use: "teacher's tick: \"decided\" status", contrast: '7.9:1 on white' },
 ];
 
 const typeSteps = [
-  { token: '--step-5', note: 'home wordmark only' },
+  { token: '--step-7', note: 'home wordmark' },
+  { token: '--step-6', note: 'big statements, page titles' },
   { token: '--step-4', note: 'page titles, lesson numerals' },
   { token: '--step-3', note: 'section heads' },
   { token: '--step-2', note: 'sub heads, lead paragraph' },
@@ -123,7 +114,7 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
   <div class="sys container" id="system-top">
     <header class="sys-head">
       <p class="small-label">Internal · noindex</p>
-      <h1>Design system — “Primer &amp; slate”</h1>
+      <h1>Design system — “First light”</h1>
       <p class="lede">
         Every decision here traces back to something the group believes. If a token or component cannot name the
         principle it serves, it does not belong. English and Bengali are shown side by side at every step.
@@ -475,60 +466,20 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
       </SystemEntry>
 
       <SystemEntry
-        name="PrimerHero"
-        principle="Nobody should feel invisible; calm."
-        dos="Wordmark, the one-line vision, two actions on the left; the four facts as a ruled sheet on the right."
-        donts="No centred hero; no photos; no counters; no oversized decorative glyphs."
+        name="Dawn scenes (DawnHero, FirstLight, DreamTree, LearningPath, Kites, Dusk, PageSky)"
+        principle="Nobody should feel invisible; rooted in the realities of Bengal."
+        dos="Flat poster shapes drawn in SVG and moved with CSS. Motion always means something: light reaching words, a tree growing, a stitch being sewn. Every scene reads complete with motion off."
+        donts="No glows, no photos, no fade-up on ordinary text, no scroll-jacking. Decorative dawn colours never carry text."
       >
-        <div slot="en" class="sys-bleed"><PrimerHero wordmark={heroEn.wordmark} sub={heroEn.sub} line={heroEn.line} lang="en" titleId="sys-hero-en" level={4} /></div>
-        <div slot="bn" lang="bn" class="sys-bleed"><PrimerHero wordmark={heroBn.wordmark} sub={heroBn.sub} line={heroBn.line} lang="bn" titleId="sys-hero-bn" level={4} /></div>
-      </SystemEntry>
-
-      <SystemEntry
-        name="Lessons"
-        principle="Progress over perfection."
-        dos="Numerals in the margin; the current phase has a tint and a red tick with 'we are here'; all four phases always visible."
-        donts="No percentages; no fake progress; no hiding later phases."
-      >
-        <div slot="en" class="sys-bleed"><Lessons id="sys-lessons-en" heading={whereEn.heading} body={whereEn.body} marginalia={whereEn.marginalia} phases={phases.en} lang="en" /></div>
-        <div slot="bn" lang="bn" class="sys-bleed"><Lessons id="sys-lessons-bn" heading={whereBn.heading} body={whereBn.body} marginalia={whereBn.marginalia} phases={phases.bn} lang="bn" /></div>
-      </SystemEntry>
-
-      <SystemEntry
-        name="HandsStairs"
-        principle="Learning by doing."
-        dos="Three steps that climb to the right, all visible: the order is the idea."
-        donts="No tabs, no carousel, no hiding steps behind clicks."
-      >
-        <div slot="en" class="sys-bleed"><HandsStairs items={hands.en} lang="en" /></div>
-        <div slot="bn" lang="bn" class="sys-bleed"><HandsStairs items={hands.bn} lang="bn" /></div>
-      </SystemEntry>
-
-      <SystemEntry
-        name="ThreeWays"
-        principle="Nobody should feel invisible."
-        dos="Numbered full-width rows; the whole row is the link; one row (Join us) is filled because it is the action the site needs most."
-        donts="No three identical cards; no icons in circles."
-      >
-        <div slot="en" class="sys-bleed"><ThreeWays id="sys-ways-en" heading={section(home.en, 'doors').heading ?? ''} items={doorsEn} lang="en" /></div>
-        <div slot="bn" lang="bn" class="sys-bleed"><ThreeWays id="sys-ways-bn" heading={section(home.bn, 'doors').heading ?? ''} items={doorsBn} lang="bn" /></div>
-      </SystemEntry>
-
-      <SystemEntry
-        name="BoardNotes"
-        principle="Openness and transparency."
-        dos="Chalk on the blackboard; tag in yellow chalk; dashed chalk dividers."
-        donts="No cards; no images; use the blackboard for notes and the footer only."
-      >
-        <div slot="en" class="sys-bleed"><BoardNotes id="sys-notes-en" heading={notesEn.heading} lead={notesEn.lead} items={notesEn.items} lang="en" /></div>
-        <div slot="bn" lang="bn" class="sys-bleed"><BoardNotes id="sys-notes-bn" heading={notesBn.heading} lead={notesBn.lead} items={notesBn.items} lang="bn" /></div>
+        <span slot="en">Live on the <a href="/">home page</a>; PageSky heads every inner page.</span>
+        <span slot="bn" lang="bn"><a href="/bn/">প্রথম পাতা</a></span>
       </SystemEntry>
 
       <SystemEntry
         name="ActionLink"
         principle="Nobody should feel invisible."
-        dos="Primary: red fill with white text (8.1:1). Secondary: red outline on white. Minimum height 46px, radius 2px; external links say they open in a new tab."
-        donts="Never indigo/violet buttons, never pill-shaped, never rely on hover alone; touch targets stay ≥ 44px."
+        dos="Primary: red fill with white text (8.1:1). Secondary: red outline on white. Minimum height 46px, rounded ends; external links say they open in a new tab."
+        donts="Never indigo/violet buttons, never rely on hover alone; touch targets stay ≥ 44px."
       >
         <div slot="en" class="sys-buttons">
           <ActionLink href="#system-top" variant="primary" lang="en">Primary action</ActionLink>
@@ -557,7 +508,7 @@ const conjunctSizes = ['--step-5', '--step-4', '--step-3', '--step-2', '--step-1
       <SystemEntry
         name="JonakiLauncher / JonakiPanel"
         principle="Curiosity over certainty; calm."
-        dos="Lamp icon + “Ask Jonaki” / “জোনাকিকে জিজ্ঞেস করুন”, 48px tall, red outline on white. Loaded only on click or after 5s; dialog traps focus, Esc closes, focus returns to the launcher; messages in an aria-live log; answers cite sources as links; 600-character counter; plain text only."
+        dos="Lamp icon + “Ask Jonaki” / “জোনাকিকে জিজ্ঞেস করুন”, round, on the board colour. Loaded only on click or after 5s; dialog traps focus, Esc closes, focus returns to the launcher; messages in an aria-live log; answers cite sources as links; 600-character counter; plain text only."
         donts="Never a floating purple bubble; no streaming; no stored conversations; thinking flame is static under reduced motion."
       >
         <span slot="en">Rendered live on every page at the bottom-right (see this page).</span>

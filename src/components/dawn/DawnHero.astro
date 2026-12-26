@@ -1,0 +1,271 @@
+---
+/**
+ * DawnHero — "প্রথম আলো" means first light, so the page opens on one. The sun
+ * comes up over a river in flat poster rings; children on the bank fly a kite.
+ * Drawn in SVG, moved with CSS only.
+ */
+import { pagePath, ui, type Lang } from '../../i18n/ui';
+import ActionLink from '../ActionLink.astro';
+import MotionToggle from './MotionToggle.astro';
+import Fireflies from './Fireflies.astro';
+import { grass, palmCrown, treeline } from './scene';
+
+interface Props {
+  wordmark: string;
+  promise: string;
+  lang: Lang;
+  titleId?: string;
+  level?: 1 | 4;
+}
+const { wordmark, promise, lang, titleId = 'home-title', level = 1 } = Astro.props;
+const t = ui[lang];
+const Title = (level === 1 ? 'h1' : 'h4') as 'h1' | 'h4';
+const rings = [
+  { r: 660, c: 'var(--night-2)' },
+  { r: 460, c: 'var(--night-3)' },
+  { r: 300, c: 'var(--dawn-clay)' },
+  { r: 218, c: 'var(--dawn-apricot)' },
+  { r: 146, c: 'var(--dawn-gold)' },
+];
+const glints = [
+  [1010, 688, 140], [1046, 702, 92], [990, 716, 190], [1052, 730, 70], [1022, 744, 130], [1190, 722, 54], [1160, 696, 38],
+];
+const palms = [
+  { x: 1418, y: 560, h: 260, lean: -46, s: 118, seed: 11 },
+  { x: 1500, y: 470, h: 350, lean: -78, s: 142, seed: 23 },
+  { x: 1560, y: 610, h: 210, lean: 20, s: 96, seed: 37 },
+];
+---
+
+<section class="dawn" aria-labelledby={level === 1 ? titleId : undefined} data-scene>
+  <svg class="dawn__scene" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+    <g class="dawn__rings">
+      {rings.map((ring, i) => (
+        <circle class="dawn__ring" style={`--i:${i}`} cx="1080" cy="590" r={ring.r} fill={ring.c} />
+      ))}
+    </g>
+    <g class="dawn__sunlift">
+      <circle class="dawn__sun" cx="1080" cy="572" r="84" fill="var(--sun)" />
+    </g>
+    <g class="dawn__birds" fill="none" stroke="var(--night)" stroke-width="4" stroke-linecap="round">
+      {[[0, 0], [46, -22], [84, 8], [128, -30], [152, 14]].map(([x, y], i) => (
+        <g transform={`translate(${760 + x} ${420 + y})`}>
+          <path class="dawn__bird" style={`--i:${i}`} d="M-14 0Q-7 -9 0 0Q7 -9 14 0" />
+        </g>
+      ))}
+    </g>
+
+    <path d={treeline(7, -40, 1700, 672, 700, 18, 62)} fill="var(--trees)" />
+    <path d="M-60 664H1700V800H-60z" fill="var(--night-3)" />
+    <g stroke-linecap="round" stroke-width="5">
+      {glints.map(([x, y, w], i) => (
+        <line class="dawn__glint" style={`--i:${i}`} x1={x} x2={x! + w!} y1={y} y2={y} stroke={i % 3 === 0 ? 'var(--sun)' : i % 3 === 1 ? 'var(--dawn-gold)' : 'var(--dawn-apricot)'} />
+      ))}
+    </g>
+    <g class="dawn__boat" fill="var(--earth)">
+      <path d="M0 0q58 20 128 -4q-14 26 -40 27H34Q10 21 0 0z" />
+      <path d="M38 8q24 -34 56 -2z" />
+      <path d="M103 0L107 -38Q113 -46 119 -38L121 0z" />
+      <circle cx="113" cy="-52" r="7.5" />
+      <path d="M117 -34L131 -24M109 -34L127 -40M124 -66L142 46" stroke="var(--earth)" stroke-width="3.6" fill="none" stroke-linecap="round" />
+    </g>
+
+    <path d="M-60 782C180 742 420 764 660 770S1080 742 1290 752S1560 778 1700 756V910H-60z" fill="var(--bank)" />
+
+    <g class="dawn__hut" transform="translate(226 676)">
+      <path d="M14 44h152v50H14z" fill="var(--earth)" />
+      <path d="M-14 52Q90 -44 194 52Q90 26 -14 52z" fill="var(--earth)" />
+      <path d="M74 58h28v36H74z" fill="var(--dawn-apricot)" />
+      <path d="M126 60h18v14h-18z" fill="var(--dawn-gold)" />
+    </g>
+
+    {palms.map((p, i) => (
+      <g>
+        <path d={`M${p.x} ${p.y + p.h}Q${p.x + p.lean * 0.2} ${p.y + p.h * 0.45} ${p.x + p.lean} ${p.y}`} fill="none" stroke="var(--earth)" stroke-width="11" stroke-linecap="round" />
+        <g transform={`translate(${p.x + p.lean} ${p.y})`}>
+          <path class="dawn__crown" style={`--i:${i}`} d={palmCrown(p.seed, p.s)} fill="none" stroke="var(--earth)" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+      </g>
+    ))}
+
+    <!-- kite, string, three children -->
+    <g class="dawn__kite">
+      <path d="M925 712Q850 560 806 300" fill="none" stroke="var(--on-night)" stroke-width="1.6" />
+      <g transform="translate(806 300) rotate(-18)">
+        <path d="M0 -36L28 0L0 36L-28 0z" fill="var(--sun)" />
+        <path d="M0 -36L28 0H-28z" fill="var(--dawn-gold)" />
+        <path class="dawn__tail" d="M0 36q12 18 -2 34t2 36" fill="none" stroke="var(--dawn-gold)" stroke-width="4" stroke-linecap="round" />
+      </g>
+    </g>
+    <g fill="var(--earth)" stroke="var(--earth)" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(908 764)">
+        <circle cx="0" cy="-67" r="9.5" stroke="none" />
+        <path d="M-8 -54H8L11 -22H-11z" stroke-width="3" />
+        <path d="M-5 -20L-7 6M5 -20L8 6" stroke-width="5.5" fill="none" />
+        <path d="M7 -50L17 -54M-7 -50L-13 -30" stroke-width="4.5" fill="none" />
+      </g>
+      <g transform="translate(872 768) scale(.84)">
+        <circle cx="0" cy="-67" r="10" stroke="none" />
+        <path d="M8 -70q12 4 8 22" stroke-width="5" fill="none" />
+        <path d="M-6 -54H6L17 -18H-17z" stroke-width="3" />
+        <path d="M-6 -18L-7 6M6 -18L7 6" stroke-width="5.5" fill="none" />
+        <path d="M6 -50L20 -62M-6 -50L-16 -32" stroke-width="4.5" fill="none" />
+      </g>
+      <g transform="translate(946 762) scale(.7)">
+        <circle cx="0" cy="-67" r="11" stroke="none" />
+        <path d="M-9 -54H9L11 -24H-11z" stroke-width="3" />
+        <path d="M-5 -22L-6 6M5 -22L6 6" stroke-width="6" fill="none" />
+        <path d="M-8 -50L-22 -58M8 -50L15 -32" stroke-width="5" fill="none" />
+      </g>
+    </g>
+
+    <path d="M-60 838C260 806 520 846 820 834S1340 812 1700 842V910H-60z" fill="var(--earth)" />
+    <path class="dawn__grass" d={grass(5, -40, 1660, 850, 120, 22, 78)} fill="var(--earth)" />
+  </svg>
+  <div class="dawn__flies"><Fireflies seed={41} count={10} /></div>
+
+  <div class="container dawn__copy">
+    <Title class="dawn__name" id={titleId} lang="bn">{wordmark}</Title>
+    <p class="dawn__promise">{promise}</p>
+    <div class="dawn__actions">
+      <ActionLink href={pagePath(lang, 'join')} variant="primary" lang={lang} arrow>{t.hero.primaryCta}</ActionLink>
+      <a class="dawn__link" href={pagePath(lang, 'philosophy')}>{t.hero.secondaryCta}</a>
+      <MotionToggle lang={lang} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .dawn {
+    --scene-w: max(100%, 78rem);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: max(min(100svh, 62rem), 50rem);
+    background: var(--night);
+    color: var(--on-night);
+  }
+  .dawn__scene {
+    position: absolute;
+    z-index: -1;
+    bottom: -2px;
+    left: calc(50% - var(--scene-w) * 0.5);
+    width: var(--scene-w);
+    max-width: none;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* ---- first light: rings open outward as the sun comes up, once ---- */
+  .dawn__ring {
+    transform-origin: 1080px 640px;
+    animation: ring-open 2.6s cubic-bezier(0.16, 0.8, 0.24, 1) calc(var(--i) * 0.13s) both;
+  }
+  @keyframes ring-open {
+    from { transform: translateY(150px) scale(0.12); }
+  }
+  .dawn__sun {
+    animation: sun-up 3s cubic-bezier(0.16, 0.8, 0.24, 1) 0.25s both;
+  }
+  @keyframes sun-up {
+    from { transform: translateY(210px); }
+  }
+
+  /* ---- the morning goes on ---- */
+  .dawn__glint { animation: glint 4.5s ease-in-out calc(var(--i) * -0.8s) infinite alternate; }
+  @keyframes glint {
+    from { transform: translateX(-16px); stroke-dasharray: 40 14; }
+    to { transform: translateX(18px); stroke-dasharray: 90 6; }
+  }
+  .dawn__boat { transform: translate(690px, 722px); animation: boat 70s linear infinite alternate; }
+  @keyframes boat {
+    from { transform: translate(560px, 722px); }
+    to { transform: translate(1240px, 722px); }
+  }
+  .dawn__crown {
+    animation: sway 6s ease-in-out calc(var(--i) * -1.7s) infinite alternate;
+  }
+  .dawn__kite {
+    transform-origin: 925px 712px;
+    animation: kite 7s ease-in-out infinite alternate;
+  }
+  .dawn__tail { animation: sway 1.8s ease-in-out infinite alternate; transform-origin: 0 36px; }
+  .dawn__grass {
+    transform-origin: 800px 850px;
+    animation: grass 5s ease-in-out infinite alternate;
+  }
+  @keyframes sway { from { transform: rotate(-2.4deg); } to { transform: rotate(3deg); } }
+  @keyframes kite { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
+  @keyframes grass { from { transform: skewX(-3deg); } to { transform: skewX(5deg); } }
+  .dawn__birds { animation: flock 48s linear infinite; }
+  @keyframes flock { from { transform: translate(-900px, 60px); } to { transform: translate(1000px, -190px); } }
+  .dawn__bird { animation: flap 0.9s ease-in-out calc(var(--i) * -0.23s) infinite alternate; }
+  @keyframes flap { from { transform: scaleY(1.15); } to { transform: scaleY(0.25); } }
+
+  /* As you scroll away the sun keeps climbing */
+  @supports (animation-timeline: view()) {
+    .dawn { view-timeline: --dawn block; }
+    .dawn__sunlift {
+      animation: sun-climb linear both;
+      animation-timeline: --dawn;
+      animation-range: exit 0% exit 90%;
+    }
+    @keyframes sun-climb { to { transform: translateY(-190px); } }
+  }
+
+  .dawn__flies { position: absolute; inset: 66% 0 0; }
+
+  .dawn__copy {
+    padding-block: calc(var(--header-bar-min-h) + clamp(2rem, 7svh, 5rem)) 20rem;
+  }
+  .dawn__name {
+    font-size: var(--step-7);
+    line-height: 1.12;
+    color: var(--on-night);
+    margin-inline-start: -0.03em;
+  }
+  .dawn__promise {
+    max-width: 25ch;
+    margin-top: var(--space-4);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-display);
+    font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+    line-height: 1.42;
+    color: var(--on-night);
+    text-wrap: balance;
+  }
+  .dawn__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-6);
+  }
+  .dawn__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: var(--on-night);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  @media (max-width: 56rem) {
+    .dawn {
+      --scene-w: 66rem;
+      min-height: max(min(100svh, 56rem), 54rem);
+    }
+    .dawn__scene { left: calc(62% - var(--scene-w) * 0.64); }
+  }
+  @media (max-width: 30rem) {
+    .dawn {
+      --scene-w: 54rem;
+      min-height: max(min(100svh, 56rem), 50rem);
+    }
+    .dawn__scene { left: calc(60% - var(--scene-w) * 0.64); }
+    .dawn__actions :global(.motion) {
+      position: absolute;
+      bottom: var(--space-4);
+      left: var(--space-2);
+    }
+  }
+</style>

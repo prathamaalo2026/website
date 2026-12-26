@@ -6,7 +6,7 @@
  *   public/apple-touch-icon.png 180×180  brand mark on white
  *
  * Rendered with the system Chrome via playwright-core, using the same fonts
- * and flat colours as the site (tokens: paper, graphite, red, rule). Re-run after changing fonts or the wordmark:
+ * and flat colours as the site (read from src/styles/tokens.css). Re-run after changing fonts or the wordmark:
  *   npm run build:images
  */
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -19,16 +19,8 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const PUBLIC = join(ROOT, 'public');
 const FONTS = join(PUBLIC, 'fonts');
 
-const TOKENS = {
-  paper: '#ffffff',
-  graphite: '#202226',
-  graphiteSoft: '#4a4f58',
-  red: '#98241b',
-  redLine: '#c8372d',
-  rule: '#7fa2d4',
-  ruleSoft: '#d6e1f2',
-  yellow: '#f2d45c',
-};
+const token = (name) =>
+  readFileSync(join(ROOT, 'src/styles/tokens.css'), 'utf8').match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]+)`))[1];
 
 function fileUrl(path) {
   return pathToFileURL(path).href;
@@ -64,33 +56,27 @@ function ogHtml(lang) {
 <style>
 ${fontCSS}
   * { box-sizing: border-box; }
-  html, body { margin: 0; width: 1200px; height: 630px; background: ${TOKENS.paper}; color: ${TOKENS.graphite}; overflow: hidden; }
+  html, body { margin: 0; width: 1200px; height: 630px; background: ${token('night')}; color: ${token('on-night')}; overflow: hidden; }
   body { font-family: 'Anek Bangla', sans-serif; }
-  .card { position: relative; width: 1200px; height: 630px; display: flex; }
-  /* exercise-book ruling + red margin line */
-  .ruling { position: absolute; inset: 0;
-    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 53px, ${TOKENS.ruleSoft} 53px, ${TOKENS.ruleSoft} 54px); }
-  .margin { position: absolute; top: 0; bottom: 0; left: 76px; width: 4px; background: ${TOKENS.redLine}; }
-  .left { position: relative; flex: 1; padding: 92px 24px 64px 124px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
-  .wordmark { font-family: 'Noto Serif Bengali', serif; font-weight: 700; font-size: ${isBn ? '112px' : '116px'}; line-height: 1.15; margin: 0; white-space: nowrap; }
-  .sub { font-weight: 600; font-size: 34px; letter-spacing: 0.02em; color: ${TOKENS.graphiteSoft}; margin: 0; }
-  .tagline { font-size: 33px; line-height: ${isBn ? '1.6' : '1.45'}; margin: 8px 0 0; max-width: 600px; }
-  .right { position: relative; flex: none; width: 400px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 56px 78px 0; }
-  .letter { width: 330px; height: 270px; overflow: hidden; border-bottom: 5px solid ${TOKENS.rule};
-    display: flex; align-items: flex-end; justify-content: flex-end;
-    font-family: 'Noto Serif Bengali', serif; font-weight: 700; font-size: 320px; line-height: 1; }
-  .letter span { display: block; margin-bottom: -60px; }
+  svg { position: absolute; inset: 0; }
+  .copy { position: relative; padding: 92px 0 0 84px; }
+  .wordmark { font-family: 'Noto Serif Bengali', serif; font-weight: 700; font-size: 132px; line-height: 1.2; margin: 0; white-space: nowrap; }
+  .sub { font-weight: 600; font-size: 34px; margin: 10px 0 0; color: ${token('dawn-gold')}; }
+  .tagline { font-size: 34px; line-height: ${isBn ? '1.6' : '1.45'}; margin: 16px 0 0; max-width: 560px; }
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="ruling"></div><div class="margin"></div>
-    <div class="left">
-      <h1 class="wordmark">প্রথম আলো</h1>
-      <p class="sub">Pratham Aalo · Dawn</p>
-      <p class="tagline">${tagline}</p>
-    </div>
-    <div class="right"><div class="letter"><span>আ</span></div></div>
+  <svg viewBox="0 0 1200 630" width="1200" height="630">
+    ${[
+      [470, 'night-2'], [340, 'night-3'], [230, 'dawn-clay'], [168, 'dawn-apricot'], [114, 'dawn-gold'], [66, 'sun'],
+    ].map(([r, c]) => `<circle cx="900" cy="500" r="${r}" fill="${token(c)}"/>`).join('')}
+    <path d="M0 540C200 508 420 556 640 536S1000 512 1200 540V630H0z" fill="${token('trees')}"/>
+    <path d="M0 590C260 566 560 604 820 586S1100 576 1200 588V630H0z" fill="${token('earth')}"/>
+  </svg>
+  <div class="copy">
+    <h1 class="wordmark">প্রথম আলো</h1>
+    <p class="sub">Pratham Aalo · Dawn</p>
+    <p class="tagline">${tagline}</p>
   </div>
 </body>
 </html>`;
@@ -100,7 +86,7 @@ function iconHtml() {
   return `<!doctype html>
 <html><head><meta charset="utf-8" />
 <style>
-  html, body { margin: 0; width: 180px; height: 180px; background: ${TOKENS.paper}; }
+  html, body { margin: 0; width: 180px; height: 180px; background: ${token('paper')}; }
   .wrap { width: 180px; height: 180px; display: flex; align-items: center; justify-content: center; }
   .mark { width: 140px; height: 140px; }
 </style></head>

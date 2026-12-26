@@ -1,12 +1,12 @@
 ---
 /**
- * Standard content page: title + lede, then each section in order with dashed
- * "stitch" rules between them. Copy comes from src/content/pages/{lang}/{slug}.yaml.
+ * Standard content page: title + lede, then each section in order. Copy comes from src/content/pages/{lang}/{slug}.yaml.
  */
 import BaseLayout from './BaseLayout.astro';
 import SectionRenderer from '../components/SectionRenderer.astro';
 import TodoBlock from '../components/TodoBlock.astro';
-import NextStep from '../components/NextStep.astro';
+import PageSky from '../components/dawn/PageSky.astro';
+import Dusk from '../components/dawn/Dusk.astro';
 import { getPage, metaDescription } from '../lib/content';
 import { ui, type Lang, type PageSlug } from '../i18n/ui';
 
@@ -33,9 +33,9 @@ const noteTags =
     : [];
 ---
 
-<BaseLayout lang={lang} slug={slug} title={data.title} description={description}>
-  <div class="container page-head grid">
-    <div class="col-title">
+<BaseLayout lang={lang} slug={slug} title={data.title} description={description} sky>
+  <PageSky>
+    <div class="page-head">
       <h1 class="page-title">{data.title}</h1>
       {data.lede && <p class="lede page-lede">{data.lede}</p>}
       <TodoBlock text={data.teamNote} lang={lang} />
@@ -54,22 +54,20 @@ const noteTags =
         )
       }
     </div>
-  </div>
+  </PageSky>
+
+  {data.sections.map((section) => <SectionRenderer section={section} lang={lang} slug={slug} />)}
 
   {
-    data.sections.map((section, i) => (
-      <>
-        {i > 0 && (
-          <div class="container">
-            <hr class="stitch-rule" />
-          </div>
-        )}
-        <SectionRenderer section={section} lang={lang} slug={slug} />
-      </>
-    ))
+    NEXT_STEP_PAGES.has(slug) && (
+      <Dusk
+        id="next"
+        join={{ title: t.nextStep.joinTitle, text: t.nextStep.joinText }}
+        place={{ title: t.nextStep.placeTitle, text: t.nextStep.placeText }}
+        lang={lang}
+      />
+    )
   }
-
-  {NEXT_STEP_PAGES.has(slug) && <NextStep lang={lang} slug={slug} />}
 </BaseLayout>
 
 <script>
@@ -78,16 +76,17 @@ const noteTags =
 
 <style>
   .page-head {
-    padding-top: var(--space-7);
-    padding-bottom: var(--space-5);
+    max-width: 46rem;
   }
 
   .page-title {
-    font-size: var(--step-4);
+    color: var(--on-night);
+    font-size: var(--step-6);
     line-height: var(--leading-heading);
   }
 
   .page-lede {
+    color: var(--on-night);
     margin-top: var(--space-4);
   }
 

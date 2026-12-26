@@ -1,0 +1,39 @@
+---
+/** Jonaki (fireflies) drifting over the dark bands. Decorative. */
+import { fireflies } from './scene';
+interface Props { seed: number; count?: number }
+const { seed, count = 14 } = Astro.props;
+const flies = fireflies(seed, count);
+---
+
+<div class="flies" aria-hidden="true">
+  {flies.map((f) => <i style={`left:${f.left}%;top:${f.top}%;--d:${f.delay}s;--t:${f.dur}s;--s:${f.size}px`} />)}
+</div>
+
+<style>
+  .flies {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .flies i {
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    border-radius: var(--radius-round);
+    background: var(--dawn-gold);
+    animation:
+      fly-drift var(--t) ease-in-out var(--d) infinite alternate,
+      fly-blink calc(var(--t) * 0.45) ease-in-out var(--d) infinite;
+  }
+  @keyframes fly-drift {
+    from { transform: translate(-14px, 10px); }
+    40% { transform: translate(18px, -16px); }
+    to { transform: translate(40px, 6px); }
+  }
+  @keyframes fly-blink {
+    0%, 100% { opacity: 0.12; }
+    50% { opacity: 1; }
+  }
+</style>

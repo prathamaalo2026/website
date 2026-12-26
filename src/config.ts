@@ -8,7 +8,7 @@ export const SITE = {
   url: 'https://prathamaalo.vercel.app',
   email: 'prathamaalo2026@gmail.com',
   /** Footer "last updated" date (ISO yyyy-mm-dd). Update when copy changes. */
-  updated: '2026-12-17',
-  /** Blackboard --board, for the browser theme-color meta tag. */
-  themeColor: '#1d2326',
+  updated: '2026-12-26',
+  /** Night sky (--night), for the browser theme-color meta tag. */
+  themeColor: '#10262e',
 } as const;

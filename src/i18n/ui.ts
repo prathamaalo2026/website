@@ -61,6 +61,9 @@ export interface UiStrings {
   toggleLabel: string;
   /** Accessible name of the EN/BN segmented switch */
   langSwitchLabel: string;
+  /** Pause / resume control for the illustrated scenes */
+  pauseMotion: string;
+  playMotion: string;
   /** One-line suggestion bar shown on the English home page only (PLAN.md §6) */
   bnSuggestion: string;
   here: string;
@@ -111,7 +114,6 @@ export interface UiStrings {
   hero: {
     primaryCta: string;
     secondaryCta: string;
-    trustNote: string;
   };
   nextStep: {
     heading: string;
@@ -130,7 +132,6 @@ export interface UiStrings {
     filterAll: string;
   };
   phasesExploreHint: string;
-  trustStrip: { label: string; value: string }[];
   learning: {
     heading: string;
     lead: string;
@@ -202,12 +203,14 @@ export const ui: Record<Lang, UiStrings> = {
     },
     footer: {
       email: 'Write to us: prathamaalo2026@gmail.com', // doc
-      status: 'We are a group of volunteers, not yet a registered organisation. We do not accept money.', // doc
+      status: 'We are a group of volunteers.', // doc (shortened)
       updated: 'Last updated {date}', // doc
       tagline: 'A school-in-the-making for the children of rural Bengal', // doc
     },
     toggleLabel: 'বাংলা', // doc
     langSwitchLabel: 'Language',
+    pauseMotion: 'Pause animation',
+    playMotion: 'Play animation',
     bnSuggestion: 'এই পাতা বাংলায় পড়ুন →', // PLAN.md §6
     here: 'we are here', // doc
     decided: 'Decided',
@@ -257,7 +260,6 @@ export const ui: Record<Lang, UiStrings> = {
     hero: {
       primaryCta: 'Join our circle',
       secondaryCta: 'Read what we believe',
-      trustNote: 'Phase 1 of 4 · Volunteer group · Replies within 72 hours · No money asked',
     },
     nextStep: {
       heading: 'Where to go from here',
@@ -276,12 +278,6 @@ export const ui: Record<Lang, UiStrings> = {
       filterAll: 'All',
     },
     phasesExploreHint: 'Select a phase to inspect what happens there',
-    trustStrip: [
-      { label: 'Status', value: 'Volunteer group · no money taken' },
-      { label: 'Region', value: 'Rural West Bengal' },
-      { label: 'Medium', value: 'Bengali & home language' },
-      { label: 'Replies', value: 'Within 72 hours' },
-    ],
     learning: {
       heading: 'How children will learn',
       lead: 'A gradual path from making things with hands to skilled work and earning with dignity.',
@@ -351,12 +347,14 @@ export const ui: Record<Lang, UiStrings> = {
     },
     footer: {
       email: 'চিঠি লিখুন: prathamaalo2026@gmail.com', // doc
-      status: 'আমরা কয়েকজন স্বেচ্ছাসেবী; এখনও কোনো নথিভুক্ত সংস্থা নই। আমরা কোনো টাকা নিই না।', // doc
+      status: 'আমরা কয়েকজন স্বেচ্ছাসেবী।', // doc (shortened)
       updated: 'শেষ বদল {date}', // doc
       tagline: 'গ্রামবাংলার শিশুদের জন্য একটি গড়ে-ওঠা স্কুল', // doc
     },
     toggleLabel: 'English', // doc
     langSwitchLabel: 'ভাষা', // drafted
+    pauseMotion: 'নড়াচড়া থামান', // drafted
+    playMotion: 'নড়াচড়া চালু করুন', // drafted
     bnSuggestion: 'এই পাতা বাংলায় পড়ুন →', // doc
     here: 'আমরা এখানে', // doc
     decided: 'স্থির হয়েছে', // drafted
@@ -406,7 +404,6 @@ export const ui: Record<Lang, UiStrings> = {
     hero: {
       primaryCta: 'যুক্ত হোন', // doc
       secondaryCta: 'আমাদের ভাবনা পড়ুন', // drafted
-      trustNote: '৪টি ধাপের ১ম ধাপ · স্বেচ্ছাসেবী দল · ৭২ ঘণ্টার মধ্যে উত্তর · কোনো টাকা নেওয়া হয় না', // drafted
     },
     nextStep: {
       heading: 'এর পর কী করতে পারেন', // drafted
@@ -425,12 +422,6 @@ export const ui: Record<Lang, UiStrings> = {
       filterAll: 'সব', // drafted
     },
     phasesExploreHint: 'কোনো ধাপে ক্লিক করে সেই সময়ের কাজ দেখুন', // drafted
-    trustStrip: [
-      { label: 'অবস্থা', value: 'স্বেচ্ছাসেবী দল · টাকা নেওয়া হয় না' }, // drafted
-      { label: 'অঞ্চল', value: 'গ্রামবাংলা (পশ্চিমবঙ্গ)' }, // drafted
-      { label: 'ভাষা', value: 'বাংলা ও ঘরের ভাষা' }, // drafted
-      { label: 'উত্তর', value: '৭২ ঘণ্টার মধ্যে' }, // drafted
-    ],
     learning: {
       heading: 'শিশুরা কীভাবে শিখবে', // drafted
       lead: 'হাতে বানিয়ে শেখা থেকে সমান মর্যাদার দক্ষতা আর রোজগারের ধাপ।', // drafted

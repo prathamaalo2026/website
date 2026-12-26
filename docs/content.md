@@ -6,6 +6,8 @@ Rules:
 - `TODO(team)` = a decision or fact only the team can supply. OpenCode must not fill these in.
 - This file is also the main source for Jonaki's knowledge base. Every sentence here is something Jonaki may say.
   Don't put anything here that isn't true.
+- Public pages carry no "we don't take money" lines (Saswata, Dec 2026). Jonaki still answers honestly if asked.
+- The home page (`src/content/pages/*/home.yaml`) only re-cuts sentences from "What we believe" and "The school".
 
 ---
 
@@ -23,7 +25,8 @@ Rules:
 | nav.place | Find a place | জায়গার খোঁজে |
 | toggle | বাংলা | English |
 | footer.email | Write to us: prathamaalo2026@gmail.com | চিঠি লিখুন: prathamaalo2026@gmail.com |
-| footer.status | We are a group of volunteers, not yet a registered organisation. We do not accept money. | আমরা কয়েকজন স্বেচ্ছাসেবী; এখনও কোনো নথিভুক্ত সংস্থা নই। আমরা কোনো টাকা নিই না। |
+| footer.status | We are a group of volunteers. | আমরা কয়েকজন স্বেচ্ছাসেবী। |
+| motion.pause / motion.play | Pause animation / Play animation | নড়াচড়া থামান / নড়াচড়া চালু করুন `TODO(team): check Bengali` |
 | footer.updated | Last updated {date} | শেষ বদল {date} |
 | jonaki.launcher | Ask Jonaki | জোনাকিকে জিজ্ঞেস করুন |
 
@@ -110,7 +113,6 @@ Closing line EN: *Be curious. Be kind. Take initiative. Share what you learn. Le
 BN: *কৌতূহলী থাকুন। সদয় থাকুন। নিজে এগিয়ে আসুন। যা শিখলেন, ভাগ করুন। যেমন পেয়েছিলেন, তার চেয়ে ভালো করে রেখে যান।*
 
 **What we will not do** (new — team to confirm) `TODO(team): confirm this list`
-- We won't take money until we are a registered organisation. / নথিভুক্ত সংস্থা না হওয়া পর্যন্ত আমরা টাকা নেব না।
 - We won't teach any religion as the truth. Our school will be secular and science-minded. / কোনো ধর্মকে একমাত্র সত্য
   হিসেবে শেখাব না। আমাদের স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।
 - We won't take children away from their roots. Children should be free to stay in their village or go to the city.
@@ -222,7 +224,7 @@ Phases (from Identity & Compass):
 Guiding line EN: *We are not trying to build something quickly. We are trying to build something that lasts.* /
 BN: *আমরা তাড়াতাড়ি কিছু বানাতে চাইছি না। এমন কিছু বানাতে চাইছি যা টিকে থাকবে।*
 
-DecisionList — **Decided:** our name; meeting every week; West Bengal as the region; no money before registration;
+DecisionList — **Decided:** our name; meeting every week; West Bengal as the region;
 NIOS as the likely certificate route `TODO(team)`. **Still deciding:** the place; the first pilot; trust or society;
 who the first children will be; age of entry.
 
@@ -252,7 +254,6 @@ week you can give, and what you'd like to do. It takes about five minutes. Someo
 `TODO(team): who replies, and within how long?` / BN: ফর্মে আপনার নাম, যোগাযোগ, শহর, কোন কোন ভাষা পড়তে-বলতে পারেন,
 সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন আর কী করতে চান — এসব জানতে চাওয়া হবে। মিনিট পাঁচেক লাগবে। দলের কেউ আপনাকে উত্তর দেবেন।
 
-Money note EN: We're not accepting money. When we're registered, this page will say so. / BN: আমরা এখন টাকা নিচ্ছি না।
 নথিভুক্ত হলে এই পাতাতেই জানাব।
 
 > Note for the team: the current form asks for an ID document upload. That's a lot to ask a first-time stranger;

@@ -1,29 +1,27 @@
-# Pratham Aalo Design System — "Primer & slate"
+# Pratham Aalo Design System — "First light"
 
-The site is a lesson sheet from a Bengali school primer (বর্ণপরিচয়) and an exercise book. The page is paper; the dark
-bands are the classroom blackboard. Every decision traces back to something the group believes. If a token or component
-can't name the principle it serves, it doesn't belong here.
+The home page is one day in rural Bengal: dawn over a river, a story told in the dark, a banyan that grows, hands at
+work, letters flown as kites, then dusk and fireflies. Inner pages open on the same dawn and end at the same dusk.
+Replaces "Primer & slate" (Dec 2026).
 
-Unslop UI build-mode decisions (stated, not defaulted):
-- **Reference:** a Bengali primer crossed with an exercise book. Web references for page rhythm: Minimal Gallery, curated.design (ignore their motion).
-- **Colour:** objects from a school bag and classroom (below). Not cream, not sage, not purple.
+- **Reference:** flat screen-print posters: concentric dawn rings, hard edges, few inks. No gradients, no glows.
 - **Type:** Noto Serif Bengali (display) + Anek Bangla (text). Both cover Bengali and Latin.
-- **Layout intent:** structure follows the three jobs (philosophy, recruit, find a place), not a hero plus three cards.
+- **Shape:** curves and open space, not boxes. Sections meet at a hill line. Text is never put in a bordered card.
 
 ## 1. Principles → design rules
 
 | Principle (team's words) | Rule |
 |---|---|
 | Nobody should feel invisible | Body ≥ 18px EN / 19px BN · contrast ≥ 7:1 · ≤ 300 KB first load · works with JS off (except Jonaki) · Bengali has the same size and care |
-| Rooted in the realities of Bengal | The first objects a Bengali child learns from: primer, exercise book, blackboard. The first letter of আলো (আ) is the main graphic |
-| Learning by doing | Ruled lines, a red margin line, numbered lessons: pages that look worked, not templated |
-| Progress over perfection | Phases are numbered lessons with a red "we are here" tick; `<OpenQuestion>` blocks; footer "last updated" |
+| Rooted in the realities of Bengal | River, paddy, palms, banyan, kantha stitch, loom, kites, fireflies |
+| Learning by doing | The wheel turns, the loom weaves, the stitch sews itself as you scroll |
+| Progress over perfection | The road shows "we are here"; `<OpenQuestion>` blocks; footer "last updated" |
 | Openness and transparency | `<DecisionList>` (decided / still deciding); no hidden pricing, no vague "coming soon" |
 | Curiosity over certainty | Jonaki; headings phrased as questions where natural |
 | People before positions | `<PersonRow>`: name, city, what they do. No titles, alphabetical |
 | Collaboration over competition | No counters, no logo walls |
 | Space to fail and grow | Friendly 404 and error states; Jonaki says "I don't know" plainly |
-| Calm | Nothing moves. Hover states are colour changes. |
+| Calm | Motion lives only in the illustrated scenes (see §5), can be paused, and is off under reduced motion |
 
 ## 2. Colour
 
@@ -40,6 +38,11 @@ Unslop UI build-mode decisions (stated, not defaulted):
 | `--board` | `#1D2326` | blackboard | dark bands, footer | 14.1:1 with `--chalk` |
 | `--chalk` / `--chalk-soft` | `#F3F1EA` / `#B9C0C4` | chalk | text on the board | 14.1:1 / 8.6:1 |
 | `--chalk-yellow` | `#F2D45C` | yellow chalk | highlight on the board, focus ring fill. **Never on white** | 10.9:1 on board |
+| `--night` / `--night-2` / `--night-3` | `#10262e` / `#183943` / `#27525c` | sky before dawn | hero, page heads, dusk | text in `--on-night` |
+| `--dawn-clay` / `--dawn-apricot` / `--dawn-gold` / `--sun` | `#cf7a5a` / `#eca45c` / `#f6c650` / `#d8351f` | sunrise rings | illustration; gold may carry text on dark | — |
+| `--earth` / `--trees` / `--paddy` / `--paddy-light` / `--clay` | `#0c1d1c` / `#1f463d` / `#3f7a4a` / `#8fb555` / `#b4552f` | ground, leaves, pots | illustration; `--earth` is the footer | — |
+| `--morning` | `#dcebee` | open sky | kite band only | — |
+| `--on-night` / `--on-night-soft` / `--unlit` | `#f4efe2` / `#b7c9cb` / `#7f9896` | light on dark | text on night and earth; `--unlit` is words not yet lit | ≥ 4.5:1 |
 | `--tick-green` | `#265C35` | teacher's tick | "decided" status | 7.9:1 |
 
 Red is the only action colour. Focus ring: 3px `--chalk-yellow` outline + 2px `--graphite` inner ring. No dark mode in v1.
@@ -54,37 +57,33 @@ components not yet rebuilt; remove them as each is rebuilt.
 | Text, UI | **Anek Bangla** 400 + 600 | `public/fonts/anek-bangla-{bengali,latin}-{400,600}.woff2` |
 
 Built by `scripts/build-fonts.py` (Bengali files keep only the Indic shaping features; Latin and Bengali are separate
-`unicode-range` files). Scale tokens `--step-5` … `--step--1` (+ `--step-6` reserved for the giant letter). Bengali:
+`unicode-range` files). Scale tokens `--step-5` … `--step--1` (+ `--step-6` big statements and page titles, `--step-7` home wordmark). Bengali:
 body 19px+, line-height 1.75, measure 52ch, never italic, never letter-spaced.
 
-## 4. Space, shape, texture
+## 4. Space and shape
 
-- Spacing `--space-1` … `--space-10`. Radius: `0` default, `2px` inputs and buttons, `50%` lamp and dots only. No pills.
-- Rules: 1px `--rule` between lessons; 2px `--graphite` above the three ways in; dashed `--chalk-soft` between notes on the board.
-- No shadows, no gradients (the `.ruled` utility uses hard-stop lines, marked `unslop-ignore`).
-- `.sheet-line`: a 2px `--red-line` margin line inside a `.container`; lesson numerals sit in the margin at ≥ 56rem.
+- Spacing `--space-1` … `--space-10`. Buttons and chips have rounded ends; nothing else needs a container.
+- Bands meet at a curved hill edge, never a straight border. No shadows, no gradients.
 
-## 5. Motifs
+## 5. Motion
 
-1. **Brand mark** — ruled page, red margin line, yellow sun on the lower rule. Header, footer, favicon, touch icon.
-2. **The primer letter (আ)** — huge, on a blue rule. Home hero only.
-3. **Ruled paper** and **margin line** — textures.
-4. **Blackboard band** — field notes and footer only.
-5. **Lamp (প্রদীপ)** — Jonaki's avatar and the 404.
+- CSS only. Load (sun rises), ambient loops (river, palms, wheel, loom, kites, fireflies) and scroll-driven
+  (`animation-timeline: view()`, inside `@supports`). `src/scripts/pa-motion.ts` only pauses and rests scenes.
+- Movement must mean something: light reaching words, a tree growing, a stitch being sewn. No fade-up on ordinary
+  content, no parallax for its own sake, no scroll-jacking.
+- Every scene is complete with motion off, without scroll-timeline support, and without JavaScript.
+- Every illustrated section carries `data-scene`; a pause button sits in the hero and the footer (WCAG 2.2.2).
 
 ## 6. Components
 
-Rebuilt for this direction (`src/components/primer/`): `PrimerHero`, `Lessons`, `HandsStairs`, `ThreeWays`, `BoardNotes`,
-plus `SiteHeader`, `SiteFooter`, `BrandMark`, buttons (`.btn`). Still on the previous design and restyled only through
-token aliases (rebuild at rollout): `SectionRenderer` and its children (`RoadPhases`, `DecisionList`, `OpenQuestion`,
-`ModelCard`, `PersonRow`, `FormHandoff`, `PrincipleList`, `Door`), `JonakiInvite`, `Jonaki`.
-
-`/system` shows each with principle, do/don't, EN and BN.
+Scenes in `src/components/dawn/`: `DawnHero`, `FirstLight`, `DreamTree`, `LearningPath`, `Kites`, `Dusk` (home, and the
+foot of inner pages), `PageSky` (inner page heads), `Fireflies`, `MotionToggle`, `scene.ts` (seeded drawing helpers).
+Brand mark: dawn rings in a circle. Lamp (প্রদীপ): Jonaki and the 404. `/system` shows the content components.
 
 ## 7. Voice and tone
 
 Unchanged: plain, warm, first person plural, short sentences, say what we don't know, no charity gaze, Bengali in natural
-চলিত ভাষা. No new copy is written for the redesign; all words come from `src/content/pages/` and `src/i18n/ui.ts`.
+চলিত ভাষা. No new facts or claims are written for the redesign; all words come from `src/content/pages/` and `src/i18n/ui.ts`.
 
 ## 8. References
 

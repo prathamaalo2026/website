@@ -22,18 +22,19 @@ residential, mother-tongue school for marginalised children in rural West Bengal
 - Read each skill's licence and SKILL.md before installing. Do not run install scripts you have not read.
 
 ## Design guardrails (summary — full spec in docs/design-system.md)
-Direction: **"Primer & slate"**. A Bengali school primer and exercise book: white paper, blue ruling, a red margin line,
-graphite text, a blackboard for dark bands. The first letter of আলো (আ) is the main graphic.
+Direction: **"First light"**. One day in rural Bengal in flat poster shapes: dawn, a banyan, hands at work, kites, dusk.
+Curves and open space, not boxes. Do not use a giant আ as a graphic. Do not add "we don't take money" lines to pages.
 
 Banned unless a spec says otherwise:
 - Cream/beige page backgrounds. The page is **white** (#FFFFFF). Tints are bands, never the page.
 - Indigo/violet as the button colour; purple→blue gradients; gradient text; glow shadows.
 - Terracotta near `#D97757`. Our red is the correction-pen red `#98241B`.
 - Inter or Geist as the only font. Fonts are Noto Serif Bengali + Anek Bangla only.
-- Centered hero + three identical cards + CTA. Uniform `rounded-2xl` everywhere. Pill buttons everywhere.
-- Fade-up on every section, scale-on-hover on every card, scroll-jacking, parallax. Nothing moves.
+- Centered hero + three identical cards + CTA. Uniform `rounded-2xl` everywhere.
+- Fade-up on every section, scale-on-hover on every card, scroll-jacking. Motion belongs to the illustrated scenes only,
+  follows docs/design-system.md §5, and must be pausable and off under reduced motion.
 - Emoji as icons. Stock photos. Fake stats/counters. Testimonials.
-- Yellow chalk on white. It appears on the blackboard only.
+- Yellow text on white. Gold carries text on dark only.
 - Copy clichés: "transform", "empower", "unlock", "journey" (as filler), "holistic", "nurture the leaders of
   tomorrow", "join the movement", rhetorical triplets.
 - Tailwind/shadcn. We use plain CSS.

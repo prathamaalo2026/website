@@ -25,6 +25,8 @@ interface Props {
   showBnSuggestion?: boolean;
   /** Internal style guide: skip hreflang alternates and sitemap metadata. */
   internal?: boolean;
+  /** The page opens on a dark sky: the header sits on it, in chalk. */
+  sky?: boolean;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   toggleLang,
   showBnSuggestion = false,
   internal = false,
+  sky = false,
 } = Astro.props;
 
 const t = ui[lang];
@@ -93,7 +96,13 @@ const ogImage = new URL(`/og/${lang === 'bn' ? 'bn' : 'en'}.png`, SITE.url).href
           <link rel="preload" href="/fonts/anek-bangla-bengali-400.woff2" as="font" type="font/woff2" crossorigin />
         </>
       ) : (
-        <link rel="preload" href="/fonts/anek-bangla-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+        <>
+          <link rel="preload" href="/fonts/anek-bangla-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href="/fonts/anek-bangla-latin-600.woff2" as="font" type="font/woff2" crossorigin />
+          {slug === 'home' && !internal && (
+            <link rel="preload" href="/fonts/noto-serif-bengali-bengali-700.woff2" as="font" type="font/woff2" crossorigin />
+          )}
+        </>
       )
     }
   </head>
@@ -106,6 +115,7 @@ const ogImage = new URL(`/og/${lang === 'bn' ? 'bn' : 'en'}.png`, SITE.url).href
       hideToggle={hideToggle}
       toggleHref={toggleHref}
       toggleLang={toggleLang}
+      sky={sky}
     />
 
     {

@@ -5,7 +5,7 @@
  * The lamp is the 404 illustration (docs/design-system.md §5.4).
  */
 import BaseLayout from './BaseLayout.astro';
-import AlpanaBorder from '../components/motifs/AlpanaBorder.astro';
+import PageSky from '../components/dawn/PageSky.astro';
 import Lamp from '../components/motifs/Lamp.astro';
 import ActionLink from '../components/ActionLink.astro';
 import { SITE } from '../config';
@@ -31,23 +31,21 @@ const pageTitle =
   pageTitle={pageTitle}
   description={primary.body}
   noindex
+  sky
   toggleHref={other === 'bn' ? '/bn/404' : '/404'}
   toggleLang={other}
 >
-  <AlpanaBorder />
-  <div class="container not-found">
+  <PageSky>
     <Lamp class="not-found__lamp" />
     <h1 class="not-found__title">{primary.heading}</h1>
     <p class="not-found__body">{primary.body}</p>
     <div class="not-found__actions">
       <ActionLink href={homeHref} lang={lang} arrow>{primary.home}</ActionLink>
-      <ActionLink href={`mailto:${SITE.email}?subject=${subject}`} variant="secondary" lang={lang}>
-        {primary.contact}
-      </ActionLink>
+      <a class="not-found__mail" href={`mailto:${SITE.email}?subject=${subject}`}>{primary.contact}</a>
     </div>
+  </PageSky>
 
-    <hr class="stitch-rule not-found__rule" />
-
+  <div class="container not-found">
     <div class="not-found__other" lang={other}>
       <p class="not-found__other-title" lang={other}>{secondary.heading}</p>
       <p class="not-found__other-body" lang={other}>{secondary.body}</p>
@@ -60,8 +58,7 @@ const pageTitle =
 
 <style>
   .not-found {
-    padding-block: var(--space-8) var(--space-9);
-    max-width: var(--content-max);
+    padding-block: var(--space-7) var(--space-8);
   }
 
   .not-found__lamp {
@@ -71,7 +68,8 @@ const pageTitle =
   }
 
   .not-found__title {
-    font-size: var(--step-4);
+    color: var(--on-night);
+    font-size: var(--step-6);
     line-height: var(--leading-heading);
   }
 
@@ -85,12 +83,16 @@ const pageTitle =
   .not-found__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
+    gap: var(--space-3) var(--space-5);
     margin-top: var(--space-6);
   }
 
-  .not-found__rule {
-    margin-block: var(--space-7);
+  .not-found__mail {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--button-min-h);
+    color: var(--on-night);
+    font-weight: var(--font-weight-semibold);
   }
 
   .not-found__other {
