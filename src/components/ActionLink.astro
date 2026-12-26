@@ -1,14 +1,14 @@
 ---
 /**
- * ActionLink — primary (red-oxide fill) or secondary (ink outline) button,
- * 48px min height, 4px radius (docs/design-system.md §6, §4).
+ * ActionLink: the only way a page asks you to go somewhere. `primary` (red fill, one per view),
+ * `secondary` (outline) or `text` (underlined, with an arrow). See docs/design-system.md §6.
  * External links open in a new tab and say so to screen readers.
  */
 import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'text';
   external?: boolean;
   lang: Lang;
   class?: string;
@@ -16,12 +16,12 @@ interface Props {
   arrow?: boolean;
 }
 
-const { href, variant = 'primary', external = false, lang, class: className, arrow = false } = Astro.props;
+const { href, variant = 'primary', external = false, lang, class: className, arrow = variant === 'text' } = Astro.props;
 const t = ui[lang];
 ---
 
 <a
-  class:list={['btn', variant === 'primary' && 'btn--primary', className]}
+  class:list={[variant === 'text' ? 'text-link' : 'btn', variant === 'primary' && 'btn--primary', className]}
   href={href}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}

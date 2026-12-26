@@ -6,21 +6,21 @@ sections:
   - id: who-is-it-for
     kind: prose
     heading: Who is it for?
-    body: "Children from the most marginalised communities of rural West Bengal — families for whom school has been far away, unaffordable, or in a language that isn't theirs. We will start where the need is greatest."
+    body: "Children from the most marginalised communities of rural West Bengal: families for whom school has been far away, unaffordable, or in a language that isn't theirs. We will start where the need is greatest."
   - id: living-and-learning-together
     kind: prose
     heading: Living and learning together
-    body: "A residential school, because a child needs steady time, food, and a calm place to grow — and because, as at some of the schools that inspire us, children can run much of the place themselves: cooking, keeping accounts, looking after the garden and the buildings, taking turns."
+    body: "The school will be residential, because a child needs steady time, food, and a calm place to grow. As at some of the schools that inspire us, children can run much of the place themselves, taking turns at cooking, keeping accounts, and looking after the garden and the buildings."
   - id: hands-first
     kind: hands
     heading: Hands first, then skills, then earning
     items:
-      - lead: "Hands first."
-        text: "Younger children learn by making — cooking, building, clay, simple science — before heavy reading and writing."
-      - lead: "Then skills, with equal dignity."
+      - lead: "Hands first"
+        text: "Younger children learn by making things before they do heavy reading and writing: cooking, building, clay, simple science."
+      - lead: "Then skills, with equal dignity"
         text: "A practical path is not a lesser path. Children move between more academic and more hands-on work by interest and pace, not by a fixed age."
-      - lead: "Then earning while learning."
-        text: "Older students practise real crafts and trades and can earn from them."
+      - lead: "Then earning while learning"
+        text: "Older students practise real crafts and trades, and can earn from them."
   - id: own-language
     kind: prose
     heading: In their own language
@@ -28,11 +28,11 @@ sections:
   - id: rooted-in-local-life
     kind: prose
     heading: Rooted in local life
-    body: "Local crafts, songs and stories belong in the timetable — not as decoration but as knowledge. Science, magic tricks explained by science, films, and theatre too."
+    body: "Local crafts, songs and stories belong in the timetable as knowledge, not decoration. So do science, magic tricks explained by science, films and theatre."
   - id: certificate
     kind: prose
     heading: A recognised certificate
-    body: "We plan to use NIOS (the National Institute of Open Schooling), so students earn a nationally recognised certificate without forcing our way of teaching into a conventional board's mould."
+    body: "We plan to use NIOS (the National Institute of Open Schooling). Students would earn a nationally recognised certificate, and we would not have to force our way of teaching into a conventional board's mould."
     marginalia: "NIOS lets students appear for recognised Class 10 and 12 exams while learning at their own pace."
   - id: what-we-dont-know-yet
     kind: openQuestions
@@ -40,5 +40,5 @@ sections:
     items:
       - "Where the school will be."
       - "At what age children will join."
-      - "How it will be funded and registered (trust or society)."
-      - "How we will start small — perhaps with evening classes run by local young people before any building exists."
+      - "How it will be funded, and whether we register as a trust or a society."
+      - "How we will start small. Perhaps with evening classes run by local young people, before any building exists."

@@ -1,9 +1,7 @@
 /*
- * Pratham Aalo — design tokens
- * Direction: "Primer & slate" (docs/design-system.md).
- * The page is a lesson sheet from a Bengali school primer / exercise book.
- * Dark bands are the blackboard. Every colour, size, border and rule used
- * anywhere else comes from this file.
+ * Pratham Aalo design tokens. Direction: "First light" (docs/design-system.md).
+ * Every colour, type size, space, radius and control size on the site is set here.
+ * Components never carry their own values for these.
  */
 
 :root {
@@ -42,42 +40,12 @@
   --clay: #b4552f;             /* fired clay                  · pots              */
   --on-night: #f4efe2;         /* unslop-ignore: warm light on night sky, never a page background */
   --on-night-soft: #b7c9cb;
-  --unlit: #7f9896;            /* words before the light reaches them (≥ 4.5:1 on --earth) */
 
   /* Text/icon pairs on filled surfaces (contrast-checked in /system) */
   --on-red: #ffffff;
   --on-board: var(--chalk);
-  --on-board-soft: var(--chalk-soft);
-  --on-chalk-yellow: #202226;
-  --on-tint: #202226;
 
   /* Translucent graphite for hand-drawn strokes */
-  --graphite-stroke-soft: color-mix(in srgb, var(--graphite) 22%, transparent);
-  --graphite-stroke-faint: color-mix(in srgb, var(--graphite) 10%, transparent);
-
-  /* ---- Compatibility aliases for components not yet rebuilt (retired at rollout) ---- */
-  --ink: var(--graphite);
-  --ink-soft: var(--graphite-soft);
-  --alpana: var(--paper);
-  --red-oxide: var(--red);
-  --red-oxide-deep: var(--red-deep);
-  --neel: var(--board);
-  --haldi: var(--chalk-yellow);
-  --haldi-deep: var(--red);
-  --mati: var(--tint);
-  --moss: var(--tick-green);
-  --dawn-1: var(--rule-soft);
-  --dawn-2: var(--chalk-yellow);
-  --line: var(--rule-soft);
-  --on-red-oxide: var(--on-red);
-  --on-neel: var(--on-board);
-  --on-haldi: var(--on-chalk-yellow);
-  --on-dawn-1: var(--graphite);
-  --on-mati: var(--on-tint);
-  --link-on-neel: var(--chalk);
-  --ink-stroke-soft: var(--graphite-stroke-soft);
-  --ink-stroke-faint: var(--graphite-stroke-faint);
-  --alpana-stroke-soft: color-mix(in srgb, var(--chalk) 60%, transparent);
 
   /* ------------------------------------------------------------------
    * Type families — one serif display + one text face, both with Bengali + Latin
@@ -91,29 +59,25 @@
   --tracking-wordmark: 0.02em;
   --tracking-label: 0.04em;
 
-  /* Type scale — English base, Bengali +6 % on display sizes */
-  --step-7: clamp(3.9rem, 11.5vw, 9.5rem); /* home wordmark over the dawn */
-  --step-6: clamp(2.3rem, 5.6vw, 4.6rem);  /* the big statements */
-  --step-5: clamp(2.9rem, 8vw, 5.6rem);    /* home wordmark */
-  --step-4: clamp(2.1rem, 4.4vw, 3.2rem);  /* page titles */
-  --step-3: clamp(1.75rem, 2.6vw, 2.2rem); /* section heads */
-  --step-2: 1.35rem;                       /* sub heads, lead paragraph */
-  --step-1: 1.125rem;                      /* body (18px) */
-  --step-0: 1rem;                          /* UI, captions */
-  --step--1: 0.875rem;                     /* small labels, marginal notes */
+  /* Type scale: one job per step (docs/design-system.md §3). Nothing on the site is set smaller than --step--1. */
+  --step-7: clamp(3.9rem, 11.5vw, 9.5rem);   /* wordmark over the dawn, home only */
+  --step-6: clamp(2.35rem, 4.8vw, 4rem);     /* display: page titles, home headlines */
+  --step-5: clamp(1.85rem, 3.1vw, 2.65rem);  /* statement: scene headings, closing invitations */
+  --step-4: clamp(1.65rem, 2.5vw, 2.15rem);  /* section headings */
+  --step-3: clamp(1.4rem, 1.9vw, 1.6rem);   /* item headings: a role, a person, a school */
+  --step-2: clamp(1.3rem, 1.75vw, 1.45rem);  /* lead paragraphs */
+  --step-1: 1.1875rem;                       /* body, 19px */
+  --step-0: 1.0625rem;                       /* interface: navigation, buttons, forms */
+  --step--1: 0.9375rem;                      /* labels and side notes */
 
   --leading-heading: 1.2;
   --leading-body: 1.6;
   --leading-tight: 1.1;
   --measure: 62ch;
-  --measure-bn: 52ch;
   --underline-offset: 0.18em;
   --underline-thickness: 0.08em;
   --underline-thickness-hover: 0.14em;
 
-  /* Ruled-paper rhythm: one ruling interval, used for vertical spacing and lines */
-  --ruling: 2.25rem;
-  --margin-line-width: 2px;
 
   /* ------------------------------------------------------------------
    * Space — rem scale (§4)
@@ -130,11 +94,10 @@
   --space-10: 8rem;
 
   /* ------------------------------------------------------------------
-   * Shape — printed paper has square corners
+   * Shape — open by default; only controls and one panel are rounded
    * ------------------------------------------------------------------ */
-  --radius-0: 0;
   --radius-1: 8px;           /* buttons, inputs, small controls */
-  --radius-2: 14px;          /* panels, cards, the chat window */
+  --radius-panel: 28px;      /* the form panel and the chat window */
   --radius-pill: 999px;      /* the language switch and chat chips only */
   --radius-round: 50%;       /* the lamp, the chat launcher, dots */
 
@@ -142,10 +105,6 @@
   --border-ink: 1.5px;
   --border-rule: var(--border-hairline) solid var(--rule-soft);
   --border-stitch: var(--border-hairline) dashed var(--rule);
-  --border-accent: 3px solid var(--red);
-  --border-accent-haldi: 3px solid var(--red);
-  --border-accent-width: 3px;
-  --shadow: none;            /* depth comes from rules, bands and borders */
   --shadow-float: 0 1px 2px rgb(32 34 38 / 0.12), 0 10px 28px rgb(32 34 38 / 0.16); /* floating chat only */
   --shadow-focus: inset 0 0 0 var(--focus-inner-width) var(--graphite);
   --shadow-focus-on-dark: inset 0 0 0 var(--focus-inner-width) var(--board);
@@ -158,95 +117,49 @@
   --focus-offset: 2px;
 
   /* ------------------------------------------------------------------
-   * Layout — 12 columns, content in cols 2–8, marginalia in 9–11 (§4)
+   * Layout: 12 columns. Headings take 1–4, content 5–12 (§4)
    * ------------------------------------------------------------------ */
   --page-max: 78rem;
   --gutter: var(--space-5);
   --gutter-lg: var(--space-7);
-  --grid-cols: 12;
-  --grid-gap: var(--space-5);
-  --col-main: 1 / span 8;
-  --col-title: 1 / span 9;
-  --col-margin: 9 / span 4;
-  --col-full: 1 / -1;
-  --section-gap: clamp(3.5rem, 6.5vw, 5.5rem);
-  --section-gap-small: clamp(2.75rem, 5vw, 4.25rem);
-  --stack-xs: var(--space-1);
-  --stack-sm: var(--space-2);
-  --stack-md: var(--space-4);
-  --stack-lg: var(--space-6);
-  --stack-xl: var(--space-8);
+  --section-gap: clamp(3.5rem, 7vw, 6.5rem);       /* above and below every section */
+  --hill-h: clamp(2.5rem, 7.5vw, 7.5rem);           /* the hill line where two bands meet */
 
   /* Interactive targets — WCAG 2.2 AA, touch ≥ 44px */
   --touch-min: 44px;
   --button-min-h: 46px;
   --input-min-h: 50px;
   --header-bar-min-h: 4.25rem;
-  --content-max: 46rem;
 
   /* Header / footer */
   --header-z: 20;
   --footer-pad-block: var(--space-8);
-  --footer-rule-height: 18px;
   --wordmark-bn-size: 1.65rem;
   --wordmark-sub-size: var(--step--1);
   --nav-gap: var(--space-5);
-  --lang-toggle-pad-x: var(--space-3);
-  --lang-toggle-pad-y: var(--space-2);
 
   /* Motifs */
-  --sunrise-width: 26rem;
-  --sunrise-rise: 24px;
-  --sunrise-duration: 1.2s;
-  --alpana-height: 26px;
   --brand-mark-size: 2.35rem;
   --lamp-size: 2.25rem;
-  --lamp-size-sm: 1.75rem;
   --lamp-size-lg: 8rem;
-  --path-dot-size: 14px;
-  --door-icon-size: 3.25rem;
-  --door-go-size: 1.5rem;
 
-  /* Motion — calm, editorial craft transitions (disabled under reduced-motion) */
+  /* Motion for controls. Scenes carry their own (docs/design-system.md §5) */
   --ease-calm: cubic-bezier(0.22, 0.8, 0.3, 1);
   --motion-fast: 180ms;
-  --motion-medium: 260ms;
-  --motion-slow: 900ms;
-  --motion-path-flow: 9s;
-  --band-pad: clamp(3.25rem, 6vw, 5rem);
-  --step-panel-pad: var(--space-5);
   --progress-height: 2px;
   --arrow-glide: 4px;
-  --horizon-stroke-len: 430;
-  --path-flow-step: 10.1;
 
   /* Cards / blocks */
-  --card-pad: var(--space-5);
-  --card-pad-lg: var(--space-6);
   --principle-num-width: 3.25rem;
-  --phase-gap: var(--space-5);
-  --phase-rail-width: 3rem;
-  --phase-num-size: 2.5rem;
-  --phase-dots-min-h: 3.5rem;
-  --phase-track-h: 20px;
-  --decision-mark-size: 1.75rem;
-  --person-row-pad: var(--space-4);
-  --open-question-pad: var(--space-5);
-  --model-borrow-cols: 2;
-  --callout-pad: var(--space-5);
-  --form-pad: var(--space-5);
 
   /* Jonaki widget */
   --jonaki-z: 60;
-  --jonaki-overlay-z: 70;
-  --jonaki-launch-h: 48px;
-  --jonaki-launch-shadow: none;
   --jonaki-launch-offset: var(--space-5);
   --jonaki-panel-width: 26rem;
   --jonaki-panel-height: min(42rem, calc(100dvh - var(--space-10)));
   --jonaki-panel-pad: var(--space-4);
   --jonaki-gap: var(--space-3);
-  --jonaki-radius: 28px;         /* the chat window */
+  --jonaki-radius: var(--radius-panel);         /* the chat window */
   --jonaki-bubble: 22px;         /* chat bubbles, chips and the question field */
   --jonaki-msg-max: 92%;
   --jonaki-flame-duration: 0.9s;
@@ -259,18 +172,18 @@
  * Bengali — never second-class: same layout, same or larger size
  * ------------------------------------------------------------------ */
 :lang(bn) {
-  --step-5: clamp(3.1rem, 8.5vw, 5.9rem);
-  --step-4: clamp(2.25rem, 4.7vw, 3.4rem);
-  --step-3: clamp(1.8rem, 2.7vw, 2.25rem);
-  --step-2: 1.45rem;
-  --step-1: 1.2rem;
-  --step-0: 1.05rem;
-  --step--1: 0.92rem;
+  --step-6: clamp(2.35rem, 4.7vw, 3.9rem);
+  --step-5: clamp(1.9rem, 3.1vw, 2.7rem);
+  --step-4: clamp(1.7rem, 2.6vw, 2.25rem);
+  --step-3: clamp(1.45rem, 1.95vw, 1.7rem);
+  --step-2: clamp(1.35rem, 1.8vw, 1.5rem);
+  --step-1: 1.25rem;
+  --step-0: 1.1rem;
+  --step--1: 1rem;
   --leading-heading: 1.35;
   --leading-body: 1.75;
   --leading-tight: 1.25;
   --measure: 52ch;
-  --ruling: 2.5rem;
   font-feature-settings: normal;
   letter-spacing: normal;
 }
@@ -280,15 +193,8 @@
  * ------------------------------------------------------------------ */
 @media (max-width: 56rem) {
   :root {
-    --col-main: 1 / -1;
-    --col-title: 1 / -1;
-    --col-margin: 1 / -1;
-    --grid-gap: var(--space-4);
-    --section-gap: var(--space-8);
     --wordmark-bn-size: 1.45rem;
-    --sunrise-width: 100%;
     --jonaki-panel-width: 100%;
-    --phase-gap: var(--space-4);
   }
 }
 
@@ -301,8 +207,5 @@
 @media (max-width: 30rem) {
   :root {
     --gutter: var(--space-4);
-    --card-pad: var(--space-4);
-    --card-pad-lg: var(--space-5);
-    --open-question-pad: var(--space-4);
   }
 }

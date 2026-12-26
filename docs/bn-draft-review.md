@@ -40,6 +40,19 @@ These move furthest from the literal English.
 | community (one of the five branches) | মানুষ | সমাজ |
 | This lamp is not on that path. | এ পথে আলো জ্বলেনি। | এই প্রদীপ এই পথে নেই। |
 
+New with the shorter home page (all in `home.yaml` unless noted):
+
+| English | Bengali |
+|---|---|
+| Where we are today | এখন আমরা কোথায় |
+| It does not exist yet. We are working towards a residential school for the children who need one most… | স্কুলটা এখনও তৈরি হয়নি। আমরা চাই একটা আবাসিক স্কুল, তাদের জন্য যাদের দরকার সবচেয়ে বেশি… |
+| How the school would work / See the whole road | স্কুলটা কেমন হবে / পুরো পথটা দেখুন |
+| More about us | আমাদের আরও কথা |
+| Read this next (`ui.ts`) | এর পরে পড়ুন |
+| The school / The group / Take part (footer, `ui.ts`) | স্কুলের কথা / আমাদের কথা / পাশে থাকুন |
+| Tell us about yourself / about the place (`join`, `find-a-place`) | নিজের কথা লিখুন / জায়গাটার কথা লিখুন |
+| Privacy headings (`privacy`) | কুকি আর নজরদারি / ফর্মে যা লেখেন / জোনাকিকে যা জিজ্ঞেস করেন |
+
 Also check the transliterated names (স্রোতোস্বিনী, লাসুন্দ্রা, বল্লিপুরম, চেঙ্গলপাট্টু, ফে).
 
 ## Not changed

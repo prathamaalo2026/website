@@ -1,7 +1,8 @@
 # Pratham Aalo Design System — "First light"
 
-The home page is one day in rural Bengal: dawn over a river, a story told in the dark, a banyan that grows, hands at
-work, letters flown as kites, then dusk and fireflies. Inner pages open on the same dawn and end at the same dusk.
+The home page is one short day in rural Bengal: dawn over a river, a banyan, children running their school, the road,
+then dusk. It says each thing once, briefly, and links to the page that says it in full. Inner pages open on the same
+dawn (the sun stands higher from page to page) and end at the same dusk.
 Replaces "Primer & slate" (Dec 2026).
 
 - **Reference:** flat screen-print posters: concentric dawn rings, hard edges, few inks. No gradients, no glows.
@@ -12,11 +13,11 @@ Replaces "Primer & slate" (Dec 2026).
 
 | Principle (team's words) | Rule |
 |---|---|
-| Nobody should feel invisible | Body ≥ 18px EN / 19px BN · contrast ≥ 7:1 · ≤ 300 KB first load · works with JS off (except Jonaki) · Bengali has the same size and care |
+| Nobody should feel invisible | Body 19px EN / 20px BN · contrast ≥ 7:1 · ≤ 300 KB first load · works with JS off (except Jonaki) · Bengali has the same size and care |
 | Rooted in the realities of Bengal | River, paddy, palms, banyan, kantha stitch, loom, kites, fireflies |
 | Learning by doing | The wheel turns, the loom weaves, the stitch sews itself as you scroll |
 | Progress over perfection | The road shows "we are here"; `<OpenQuestion>` blocks; footer "last updated" |
-| Openness and transparency | `<DecisionList>` (decided / still deciding); no hidden pricing, no vague "coming soon" |
+| Openness and transparency | `<RoadNow>` lists decided beside still deciding; no hidden pricing, no vague "coming soon" |
 | Curiosity over certainty | Jonaki; headings phrased as questions where natural |
 | People before positions | `<PersonRow>`: name, city, what they do. No titles, alphabetical |
 | Collaboration over competition | No counters, no logo walls |
@@ -46,8 +47,7 @@ Replaces "Primer & slate" (Dec 2026).
 | `--tick-green` | `#265C35` | teacher's tick | "decided" status | 7.9:1 |
 
 Red is the only action colour. Focus ring: 3px `--chalk-yellow` outline + 2px `--graphite` inner ring. No dark mode in v1.
-Old token names (`--ink`, `--red-oxide`, `--neel`, `--haldi`, `--mati`, …) remain as aliases in `tokens.css` for
-components not yet rebuilt; remove them as each is rebuilt.
+Every colour has one name. The old aliases (`--ink`, `--neel`, `--haldi`, …) are gone; do not bring them back.
 
 ## 3. Typography
 
@@ -57,13 +57,32 @@ components not yet rebuilt; remove them as each is rebuilt.
 | Text, UI | **Anek Bangla** 400 + 600 | `public/fonts/anek-bangla-{bengali,latin}-{400,600}.woff2` |
 
 Built by `scripts/build-fonts.py` (Bengali files keep only the Indic shaping features; Latin and Bengali are separate
-`unicode-range` files). Scale tokens `--step-5` … `--step--1` (+ `--step-6` big statements and page titles, `--step-7` home wordmark). Bengali:
-body 19px+, line-height 1.75, measure 52ch, never italic, never letter-spaced.
+`unicode-range` files). Bengali: line-height 1.75, measure 52ch, never italic, never letter-spaced.
 
-## 4. Space and shape
+One job per step. Components use these and nothing else (tree labels are the one exception, sized to the drawing).
 
-- Spacing `--space-1` … `--space-10`. Buttons and chips have rounded ends; nothing else needs a container.
-- Bands meet at a curved hill edge, never a straight border. No shadows, no gradients.
+| Step | Job | EN size |
+|---|---|---|
+| `--step-7` | wordmark over the dawn, home only | 62–152px |
+| `--step-6` | display: page titles, home headlines | 38–64px |
+| `--step-5` | statement: scene headings, closing invitations | 30–42px |
+| `--step-4` | section headings | 26–34px |
+| `--step-3` | item headings: a role, a person, a school | 22–26px |
+| `--step-2` | lead paragraphs | 21–23px |
+| `--step-1` | body | 19px (BN 20px) |
+| `--step-0` | interface: navigation, buttons, forms, side notes | 17px |
+| `--step--1` | labels; the smallest size on the site | 15px (BN 16px) |
+
+## 4. Layout, space and shape
+
+- **One layout.** `<Split>`: heading in columns 1–4, words in 5–12, on every page. Below 64rem it stacks. Exceptions: a
+  form sits beside its words half and half; illustrated scenes use the full width.
+- **One rhythm.** `--section-gap` above and below every section; two plain sections in a row share one gap.
+- **Lists are ruled, not boxed.** `.ruled` puts a hairline between items. No cards.
+- **Three grounds.** White, `--tint` (`.band`, at most one per page), and the scenes. Scenes meet the page at a hill line
+  (`--hill-h`), never a straight border.
+- **Radius.** `--radius-1` on fields, `--radius-panel` on the form panel and chat window, pills on buttons and chips.
+- **Breakpoints.** 40rem (two columns of short items), 64rem (the Split). Scenes also adjust at 56rem and 30rem.
 
 ## 5. Motion
 
@@ -76,9 +95,17 @@ body 19px+, line-height 1.75, measure 52ch, never italic, never letter-spaced.
 
 ## 6. Components
 
-Scenes in `src/components/dawn/`: `DawnHero`, `FirstLight`, `DreamTree`, `LearningPath`, `Courtyard` (children running the
-place), `Kites`, `Teachers` (schools we learn from), `RoadNow` (phases and decisions), `HelpNow` (roles), `Dusk` (home, and the
-foot of inner pages), `PageSky` (inner page heads), `Fireflies`, `MotionToggle`, `scene.ts` (seeded drawing helpers).
+**Ways on.** `ActionLink` is the only call to action: `primary` (one per view), `secondary`, `text` (underlined, arrow).
+Every page ends in `Dusk` with at most two ways on, chosen in `src/lib/ways.ts`: the page to read next, and how to help.
+Pages with a form end at the footer. The footer lists every page once in three groups (`FOOTER_GROUPS`).
+
+**Content.** `Split`, `Prose`, `Marginalia`, `PrincipleList`, `OpenQuestion`, `ModelCard`, `PersonRow`, `FormHandoff`,
+drawn from the YAML by `SectionRenderer`.
+
+**Scenes** in `src/components/dawn/`: `DawnHero`, `DreamTree` (home, What we believe), `Courtyard` (home, The school),
+`LearningPath` and `Kites` (The school), `RoadNow` (short on home, full on The road ahead), `Dusk`, `PageSky`, `Fireflies`,
+`MotionToggle`, `scene.ts` (seeded drawing helpers).
+
 Brand mark: dawn rings in a circle. Lamp (প্রদীপ): Jonaki and the 404. `/system` shows the content components.
 
 ## 7. Voice and tone

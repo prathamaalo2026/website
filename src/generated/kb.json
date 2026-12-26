@@ -1,13 +1,13 @@
 {
-  "builtAt": "2026-12-26T09:59:47.561Z",
-  "hash": "0618aa9cde72309ff93b3d45d49611fbd5c2d6c676be0c989288a0c4db793b26",
+  "builtAt": "2026-12-26T10:21:29.596Z",
+  "hash": "bf36ceb6d1515858ab352843b5c2829fabe74e2dbaead36a59ef008b4b8f22df",
   "chunks": [
     {
       "id": "contact/main",
       "lang": "bn",
-      "title": "যোগাযোগ",
+      "title": "আমাদের লিখুন",
       "url": "/bn/contact#main",
-      "text": "আমাদের সঙ্গে কথা বলার সবচেয়ে সহজ উপায় ইমেল: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com)। নিজেদের কাজের ফাঁকে উত্তর দিই, তাই কয়েক দিন লাগতে পারে।"
+      "text": "আমাদের লিখুন\nআমাদের সঙ্গে কথা বলার সবচেয়ে সহজ উপায় ইমেল: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com)। নিজেদের কাজের ফাঁকে উত্তর দিই, তাই কয়েক দিন লাগতে পারে।"
     },
     {
       "id": "faq/affiliated",
@@ -386,7 +386,7 @@
         "roles",
         "time"
       ],
-      "source": "যুক্ত হোন"
+      "source": "নিজের কথা লিখুন"
     },
     {
       "id": "faq/jonaki",
@@ -746,7 +746,7 @@
         "place-criteria",
         "privacy"
       ],
-      "source": "ফর্মে যা জানতে চাইব"
+      "source": "জায়গাটার কথা লিখুন"
     },
     {
       "id": "faq/privacy",
@@ -1239,9 +1239,9 @@
     {
       "id": "find-a-place/form",
       "lang": "bn",
-      "title": "ফর্মে যা জানতে চাইব",
+      "title": "জায়গাটার কথা লিখুন",
       "url": "/bn/find-a-place#form",
-      "text": "ফর্মে যা জানতে চাইব\nজেলা, ব্লক আর গ্রামের নাম, জায়গাটা কী, মালিক কে, তার সঙ্গে আপনার সম্পর্ক কী, আর আপনার সঙ্গে যোগাযোগ করব কীভাবে।"
+      "text": "জায়গাটার কথা লিখুন\nযেটুকু জানেন লিখুন: জায়গাটা কোথায়, কী, মালিক কে, আপনি কীভাবে চেনেন, আর আপনার সঙ্গে যোগাযোগ করব কীভাবে।"
     },
     {
       "id": "find-a-place/next",
@@ -1258,13 +1258,6 @@
       "text": "স্কুলের একটা ঠিকানা চাই। খুঁজছি পশ্চিমবঙ্গের গ্রামে: জমি হতে পারে, পুরনো বাড়ি হতে পারে, কিংবা কোনো চালু স্কুলের সঙ্গে ভাগ করে নেওয়া জায়গা।"
     },
     {
-      "id": "home/doors",
-      "lang": "bn",
-      "title": "শুরু করার তিনটি পথ",
-      "url": "/bn/#doors",
-      "text": "শুরু করার তিনটি পথ\nআমাদের ভাবনা\nআমাদের গল্প, আমাদের বিশ্বাস, আর যে স্কুলের স্বপ্ন দেখি।\nযুক্ত হোন\nপড়ানো, খোঁজখবর, লেখা, আঁকা বা কাগজপত্রের কাজ, যেটা পারেন। মাসে কয়েক ঘণ্টাই যথেষ্ট।\nজায়গার খোঁজ দিন\nপশ্চিমবঙ্গের গ্রামে জমি বা বাড়ি খুঁজছি। জানা থাকলে আমাদের বলুন।"
-    },
-    {
       "id": "home/overview",
       "lang": "bn",
       "title": "প্রথম আলো · Pratham Aalo",
@@ -1274,9 +1267,9 @@
     {
       "id": "join/form",
       "lang": "bn",
-      "title": "যুক্ত হোন",
+      "title": "নিজের কথা লিখুন",
       "url": "/bn/join#form",
-      "text": "ফর্মে জানতে চাইব আপনার নাম, যোগাযোগের উপায়, শহর, কোন কোন ভাষা পড়তে ও বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন, আর কী করতে চান। মিনিট পাঁচেক লাগবে। ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
+      "text": "নিজের কথা লিখুন\nমিনিট পাঁচেক লাগবে। ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
     },
     {
       "id": "join/overview",
@@ -1290,7 +1283,7 @@
       "lang": "bn",
       "title": "যুক্ত হোন",
       "url": "/bn/join#roles",
-      "text": "আইন আর রেজিস্ট্রেশনের কাজ\nপশ্চিমবঙ্গে ট্রাস্ট আর সোসাইটির নিয়মকানুন বোঝেন, এমন কাউকে দরকার।\nএখন সবচেয়ে জরুরি।\nশিক্ষক-শিক্ষিকা, শিক্ষা নিয়ে কাজ করেন যাঁরা\nক্লাসে পড়াতে গিয়ে সত্যিই কী কাজে দেয়, আমাদের বলুন।\nগ্রামবাংলায় চেনাজানা\nপরিবার, স্কুল আর সংগঠনের সঙ্গে আলাপ করিয়ে দিন।\nশেখার উপকরণ বানান যাঁরা\nযাঁরা আঁকেন, লেখেন, ছবি তৈরি করেন, বা ম্যাজিক দেখিয়ে বিজ্ঞান বোঝাতে পারেন।\nকলেজের ছাত্রছাত্রী\nছোট ছোট প্রকল্প, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতের ইন্টার্নশিপ হিসেবে ধরা হতে পারে।"
+      "text": "আইন আর রেজিস্ট্রেশনের কাজ\nপশ্চিমবঙ্গে ট্রাস্ট আর সোসাইটির নিয়মকানুন বোঝেন, এমন কাউকে দরকার।\nএখন সবচেয়ে জরুরি\nশিক্ষক-শিক্ষিকা, শিক্ষা নিয়ে কাজ করেন যাঁরা\nক্লাসে পড়াতে গিয়ে সত্যিই কী কাজে দেয়, আমাদের বলুন।\nগ্রামবাংলায় চেনাজানা\nপরিবার, স্কুল আর সংগঠনের সঙ্গে আলাপ করিয়ে দিন।\nশেখার উপকরণ বানান যাঁরা\nযাঁরা আঁকেন, লেখেন, ছবি তৈরি করেন, বা ম্যাজিক দেখিয়ে বিজ্ঞান বোঝাতে পারেন।\nকলেজের ছাত্রছাত্রী\nছোট ছোট প্রকল্প, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতের ইন্টার্নশিপ হিসেবে ধরা হতে পারে।"
     },
     {
       "id": "learning-from/barefoot-college",
@@ -1412,11 +1405,25 @@
       "text": "আমরা যা করব না\nকোনো ধর্মকেই একমাত্র সত্য বলে শেখাব না। আমাদের স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।\nশিশুদের শিকড় থেকে উপড়ে আনব না। বড় হয়ে গ্রামে থাকবে না শহরে যাবে, সেটা যেন তারা নিজেরাই ঠিক করতে পারে।\nপরিবারের লিখিত অনুমতি ছাড়া শিশুদের ছবি ছাপব না।"
     },
     {
-      "id": "privacy/main",
+      "id": "privacy/cookies",
       "lang": "bn",
-      "title": "গোপনীয়তা",
-      "url": "/bn/privacy#main",
-      "text": "এই ওয়েবসাইট কোনো কুকি রাখে না, আপনার ওপর নজরদারিও করে না। 'যুক্ত হোন' আর 'জায়গার খোঁজে' পাতার ফর্মে যা লেখেন, তা আমাদের দলের গুগল শিটে জমা হয়। দলের বাইরে কেউ তা দেখতে পায় না। জোনাকিকে কিছু জিজ্ঞেস করলে উত্তর তৈরির জন্য আপনার লেখাটা Groq নামের একটি সংস্থার কাছে যায়; এআই মডেলটা তারাই চালায়। আমরা সেই লেখা জমিয়ে রাখি না। দয়া করে জোনাকিকে কোনো ব্যক্তিগত তথ্য দেবেন না।"
+      "title": "কুকি আর নজরদারি",
+      "url": "/bn/privacy#cookies",
+      "text": "কুকি আর নজরদারি\nএই ওয়েবসাইট কোনো কুকি রাখে না, আপনার ওপর নজরদারিও করে না।"
+    },
+    {
+      "id": "privacy/forms",
+      "lang": "bn",
+      "title": "ফর্মে যা লেখেন",
+      "url": "/bn/privacy#forms",
+      "text": "ফর্মে যা লেখেন\n'যুক্ত হোন' আর 'জায়গার খোঁজে' পাতার ফর্মে যা লেখেন, তা আমাদের দলের গুগল শিটে জমা হয়। দলের বাইরে কেউ তা দেখতে পায় না।"
+    },
+    {
+      "id": "privacy/jonaki",
+      "lang": "bn",
+      "title": "জোনাকিকে যা জিজ্ঞেস করেন",
+      "url": "/bn/privacy#jonaki",
+      "text": "জোনাকিকে যা জিজ্ঞেস করেন\nজোনাকিকে কিছু জিজ্ঞেস করলে উত্তর তৈরির জন্য আপনার লেখাটা Groq নামের একটি সংস্থার কাছে যায়; এআই মডেলটা তারাই চালায়। আমরা সেই লেখা জমিয়ে রাখি না। দয়া করে জোনাকিকে কোনো ব্যক্তিগত তথ্য দেবেন না।"
     },
     {
       "id": "roadmap/decisions",
@@ -1444,7 +1451,7 @@
       "lang": "bn",
       "title": "আগে হাতের কাজ, তারপর দক্ষতা, তারপর রোজগার",
       "url": "/bn/the-school#hands-first",
-      "text": "আগে হাতের কাজ, তারপর দক্ষতা, তারপর রোজগার\nআগে হাতের কাজ।\nছোটরা শুরু করবে নিজের হাতে কিছু বানিয়ে: রান্না, এটা-ওটা গড়া, মাটির কাজ, সহজ বিজ্ঞান। বেশি করে পড়া-লেখা আসবে তার পরে।\nতারপর দক্ষতা, সমান সম্মানে।\nহাতের কাজ লেখাপড়ার চেয়ে ছোট নয়। কে কখন কোনটায় বেশি মন দেবে, তা ঠিক হবে তার আগ্রহ আর নিজের গতি দেখে, বয়স দেখে নয়।\nতারপর শিখতে শিখতে রোজগার।\nবড়রা সত্যিকারের কারিগরি আর নানা পেশার কাজ শিখবে, তা থেকে রোজগারও করতে পারবে।"
+      "text": "আগে হাতের কাজ, তারপর দক্ষতা, তারপর রোজগার\nআগে হাতের কাজ\nছোটরা শুরু করবে নিজের হাতে কিছু বানিয়ে: রান্না, এটা-ওটা গড়া, মাটির কাজ, সহজ বিজ্ঞান। বেশি করে পড়া-লেখা আসবে তার পরে।\nতারপর দক্ষতা, সমান সম্মানে\nহাতের কাজ লেখাপড়ার চেয়ে ছোট নয়। কে কখন কোনটায় বেশি মন দেবে, তা ঠিক হবে তার আগ্রহ আর নিজের গতি দেখে, বয়স দেখে নয়।\nতারপর শিখতে শিখতে রোজগার\nবড়রা সত্যিকারের কারিগরি আর নানা পেশার কাজ শিখবে, তা থেকে রোজগারও করতে পারবে।"
     },
     {
       "id": "the-school/living-and-learning-together",
@@ -1491,9 +1498,9 @@
     {
       "id": "contact/main",
       "lang": "en",
-      "title": "Contact",
+      "title": "Write to us",
       "url": "/contact#main",
-      "text": "Email is the best way to reach us: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com). We're volunteers, so a reply may take a few days."
+      "text": "Write to us\nEmail is the best way to reach us: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com). We're volunteers, so a reply may take a few days."
     },
     {
       "id": "faq/affiliated",
@@ -1664,7 +1671,7 @@
       "lang": "en",
       "title": "Can I donate?",
       "url": "/join",
-      "text": "Not yet. We don't accept money until we're a registered organisation. You can help with time instead — see Join us.",
+      "text": "Not yet. We don't accept money until we're a registered organisation. You can help with time instead. See Join us.",
       "ask": [
         "আমি কি টাকা দিয়ে সাহায্য করতে পারি?",
         "Do you take donations",
@@ -1714,7 +1721,7 @@
       "lang": "en",
       "title": "Can I enrol my child?",
       "url": "/contact",
-      "text": "Not yet — there's no school to enrol in. Please write to us so we can stay in touch.",
+      "text": "Not yet. There's no school to enrol in. Please write to us so we can stay in touch.",
       "ask": [
         "আমার সন্তানকে কি ভর্তি করাতে পারি?",
         "admission",
@@ -1872,7 +1879,7 @@
         "roles",
         "time"
       ],
-      "source": "Join us"
+      "source": "Tell us about yourself"
     },
     {
       "id": "faq/jonaki",
@@ -2232,7 +2239,7 @@
         "place-criteria",
         "privacy"
       ],
-      "source": "What the form asks"
+      "source": "Tell us about the place"
     },
     {
       "id": "faq/privacy",
@@ -2725,30 +2732,23 @@
     {
       "id": "find-a-place/form",
       "lang": "en",
-      "title": "What the form asks",
+      "title": "Tell us about the place",
       "url": "/find-a-place#form",
-      "text": "What the form asks\ndistrict/block/village, what the place is, who owns it, your relation to it, how to reach you."
+      "text": "Tell us about the place\nFill in what you know: where it is, what it is, who owns it, how you know it, and how to reach you."
     },
     {
       "id": "find-a-place/next",
       "lang": "en",
       "title": "What happens next",
       "url": "/find-a-place#next",
-      "text": "What happens next\nWe'll write or call to understand more, and if it fits, two or three of us will visit. We can't promise anything yet — we're still a group of volunteers."
+      "text": "What happens next\nWe'll write or call to understand more. If it fits, two or three of us will visit. We can't promise anything yet, because we're still a group of volunteers."
     },
     {
       "id": "find-a-place/overview",
       "lang": "en",
       "title": "Help us find a place",
       "url": "/find-a-place",
-      "text": "The school needs a home. We're looking in rural West Bengal and we're open to land, an old building, or a place we could share with an existing school."
-    },
-    {
-      "id": "home/doors",
-      "lang": "en",
-      "title": "Three ways in",
-      "url": "/#doors",
-      "text": "Three ways in\nWhat we believe\nOur story, our values, and the school we dream of.\nJoin us\nTeach, research, write, draw, or help us with the paperwork. A few hours a month is enough.\nKnow a place?\nWe're looking for land or a building in rural West Bengal. Tell us what you know."
+      "text": "The school needs a home. We're looking in rural West Bengal, and we're open to land, an old building, or a place we could share with an existing school."
     },
     {
       "id": "home/overview",
@@ -2760,9 +2760,9 @@
     {
       "id": "join/form",
       "lang": "en",
-      "title": "Join us",
+      "title": "Tell us about yourself",
       "url": "/join#form",
-      "text": "The form asks your name, contact, city, the languages you read and speak, roughly how many hours a week you can give, and what you'd like to do. It takes about five minutes. Someone from the group will write back within 72 hours."
+      "text": "Tell us about yourself\nIt takes about five minutes. Someone from the group will write back within 72 hours."
     },
     {
       "id": "join/overview",
@@ -2776,91 +2776,91 @@
       "lang": "en",
       "title": "Join us",
       "url": "/join#roles",
-      "text": "Legal and registration help\nwe need someone who understands trusts and societies in West Bengal.\nMost needed right now.\nTeachers and education people\ntell us what works in real classrooms.\nField contacts in rural Bengal\nhelp us meet families, schools and organisations.\nMakers of learning material\nillustrators, writers, film-makers, people who can explain science with a trick.\nCollege students\nshort projects that can count towards social-service credits or a winter internship."
+      "text": "Legal and registration help\nWe need someone who understands trusts and societies in West Bengal.\nMost needed right now\nTeachers and education people\nTell us what works in real classrooms.\nField contacts in rural Bengal\nHelp us meet families, schools and organisations.\nMakers of learning material\nIllustrators, writers, film-makers, and people who can explain science with a trick.\nCollege students\nTake on a short project that can count towards social-service credits or a winter internship."
     },
     {
       "id": "learning-from/barefoot-college",
       "lang": "en",
       "title": "Barefoot College, Tilonia",
       "url": "/learning-from#barefoot-college",
-      "text": "Barefoot College, Tilonia\nRajasthan, 1972\nrural people trained as solar engineers, teachers and builders; campus built by its own students."
+      "text": "Barefoot College, Tilonia\nRajasthan, 1972\nTrains rural people as solar engineers, teachers and builders. Its campus was built by its own students."
     },
     {
       "id": "learning-from/kfi",
       "lang": "en",
       "title": "Krishnamurti Foundation schools",
       "url": "/learning-from#kfi",
-      "text": "Krishnamurti Foundation schools\nlearning without fear or comparison. We're also clear we don't want their high-fee model."
+      "text": "Krishnamurti Foundation schools\nSchools built on learning without fear or comparison. We are also clear that we don't want their high-fee model."
     },
     {
       "id": "learning-from/kiss",
       "lang": "en",
       "title": "KISS, Bhubaneswar",
       "url": "/learning-from#kiss",
-      "text": "KISS, Bhubaneswar\nOdisha\nresidential education with vocational training for tribal children."
+      "text": "KISS, Bhubaneswar\nOdisha\nOffers residential education with vocational training for tribal children."
     },
     {
       "id": "learning-from/overview",
       "lang": "en",
       "title": "Who we're learning from",
       "url": "/learning-from",
-      "text": "We are not inventing this from nothing. These are some of the people and places we are learning from."
+      "text": "We are not starting from nothing. These are some of the people and places we are learning from."
     },
     {
       "id": "learning-from/pathashaala-kfi",
       "lang": "en",
       "title": "Pathashaala (KFI)",
       "url": "/learning-from#pathashaala-kfi",
-      "text": "Pathashaala (KFI)\nVallipuram, Chengalpattu, 2010\na Krishnamurti Foundation residential school built around mixed-age groups, shared community work, and off-grid solar and composting systems."
+      "text": "Pathashaala (KFI)\nVallipuram, Chengalpattu, 2010\nA Krishnamurti Foundation residential school built around mixed-age groups, shared community work, and off-grid solar and composting systems."
     },
     {
       "id": "learning-from/pathshala",
       "lang": "en",
       "title": "Pathshala (Srotoshwini Trust)",
       "url": "/learning-from#pathshala",
-      "text": "Pathshala (Srotoshwini Trust)\nVadodara, Gujarat, 2013\nstarted as a mobile school for migrant and street children, now a residential learning centre at Lasundra combining project-based learning with NIOS."
+      "text": "Pathshala (Srotoshwini Trust)\nVadodara, Gujarat, 2013\nStarted as a mobile school for migrant and street children. It is now a residential learning centre at Lasundra that combines project-based learning with NIOS."
     },
     {
       "id": "learning-from/secmol",
       "lang": "en",
       "title": "SECMOL, Ladakh",
       "url": "/learning-from#secmol",
-      "text": "SECMOL, Ladakh\nThe Students' Educational and Cultural Movement of Ladakh was started in 1988 by Sonam Wangchuk and a group of young Ladakhis who were frustrated that most students in Ladakh were failing their Class 10 exams. Its campus at Phey, near Leh, was built with low-cost traditional methods and is heated by the sun. Around seventy young people live there each year and run it themselves, with responsibilities that rotate. Its Foundation Year is a year-long residential course.\nstudent-run living; learning tied to the land and climate; respect for local language and culture.\nour children will be younger; Bengal's heat, floods and river erosion are not Ladakh's cold; we'll work in Bengali."
+      "text": "SECMOL, Ladakh\nThe Students' Educational and Cultural Movement of Ladakh was started in 1988 by Sonam Wangchuk and a group of young Ladakhis who were frustrated that most students in Ladakh were failing their Class 10 exams. Its campus at Phey, near Leh, was built with low-cost traditional methods and is heated by the sun. Around seventy young people live there each year and run it themselves, with responsibilities that rotate. Its Foundation Year is a year-long residential course.\nStudent-run living, learning tied to the land and climate, and respect for local language and culture.\nOur children will be younger. Bengal's heat, floods and river erosion are not Ladakh's cold. We will work in Bengali."
     },
     {
       "id": "learning-from/vigyan-ashram",
       "lang": "en",
       "title": "Vigyan Ashram, Pabal",
       "url": "/learning-from#vigyan-ashram",
-      "text": "Vigyan Ashram, Pabal\nMaharashtra\nlearning science and technology by doing real work for the village."
+      "text": "Vigyan Ashram, Pabal\nMaharashtra\nTeaches science and technology through real work for the village."
     },
     {
       "id": "notes/hands-and-language",
       "lang": "en",
       "title": "Field notes",
       "url": "/notes#hands-and-language",
-      "text": "Pedagogy · Open inquiry\nHands first, mother tongue, and what we still don't know\nYounger children learn by making — cooking, building, clay, and simple science — before heavy reading and writing.\nOur Applied Learning Model moves from hands first to practical skills with equal dignity, and then earning while learning for older students. Using NIOS (the National Institute of Open Schooling) would let students earn a nationally recognised certificate without forcing our timetable into a conventional exam mould.\nMuch stays open: which rural Bengal district fits best, at what age children should join, whether we register as a trust or a society, and how we support tribal home languages such as Santali alongside Bengali.\nRead about the school we dream of"
+      "text": "How children learn · Open questions\nHands first, mother tongue, and what we still don't know\nYounger children learn by making things before they do heavy reading and writing: cooking, building, clay, and simple science.\nWe picture it in three steps: hands first, then practical skills with equal dignity, then earning while learning for older students. Using NIOS (the National Institute of Open Schooling) would let students earn a nationally recognised certificate without forcing our timetable into a conventional exam mould.\nMuch is still open: which district of rural Bengal fits best, at what age children should join, whether we register as a trust or a society, and how we support tribal home languages such as Santali alongside Bengali.\nRead about the school we dream of"
     },
     {
       "id": "notes/other-schools-to-bengal",
       "lang": "en",
       "title": "Field notes",
       "url": "/notes#other-schools-to-bengal",
-      "text": "Models · Research notes\nWhat other schools taught us, and where Bengal is different\nThe schools that inspire us showed how a student-run residential community can tie learning to climate and daily life. Rural Bengal sets a very different test.\nTogether with Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, and Krishnamurti Foundation schools, student-run residential communities shaped our first compass.\nAt the same time, Bengal's heat, monsoon, floods, and river erosion are nothing like a cold mountain desert. Our children will be younger, we will work in Bengali and home languages, and we have explicitly ruled out high-fee models.\nWho we're learning from"
+      "text": "Other schools · Research notes\nWhat other schools taught us, and where Bengal is different\nThe schools that inspire us showed how a student-run residential community can tie learning to climate and daily life. Rural Bengal sets a very different test.\nBarefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, the Krishnamurti Foundation schools and student-run residential communities all shaped our early thinking.\nBut Bengal's heat, monsoon, floods, and river erosion are nothing like a cold mountain desert. Our children will be younger, we will work in Bengali and home languages, and we have ruled out high-fee models.\nWho we're learning from"
     },
     {
       "id": "notes/overview",
       "lang": "en",
       "title": "Field notes",
       "url": "/notes",
-      "text": "Working reflections from our weekly meetings, study of rural school models, and open questions on the ground."
+      "text": "What we are talking about in our weekly meetings, what we are learning from rural schools, and the questions we have not answered yet."
     },
     {
       "id": "notes/people-before-buildings",
       "lang": "en",
       "title": "Field notes",
       "url": "/notes#people-before-buildings",
-      "text": "Phase 1 · Finding our people\nWhy we are starting with people, not a building\nA school does not begin when walls go up. Our four-phase plan gives about five years from 2026 to learn on the ground first.\nWe live across Kolkata, Chennai, Murshidabad and elsewhere, meeting online every week while everyone keeps their regular work. Before we ask any family to trust us with their children's schooling, we need teachers, field contacts, illustrators, and legal help who understand trusts and societies in West Bengal.\nIn our discussions, we have kept coming back to starting small — perhaps with evening learning circles run by local young people long before any permanent building exists.\nSee the four-phase road ahead"
+      "text": "Phase 1 · Finding our people\nWhy we are starting with people, not a building\nA school does not begin when walls go up. Our four-phase plan gives about five years from 2026 to learn on the ground first.\nWe live across Kolkata, Chennai, Murshidabad and elsewhere, meeting online every week while everyone keeps their regular work. Before we ask any family to trust us with their children's schooling, we need teachers, field contacts, illustrators, and legal help who understand trusts and societies in West Bengal.\nIn our discussions we keep coming back to starting small, perhaps with evening learning circles run by local young people, long before any permanent building exists.\nSee the four-phase road ahead"
     },
     {
       "id": "people/overview",
@@ -2874,70 +2874,84 @@
       "lang": "en",
       "title": "How we work together",
       "url": "/philosophy#how-we-work-together",
-      "text": "How we work together\nCuriosity over certainty\nwe value questions as much as answers.\nPeople before positions\ndisagreement is welcome; disrespect is not.\nLearning by doing\nthrough action, trying, reflecting.\nProgress over perfection\nsmall sincere steps over grand plans.\nShared ownership\nthis belongs to everyone who contributes.\nOpenness\nwe share what we learn and decide.\nCollaboration over competition\nRespect for diversity\ndifferent backgrounds are a strength.\nSpace to fail and grow\nit's safe to try, fail, and try again.\nRooted in purpose\nwhat we do should be good for people and places around us.\nBe curious. Be kind. Take initiative. Share what you learn. Leave things better than you found them."
+      "text": "How we work together\nCuriosity over certainty\nWe value questions as much as answers.\nPeople before positions\nDisagreement is welcome. Disrespect is not.\nLearning by doing\nWe act, we try things, and then we think about what happened.\nProgress over perfection\nSmall, sincere steps matter more than grand plans.\nShared ownership\nThis belongs to everyone who contributes.\nOpenness\nWe share what we learn and what we decide.\nCollaboration over competition\nRespect for diversity\nDifferent backgrounds are a strength.\nSpace to fail and grow\nIt is safe to try, fail, and try again.\nRooted in purpose\nWhat we do should be good for the people and places around us.\nBe curious. Be kind. Take initiative. Share what you learn. Leave things better than you found them."
     },
     {
       "id": "philosophy/our-story",
       "lang": "en",
       "title": "Our story",
       "url": "/philosophy#our-story",
-      "text": "Our story\nGrowing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. Not because they lacked talent, but because they lacked opportunities, guidance, encouragement, or simply a place where they felt seen and supported.\nThen we came across people and schools that chose to build such places for others. That idea stayed with us.\nOur dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local realities, welcomes different kinds of talent, and helps people discover confidence in themselves.\nWe don't have a master plan. We are learning as we go."
+      "text": "Our story\nGrowing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. They had the talent. What they lacked was opportunity, guidance, encouragement, or simply a place where they felt seen and supported.\nThen we came across people and schools that chose to build such places for others. That idea stayed with us.\nOur dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local life, welcomes different kinds of talent, and helps people find confidence in themselves.\nWe don't have a master plan. We are learning as we go."
     },
     {
       "id": "philosophy/what-we-believe",
       "lang": "en",
       "title": "What we believe",
       "url": "/philosophy#what-we-believe",
-      "text": "What we believe\nNobody should feel invisible. Sometimes all a child needs is a chance, a community, and a place to begin.\nWe dream of a future where learning is connected to life, where communities nurture talent, and where people are encouraged to discover who they are rather than merely fit into paths decided for them. We hope to create places that bring together learning, work, culture, nature and community."
+      "text": "What we believe\nNobody should feel invisible. Sometimes all a child needs is a chance, a community, and a place to begin.\nWe dream of a future where learning is connected to life, where communities nurture talent, and where people are encouraged to discover who they are rather than fit into paths decided for them. We hope to create places that bring together learning, work, culture, nature and community."
     },
     {
       "id": "philosophy/what-we-will-not-do",
       "lang": "en",
       "title": "What we will not do",
       "url": "/philosophy#what-we-will-not-do",
-      "text": "What we will not do\nWe won't teach any religion as the truth. Our school will be secular and science-minded.\nWe won't take children away from their roots. Children should be free to stay in their village or go to the city.\nWe won't publish photos of children without written permission from their families."
+      "text": "What we will not do\nWe won't teach any religion as the truth. Our school will be secular and science-minded.\nWe won't take children away from their roots. They should be free to stay in their village or go to the city.\nWe won't publish photos of children without written permission from their families."
     },
     {
-      "id": "privacy/main",
+      "id": "privacy/cookies",
       "lang": "en",
-      "title": "Privacy",
-      "url": "/privacy#main",
-      "text": "This site sets no cookies and uses no tracking. Answers from the Join us and Find a place forms are saved directly to our group's Google Sheet; only our group can see them. When you talk to Jonaki, your message is sent to Groq (the company that runs the AI model) to produce a reply. We don't store your messages. Please don't share personal details with Jonaki."
+      "title": "Cookies and tracking",
+      "url": "/privacy#cookies",
+      "text": "Cookies and tracking\nThis site sets no cookies and uses no tracking."
+    },
+    {
+      "id": "privacy/forms",
+      "lang": "en",
+      "title": "What you send in a form",
+      "url": "/privacy#forms",
+      "text": "What you send in a form\nAnswers from the Join us and Find a place forms are saved directly to our group's Google Sheet. Only our group can see them."
+    },
+    {
+      "id": "privacy/jonaki",
+      "lang": "en",
+      "title": "What you ask Jonaki",
+      "url": "/privacy#jonaki",
+      "text": "What you ask Jonaki\nWhen you talk to Jonaki, your message is sent to Groq, the company that runs the AI model, to produce a reply. We don't store your messages. Please don't share personal details with Jonaki."
     },
     {
       "id": "roadmap/decisions",
       "lang": "en",
       "title": "The road ahead",
       "url": "/roadmap#decisions",
-      "text": "our name\nmeeting every week\nWest Bengal as the region\nNIOS as the likely certificate route\nthe place\nthe first pilot\ntrust or society\nwho the first children will be\nage of entry"
+      "text": "Our name\nMeeting every week\nWest Bengal as the region\nNIOS as the likely certificate route\nThe place\nThe first pilot\nTrust or society\nWho the first children will be\nAge of entry"
     },
     {
       "id": "roadmap/phases",
       "lang": "en",
       "title": "The road ahead",
       "url": "/roadmap#phases",
-      "text": "Finding our people\nYear 0–1\nbuild a core group, meet regularly, read and visit, write down what we learn.\nLearning through action\nYears 1–3\nsmall projects with villages, schools and youth groups; study models like Barefoot College and the other schools that inspire us; build partnerships.\nCreating learning spaces\nYears 3–5\nlearning camps, pilot classes, local learning material.\nA lasting learning community\nYears 5–10\na campus, if and when it's needed, run with the community.\nWe are not trying to build something quickly. We are trying to build something that lasts."
+      "text": "Finding our people\nYear 0–1\nBuild a core group, meet regularly, read, visit, and write down what we learn.\nLearning through action\nYears 1–3\nRun small projects with villages, schools and youth groups. Study models like Barefoot College and the other schools that inspire us. Build partnerships.\nCreating learning spaces\nYears 3–5\nLearning camps, pilot classes and local learning material.\nA lasting learning community\nYears 5–10\nA campus, if and when it's needed, run with the community.\nWe are not trying to build something quickly. We are trying to build something that lasts."
     },
     {
       "id": "the-school/certificate",
       "lang": "en",
       "title": "A recognised certificate",
       "url": "/the-school#certificate",
-      "text": "A recognised certificate\nWe plan to use NIOS (the National Institute of Open Schooling), so students earn a nationally recognised certificate without forcing our way of teaching into a conventional board's mould."
+      "text": "A recognised certificate\nWe plan to use NIOS (the National Institute of Open Schooling). Students would earn a nationally recognised certificate, and we would not have to force our way of teaching into a conventional board's mould."
     },
     {
       "id": "the-school/hands-first",
       "lang": "en",
       "title": "Hands first, then skills, then earning",
       "url": "/the-school#hands-first",
-      "text": "Hands first, then skills, then earning\nHands first.\nYounger children learn by making — cooking, building, clay, simple science — before heavy reading and writing.\nThen skills, with equal dignity.\nA practical path is not a lesser path. Children move between more academic and more hands-on work by interest and pace, not by a fixed age.\nThen earning while learning.\nOlder students practise real crafts and trades and can earn from them."
+      "text": "Hands first, then skills, then earning\nHands first\nYounger children learn by making things before they do heavy reading and writing: cooking, building, clay, simple science.\nThen skills, with equal dignity\nA practical path is not a lesser path. Children move between more academic and more hands-on work by interest and pace, not by a fixed age.\nThen earning while learning\nOlder students practise real crafts and trades, and can earn from them."
     },
     {
       "id": "the-school/living-and-learning-together",
       "lang": "en",
       "title": "Living and learning together",
       "url": "/the-school#living-and-learning-together",
-      "text": "Living and learning together\nA residential school, because a child needs steady time, food, and a calm place to grow — and because, as at some of the schools that inspire us, children can run much of the place themselves: cooking, keeping accounts, looking after the garden and the buildings, taking turns."
+      "text": "Living and learning together\nThe school will be residential, because a child needs steady time, food, and a calm place to grow. As at some of the schools that inspire us, children can run much of the place themselves, taking turns at cooking, keeping accounts, and looking after the garden and the buildings."
     },
     {
       "id": "the-school/overview",
@@ -2958,21 +2972,21 @@
       "lang": "en",
       "title": "Rooted in local life",
       "url": "/the-school#rooted-in-local-life",
-      "text": "Rooted in local life\nLocal crafts, songs and stories belong in the timetable — not as decoration but as knowledge. Science, magic tricks explained by science, films, and theatre too."
+      "text": "Rooted in local life\nLocal crafts, songs and stories belong in the timetable as knowledge, not decoration. So do science, magic tricks explained by science, films and theatre."
     },
     {
       "id": "the-school/what-we-dont-know-yet",
       "lang": "en",
       "title": "What we don't know yet",
       "url": "/the-school#what-we-dont-know-yet",
-      "text": "What we don't know yet\nWhere the school will be.\nAt what age children will join.\nHow it will be funded and registered (trust or society).\nHow we will start small — perhaps with evening classes run by local young people before any building exists."
+      "text": "What we don't know yet\nWhere the school will be.\nAt what age children will join.\nHow it will be funded, and whether we register as a trust or a society.\nHow we will start small. Perhaps with evening classes run by local young people, before any building exists."
     },
     {
       "id": "the-school/who-is-it-for",
       "lang": "en",
       "title": "Who is it for?",
       "url": "/the-school#who-is-it-for",
-      "text": "Who is it for?\nChildren from the most marginalised communities of rural West Bengal — families for whom school has been far away, unaffordable, or in a language that isn't theirs. We will start where the need is greatest."
+      "text": "Who is it for?\nChildren from the most marginalised communities of rural West Bengal: families for whom school has been far away, unaffordable, or in a language that isn't theirs. We will start where the need is greatest."
     }
   ],
   "coreFacts": {
@@ -2993,12 +3007,12 @@
   },
   "stats": {
     "tokens": {
-      "en": 5863,
-      "bn": 10083
+      "en": 5832,
+      "bn": 9948
     },
     "chunkCount": {
-      "en": 89,
-      "bn": 89
+      "en": 90,
+      "bn": 90
     },
     "faqIncluded": true
   }

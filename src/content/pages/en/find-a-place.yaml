@@ -1,7 +1,7 @@
 page: find-a-place
 lang: en
 title: Help us find a place
-lede: "The school needs a home. We're looking in rural West Bengal and we're open to land, an old building, or a place we could share with an existing school."
+lede: "The school needs a home. We're looking in rural West Bengal, and we're open to land, an old building, or a place we could share with an existing school."
 sections:
   - id: criteria
     kind: criteria
@@ -12,13 +12,13 @@ sections:
       - todo: "TODO(team): roughly how much land"
       - text: "Safe from river erosion and flooding."
       - text: "Water, and a road that's usable in the monsoon."
-      - text: "Lease or long-term use is fine; we don't need to own it."
+      - text: "Lease or long-term use is fine. We don't need to own it."
   - id: next
     kind: prose
     heading: What happens next
-    body: "We'll write or call to understand more, and if it fits, two or three of us will visit. We can't promise anything yet — we're still a group of volunteers."
+    body: "We'll write or call to understand more. If it fits, two or three of us will visit. We can't promise anything yet, because we're still a group of volunteers."
   - id: form
     kind: formHandoff
-    heading: What the form asks
-    body: "district/block/village, what the place is, who owns it, your relation to it, how to reach you."
+    heading: Tell us about the place
+    body: "Fill in what you know: where it is, what it is, who owns it, how you know it, and how to reach you."
     form: place

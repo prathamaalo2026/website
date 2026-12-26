@@ -1,6 +1,6 @@
 ---
 /**
- * Standard content page: title + lede, then each section in order. Copy comes from src/content/pages/{lang}/{slug}.yaml.
+ * Every page but home: dawn head, sections in order, two ways on. Copy comes from src/content/pages/{lang}/{slug}.yaml.
  */
 import BaseLayout from './BaseLayout.astro';
 import SectionRenderer from '../components/SectionRenderer.astro';
@@ -8,12 +8,11 @@ import TodoBlock from '../components/TodoBlock.astro';
 import PageSky from '../components/dawn/PageSky.astro';
 import Dusk from '../components/dawn/Dusk.astro';
 import Courtyard from '../components/dawn/Courtyard.astro';
-import LearningPath from '../components/dawn/LearningPath.astro';
+import Kites from '../components/dawn/Kites.astro';
 import RoadNow from '../components/dawn/RoadNow.astro';
 import { getPage, metaDescription } from '../lib/content';
+import { waysOn } from '../lib/ways';
 import { ui, type Lang, type PageSlug } from '../i18n/ui';
-
-const NEXT_STEP_PAGES = new Set<PageSlug>(['philosophy', 'the-school', 'learning-from', 'roadmap', 'notes', 'people', 'contact']);
 
 interface Props {
   lang: Lang;
@@ -24,35 +23,17 @@ const { lang, slug } = Astro.props;
 const { data } = await getPage(lang, slug);
 const description = metaDescription(data);
 const t = ui[lang];
-type Block = { as: 'one' | 'row' | 'duo'; sections: (typeof data.sections)[number][] };
-/** Short neighbours share a row, and a page with a form puts it beside the words, so no page is a thin column. */
-const blocks: Block[] = [];
-if (data.sections.some((s) => s.kind === 'formHandoff')) {
-  blocks.push({ as: 'duo', sections: data.sections });
-} else {
-  const short = (s: Block['sections'][number]) =>
-    (s.kind === 'prose' && Boolean(s.heading) && s.id !== 'living-and-learning-together') || (s.kind === 'model' && !s.borrow);
-  for (const s of data.sections) {
-    const last = blocks[blocks.length - 1];
-    if (short(s) && last?.as === 'row' && last.sections[0]!.kind === s.kind) last.sections.push(s);
-    else blocks.push({ as: short(s) ? 'row' : 'one', sections: [s] });
-  }
-}
-const decisions = data.sections.find((s) => s.kind === 'decisions');
-const noteTags =
-  slug === 'notes'
-    ? Array.from(
-        new Set(
-          data.sections
-            .filter((s): s is Extract<(typeof data.sections)[number], { kind: 'fieldNote' }> => s.kind === 'fieldNote')
-            .map((s) => s.tag),
-        ),
-      )
-    : [];
+const { sections } = data;
+const form = sections.find((s) => s.kind === 'formHandoff');
+const models = sections.filter((s) => s.kind === 'model');
+const decisions = sections.find((s) => s.kind === 'decisions');
+const rooted = sections.find((s) => s.id === 'rooted-in-local-life');
+const ways = form ? [] : await waysOn(lang, slug);
+const noteTags = [...new Set(sections.flatMap((s) => (s.kind === 'fieldNote' ? [s.tag] : [])))];
 ---
 
 <BaseLayout lang={lang} slug={slug} title={data.title} description={description} sky>
-  <PageSky>
+  <PageSky slug={slug}>
     <div class="page-head">
       <h1 class="page-title">{data.title}</h1>
       {data.lede && <p class="lede page-lede">{data.lede}</p>}
@@ -75,52 +56,42 @@ const noteTags =
   </PageSky>
 
   {
-    blocks.map(({ as, sections }) => {
-      const s = sections[0]!;
-      if (as === 'duo') {
-        return (
-          <div class="container duo">
-            <div>{sections.filter((x) => x.kind !== 'formHandoff').map((x) => <SectionRenderer section={x} lang={lang} slug={slug} />)}</div>
-            <div class="duo__form">{sections.filter((x) => x.kind === 'formHandoff').map((x) => <SectionRenderer section={x} lang={lang} slug={slug} />)}</div>
-          </div>
-        );
-      }
-      if (as === 'row' && sections.length > 1) {
-        return (
-          <div class:list={['container', 'row', s.kind === 'model' && 'row--two']}>
-            {sections.map((x) => <SectionRenderer section={x} lang={lang} slug={slug} />)}
-          </div>
-        );
-      }
-      if (s.kind === 'prose' && s.id === 'living-and-learning-together') return <Courtyard heading={s.heading ?? ''} body={s.body} id={s.id} />;
-      if (s.kind === 'hands') return <div class="walk"><LearningPath heading={s.heading} items={s.items} lang={lang} id={s.id} more={false} /></div>;
-      if (s.kind === 'phases') {
-        return (
-          <RoadNow
-            guidingLine={s.guidingLine}
-            phases={s.items}
-            decided={decisions?.kind === 'decisions' ? decisions.decided : []}
-            deciding={decisions?.kind === 'decisions' ? decisions.deciding : []}
-            lang={lang}
-            id={s.id}
-          />
-        );
-      }
-      if (s.kind === 'decisions') return null;
-      return <SectionRenderer section={s} lang={lang} slug={slug} />;
-    })
-  }
-
-  {
-    NEXT_STEP_PAGES.has(slug) && (
-      <Dusk
-        id="next"
-        join={{ title: t.nextStep.joinTitle, text: t.nextStep.joinText }}
-        place={{ title: t.nextStep.placeTitle, text: t.nextStep.placeText }}
-        lang={lang}
-      />
+    form ? (
+      <div class="section container duo">
+        <div class="duo__words">
+          {sections.filter((s) => s !== form).map((s) => <SectionRenderer section={s} lang={lang} compact />)}
+        </div>
+        <SectionRenderer section={form} lang={lang} />
+      </div>
+    ) : models.length > 0 ? (
+      <div class="section container ruled ruled--wide">
+        {models.map((s) => <SectionRenderer section={s} lang={lang} />)}
+      </div>
+    ) : (
+      sections.map((s) => {
+        if (s.kind === 'phases') {
+          return (
+            <RoadNow
+              guidingLine={s.guidingLine}
+              phases={s.items}
+              decided={decisions?.kind === 'decisions' ? decisions.decided : []}
+              deciding={decisions?.kind === 'decisions' ? decisions.deciding : []}
+              lang={lang}
+              id={s.id}
+            />
+          );
+        }
+        if (s.kind === 'decisions' || s === rooted) return null;
+        if (s.kind === 'prose' && s.id === 'living-and-learning-together') return <Courtyard heading={s.heading ?? ''} body={s.body} id={s.id} />;
+        if (s.kind === 'prose' && s.id === 'own-language' && rooted?.kind === 'prose') {
+          return <Kites id={s.id} heading={s.heading ?? ''} body={s.body} rootedId={rooted.id} rootedHeading={rooted.heading ?? ''} rooted={rooted.body} />;
+        }
+        return <SectionRenderer section={s} lang={lang} />;
+      })
     )
   }
+
+  {ways.length > 0 && <Dusk ways={ways} lang={lang} above={sections.at(-1)?.kind === 'openQuestions' ? 'var(--tint)' : undefined} />}
 </BaseLayout>
 
 <script>
@@ -128,37 +99,35 @@ const noteTags =
 </script>
 
 <style>
-  /* Sections inside these wrappers give up their own container and columns. */
-  .row,
-  .duo { display: grid; gap: 0 var(--space-7); }
-  :is(.row, .duo) :global(.container) { padding-inline: 0; }
-  @media (min-width: 48rem) {
-    .row { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); padding-block: var(--space-6); }
-    .row--two { grid-template-columns: 1fr 1fr; }
-    .row :global(.page-section) {
-      --col-title: 1 / -1;
-      --col-main: 1 / -1;
-      --col-margin: 1 / -1;
-      padding-block: var(--space-5);
-    }
-    .row :global(.page-section .section-body) { margin-top: var(--space-3); }
+  /* Words beside the form. The form stays in view while the words scroll. */
+  .duo {
+    display: grid;
+    gap: var(--space-8);
+  }
+  .duo__words {
+    display: grid;
+    gap: var(--space-8);
+    align-content: start;
   }
   @media (min-width: 64rem) {
-    .duo { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
-    .duo :global(.page-section) { --col-title: 1 / -1; --col-main: 1 / -1; --col-margin: 1 / -1; padding-block: var(--space-6); }
-    .duo :global(.page-section .section-body) { margin-top: var(--space-3); }
-    .duo__form { position: sticky; top: var(--space-5); align-self: start; }
+    .duo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
   }
-  .walk { padding-top: clamp(3rem, 6vw, 5rem); }
+  .ruled--wide > :global(*) {
+    padding-block: var(--space-6);
+  }
+  .ruled--wide > :global(:first-child) {
+    padding-top: 0;
+  }
 
   .page-head {
-    max-width: 46rem;
+    max-width: 48rem;
   }
 
   .page-title {
     color: var(--on-night);
-    font-size: var(--step-6);
-    line-height: var(--leading-heading);
   }
 
   .page-lede {
@@ -195,7 +164,7 @@ const noteTags =
     border: var(--border-hairline) solid var(--rule);
     border-radius: var(--radius-pill);
     font-family: var(--font-text);
-    font-size: var(--step--1);
+    font-size: var(--step-0);
     font-weight: var(--font-weight-semibold);
     cursor: pointer;
     transition:

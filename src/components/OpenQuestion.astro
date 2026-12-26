@@ -23,32 +23,17 @@ const { question } = Astro.props;
   .open-question {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-3);
+    gap: var(--space-4);
+    align-items: baseline;
   }
-
   .open-question__mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--decision-mark-size);
-    height: var(--decision-mark-size);
-    border: var(--border-ink) solid var(--haldi-deep);
-    border-radius: var(--radius-round);
-    color: var(--haldi-deep);
-    font-weight: var(--font-weight-semibold);
-    line-height: 1;
-  }
-
-  .open-question__body {
-    min-width: 0;
-  }
-
-  .open-question__q {
-    margin: 0;
     font-family: var(--font-display);
-    font-size: var(--step-2);
-    line-height: var(--leading-heading);
-    color: var(--ink);
+    font-weight: var(--font-weight-display);
+    font-size: var(--step-3);
+    line-height: 1;
+    color: var(--red);
   }
-
+  .open-question__q {
+    font-size: var(--step-2);
+  }
 </style>

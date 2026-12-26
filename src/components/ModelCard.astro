@@ -1,8 +1,7 @@
 ---
 /**
- * ModelCard — one inspiration (Barefoot College, …): what they do,
- * what we'd borrow, what would be different for us, and a source link.
- * No logos, no photos (docs/design-system.md §6).
+ * ModelCard: one school we learn from. Name and place on the left, what they do on the right, and where
+ * we have written it, what we'd borrow and what would differ. No logos, no photos.
  */
 import { ui, type Lang } from '../i18n/ui';
 import { mdInline } from '../lib/markdown';
@@ -17,48 +16,30 @@ interface Props {
   source?: string;
   todo?: string;
   lang: Lang;
-  headingId?: string;
-  /** Level 2 for dedicated pages; 3 when nested under a section. */
-  headingLevel?: 2 | 3;
+  id?: string;
 }
 
-const { name, meta, body, borrow, different, source, todo, lang, headingId, headingLevel = 2 } = Astro.props;
+const { name, meta, body, borrow, different, source, todo, lang, id } = Astro.props;
 const t = ui[lang];
-const Heading = headingLevel === 2 ? 'h2' : 'h3';
-const hasDetail = Boolean(borrow || different);
 ---
 
-<article class:list={['model-card', hasDetail && 'model-card--full']} aria-labelledby={headingId}>
-  <header class="model-card__head">
-    <Heading class="model-card__name" id={headingId}>{name}</Heading>
-    {meta && <p class="model-card__meta small-label">{meta}</p>}
-  </header>
-
-  <div class="model-card__body">
-    {body && <p class="model-card__text" set:html={mdInline(body)} />}
+<article class="model split" id={id} aria-labelledby={id && `${id}-title`}>
+  <div>
+    <h2 class="model__name" id={id && `${id}-title`}>{name}</h2>
+    {meta && <p class="model__meta">{meta}</p>}
+  </div>
+  <div>
+    {body && <p class="model__text" set:html={mdInline(body)} />}
     {(borrow || different) && (
-      <dl class="model-card__notes">
-        {borrow && (
-          <div class="model-card__note model-card__note--borrow">
-            <dt>{t.model.borrow}</dt>
-            <dd set:html={mdInline(borrow)} />
-          </div>
-        )}
-        {different && (
-          <div class="model-card__note model-card__note--different">
-            <dt>{t.model.different}</dt>
-            <dd set:html={mdInline(different)} />
-          </div>
-        )}
+      <dl class="model__notes">
+        {borrow && <div><dt>{t.model.borrow}</dt><dd set:html={mdInline(borrow)} /></div>}
+        {different && <div><dt>{t.model.different}</dt><dd set:html={mdInline(different)} /></div>}
       </dl>
     )}
     {source && (
-      <p class="model-card__source">
-        <span class="small-label">{t.model.source}:</span>{' '}
-        <a href={source} target="_blank" rel="noopener noreferrer">
-          {source.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-          <span class="visually-hidden"> ({t.opensInNewTab})</span>
-        </a>
+      <p class="model__source">
+        {t.model.source}:{' '}
+        <a href={source} target="_blank" rel="noopener noreferrer">{source.replace(/^https?:\/\//, '').replace(/\/$/, '')}<span class="visually-hidden"> ({t.opensInNewTab})</span></a>
       </p>
     )}
     <TodoBlock text={todo} lang={lang} />
@@ -66,85 +47,36 @@ const hasDetail = Boolean(borrow || different);
 </article>
 
 <style>
-  .model-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
-    padding-block: var(--space-4);
+  .model__name {
+    font-size: var(--step-3);
   }
-
-  .model-card__head {
-    min-width: 0;
-  }
-
-  .model-card__name {
-    font-size: var(--step-2);
-    line-height: var(--leading-heading);
-  }
-
-  .model-card__meta {
+  .model__meta {
     margin-top: var(--space-1);
-    color: var(--ink-soft);
-    letter-spacing: normal;
-    font-weight: var(--font-weight-regular);
+    color: var(--graphite-soft);
   }
-
-  .model-card__body {
-    min-width: 0;
-  }
-
-  .model-card__text::first-letter,
-  .model-card__note dd::first-letter { text-transform: uppercase; }
-  .model-card__text {
+  .model__text {
     max-width: var(--measure);
-    color: var(--ink);
   }
-
-  .model-card__notes {
+  .model__text::first-letter,
+  .model__notes dd::first-letter {
+    text-transform: uppercase;
+  }
+  .model__notes {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-4);
-    margin: var(--space-4) 0 0;
+    gap: var(--space-5) var(--space-7);
+    margin: var(--space-5) 0 0;
   }
-
-  .model-card__note {
-  }
-
-  .model-card__note dt {
-    font-size: var(--step--1);
+  .model__notes dt {
     font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-label);
-    color: var(--ink-soft);
   }
-
-  .model-card__note--different dt {
-    color: var(--graphite);
+  .model__notes dd {
+    margin: var(--space-1) 0 0;
   }
-
-  .model-card__note dd {
-    margin: var(--space-2) 0 0;
-    max-width: var(--measure);
-    color: var(--ink);
-  }
-
-  .model-card__source {
-    margin-top: var(--space-4);
+  .model__source {
+    margin-top: var(--space-5);
     font-size: var(--step-0);
   }
-
-  .model-card__source a {
-    color: var(--red-oxide);
-    overflow-wrap: anywhere;
-  }
-
-  @media (min-width: 56rem) {
-    .model-card--full {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      gap: var(--grid-gap);
-    }
-
-    .model-card--full .model-card__notes {
-      grid-template-columns: repeat(var(--model-borrow-cols), minmax(0, 1fr));
-    }
+  @media (min-width: 48rem) {
+    .model__notes { grid-template-columns: 1fr 1fr; }
   }
 </style>

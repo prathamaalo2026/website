@@ -11,8 +11,8 @@
 }
 
 html {
-  background: var(--alpana);
-  color: var(--ink);
+  background: var(--paper);
+  color: var(--graphite);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
@@ -21,8 +21,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--alpana);
-  color: var(--ink);
+  background: var(--paper);
+  color: var(--graphite);
   font-family: var(--font-text);
   font-size: var(--step-1);
   font-weight: var(--font-weight-regular);
@@ -40,7 +40,6 @@ body {
 /* Labels that carry Bengali words must not inherit Latin tracking.
    (The Latin-only wordmark sub-line keeps its +2% tracking on purpose.) */
 :lang(bn) .small-label,
-:lang(bn) .role__note,
 :lang(bn) .jonaki__suggest-label,
 :lang(bn) .todo-block__label,
 :lang(bn) .model-card__note dt {
@@ -66,28 +65,29 @@ h6 {
   font-family: var(--font-display);
   font-weight: var(--font-weight-display);
   line-height: var(--leading-heading);
-  color: var(--ink);
+  color: var(--graphite);
   letter-spacing: normal;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: var(--step-4);
+  font-size: var(--step-6);
 }
 h2 {
-  font-size: var(--step-3);
+  font-size: var(--step-4);
 }
 h3 {
-  font-size: var(--step-2);
+  font-size: var(--step-3);
 }
 h4 {
-  font-size: var(--step-1);
+  font-size: var(--step-2);
   font-family: var(--font-text);
   font-weight: var(--font-weight-semibold);
 }
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 strong,
@@ -128,7 +128,7 @@ ol {
 }
 
 /* ------------------------------------------------------------------
- * Layout — 12-column grid (§4)
+ * Layout (§4)
  * ------------------------------------------------------------------ */
 .container {
   width: 100%;
@@ -137,74 +137,68 @@ ol {
   padding-inline: var(--gutter);
 }
 
-.grid {
+/* The one content layout: heading in columns 1–4, content in 5–12. Stacks below 64rem. */
+.split {
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
-  column-gap: var(--grid-gap);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--space-7);
 }
-
-.col-main {
-  grid-column: var(--col-main);
+.split > * {
   min-width: 0;
 }
-.col-title {
-  grid-column: var(--col-title);
-  min-width: 0;
-}
-.col-margin {
-  grid-column: var(--col-margin);
-  min-width: 0;
-}
-.col-full {
-  grid-column: var(--col-full);
-  min-width: 0;
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
 }
 
 .section {
   padding-block: var(--section-gap);
 }
 
-.section--tight {
-  padding-block: var(--section-gap-small);
+/* Two plain sections in a row share one gap, not two. */
+.split-section + .split-section:not(.band) {
+  padding-top: 0;
+}
+
+/* Items of one list, ruled apart, never boxed. */
+.ruled {
+  list-style: none;
+}
+.ruled > * {
+  padding-block: var(--space-5);
+  border-top: var(--border-rule);
+}
+.band .ruled > * {
+  border-top-color: var(--rule);
+}
+.ruled > :first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .measure {
   max-width: var(--measure);
 }
 
-.stack-sm > * + * {
-  margin-top: var(--space-2);
-}
-.stack-md > * + * {
-  margin-top: var(--space-4);
-}
-.stack-lg > * + * {
-  margin-top: var(--space-6);
-}
-
-/* Ruled line between sections — one interval of the exercise-book ruling */
-.stitch-rule {
-  border: 0;
-  border-top: var(--border-hairline) solid var(--rule);
-  margin: 0;
-}
 
 .lede {
   font-size: var(--step-2);
   line-height: var(--leading-body);
-  color: var(--ink);
+  color: var(--graphite);
   max-width: var(--measure);
+  text-wrap: pretty;
 }
 
 .muted {
-  color: var(--ink-soft);
+  color: var(--graphite-soft);
 }
 
 .small-label {
   font-size: var(--step--1);
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--tracking-label);
-  color: var(--ink-soft);
+  color: var(--graphite-soft);
 }
 
 /* ------------------------------------------------------------------
@@ -300,30 +294,33 @@ ol {
   transform: translateX(var(--arrow-glide));
 }
 
-/* Ruled-paper tint band — never the page background */
-.band--mati {
-  background: var(--tint);
-  padding-block: var(--band-pad);
+/* Text link that leads somewhere: weight, arrow, 44px target. Takes the colour of a dark band. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-min);
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  color: var(--link, var(--red));
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline-thickness);
+  text-underline-offset: var(--underline-offset);
+  cursor: pointer;
+}
+.text-link:hover {
+  text-decoration-thickness: var(--underline-thickness-hover);
+}
+.text-link:hover .btn__icon {
+  transform: translateX(var(--arrow-glide));
 }
 
-/* Blackboard band: chalk on board. Use sparingly: story, notes, footer. */
-.band--board {
-  background: var(--board);
-  color: var(--on-board);
-  padding-block: var(--band-pad);
-}
-.band--board h1,
-.band--board h2,
-.band--board h3,
-.band--board h4 {
-  color: var(--on-board);
-}
-.band--board a {
-  color: var(--chalk-yellow);
-}
-.band--board .small-label,
-.band--board .muted {
-  color: var(--on-board-soft);
+/* Tint band: sets one section apart, never the page background */
+.band {
+  background: var(--tint);
 }
 
 /* Cross-document view transitions — quiet page turn without JS */
@@ -375,6 +372,7 @@ ol {
 
 .prose p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 .prose > p + p {
@@ -394,15 +392,6 @@ ol {
   margin-top: var(--space-2);
 }
 
-.eyebrow {
-  font-size: var(--step--1);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--tracking-label);
-  color: var(--graphite-soft);
-}
-:lang(bn) .eyebrow {
-  letter-spacing: normal;
-}
 
 
 /* Illustrated scenes: paused by the visitor, or resting while off screen */

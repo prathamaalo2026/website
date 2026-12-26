@@ -1,8 +1,8 @@
 ---
 /**
- * Site footer: the ground after dusk. Email, footer nav, "last updated" date.
+ * Site footer: the ground after dusk. Every page of the site in three named groups, then the small print.
  */
-import { FOOTER_PAGES, pagePath, ui, formatDate, type Lang, type PageSlug } from '../i18n/ui';
+import { FOOTER_GROUPS, pagePath, ui, formatDate, type Lang, type PageSlug } from '../i18n/ui';
 import { SITE } from '../config';
 import MotionToggle from './dawn/MotionToggle.astro';
 import BrandMark from './motifs/BrandMark.astro';
@@ -33,28 +33,24 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
       <p class="site-footer__tagline">{t.footer.tagline}</p>
     </div>
 
-    <div class="site-footer__col">
-      <p class="site-footer__email">
-        <a href={`mailto:${SITE.email}`}>{t.footer.email}</a>
-      </p>
-      <p class="site-footer__status">{t.footer.status}</p>
-      <MotionToggle lang={lang} />
-    </div>
-
-    <nav class="site-footer__col" aria-label={t.footerNav}>
-      <ul class="site-footer__nav">
-        {
-          FOOTER_PAGES.map((p) => (
-            <li>
-              <a href={pagePath(lang, p)} aria-current={p === slug ? 'page' : undefined}>
-                {t.pageNames[p]}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="site-footer__updated">{updated}</p>
+    <nav class="site-footer__nav" aria-label={t.footerNav}>
+      {FOOTER_GROUPS.map((g) => (
+        <div>
+          <h2 class="site-footer__group">{t.footer.groups[g.key]}</h2>
+          <ul>
+            {g.pages.map((p) => (
+              <li><a href={pagePath(lang, p)} aria-current={p === slug ? 'page' : undefined}>{t.pageNames[p]}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
+  </div>
+
+  <div class="container site-footer__base">
+    <p>{t.footer.status} <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    <p>{updated}</p>
+    <MotionToggle lang={lang} />
   </div>
 </footer>
 
@@ -70,110 +66,101 @@ const updated = t.footer.updated.replace('{date}', formatDate(lang, SITE.updated
     display: block;
     width: 100%;
     max-width: none;
-    height: clamp(2.5rem, 7.5vw, 7.5rem);
-    margin-top: calc(var(--footer-pad-block) * -1 - clamp(2.5rem, 7.5vw, 7.5rem) + 1px);
+    height: var(--hill-h);
+    margin-top: calc(var(--footer-pad-block) * -1 - var(--hill-h) + 1px);
     margin-bottom: calc(var(--footer-pad-block) - 1px);
   }
   :global(body:has(.dusk)) .site-footer__edge { display: none; }
-  :global(body:not(:has(.dusk)) main) { padding-bottom: clamp(2.5rem, 7.5vw, 7.5rem); }
+  :global(body:not(:has(.dusk)) main) { padding-bottom: var(--hill-h); }
 
   .site-footer__inner {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
-
-  .site-footer__brand,
-  .site-footer__col {
-    min-width: 0;
+    gap: var(--space-7);
   }
 
   .site-footer__lockup {
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    margin-bottom: var(--space-2);
   }
-
   .site-footer__wordmark {
     display: flex;
     flex-direction: column;
-    margin: 0;
     line-height: var(--leading-tight);
   }
-
   .site-footer__bn {
     font-family: var(--font-display);
-    font-size: var(--step-2);
+    font-size: var(--step-3);
     font-weight: var(--font-weight-display);
-    color: var(--on-board);
   }
-
   .site-footer__sub {
     font-size: var(--step--1);
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--tracking-wordmark);
-    color: var(--on-neel);
   }
-
-  .site-footer__tagline,
-  .site-footer__status,
-  .site-footer__updated {
-    margin: 0;
-    font-size: var(--step-0);
-    line-height: var(--leading-body);
-    color: var(--on-neel);
-  }
-
-  .site-footer__email {
-    margin: 0 0 var(--space-3);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--leading-body);
-  }
-
-  .site-footer__status {
-    max-width: var(--measure);
+  .site-footer__tagline {
+    max-width: 30ch;
+    margin-top: var(--space-4);
+    color: var(--on-night-soft);
   }
 
   .site-footer__nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-6);
+  }
+  .site-footer__nav ul {
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-5);
-    margin: 0 0 var(--space-4);
+    margin-top: var(--space-2);
   }
-
-  /* The red link colour would fail on the dark ground. */
-  .site-footer__nav a,
-  .site-footer__email a {
-    color: var(--link-on-neel);
+  .site-footer__group {
+    font-family: var(--font-text);
+    font-size: var(--step-0);
     font-weight: var(--font-weight-semibold);
-    text-decoration: underline;
-    text-decoration-thickness: var(--underline-thickness);
-    text-underline-offset: var(--underline-offset);
+    color: var(--dawn-gold);
   }
-
   .site-footer__nav a {
     display: inline-flex;
     align-items: center;
     min-height: var(--touch-min);
+    font-size: var(--step-0);
+    text-decoration: none;
+  }
+  .site-footer a {
+    color: var(--on-night);
+  }
+  .site-footer a:hover,
+  .site-footer a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-thickness: var(--underline-thickness-hover);
+  }
+
+  .site-footer__base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-7);
+    font-size: var(--step-0);
+    color: var(--on-night-soft);
+  }
+  .site-footer__base a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    overflow-wrap: anywhere;
   }
 
   .site-footer :focus-visible {
     box-shadow: var(--shadow-focus-on-dark);
   }
 
-  .site-footer a:hover {
-    background: var(--chalk-yellow);
-    color: var(--on-chalk-yellow);
-    text-decoration: none;
-  }
-
-  @media (min-width: 56rem) {
+  @media (min-width: 64rem) {
     .site-footer__inner {
-      grid-template-columns: 1fr 1.2fr 1fr;
-      gap: var(--space-7);
-      align-items: start;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    }
+    .site-footer__base > :last-child {
+      margin-inline-start: auto;
     }
   }
 </style>

@@ -37,6 +37,13 @@ export const NAV_ITEMS: { slug: PageSlug; key: 'philosophy' | 'school' | 'roadma
 /** Pages linked from the footer. */
 export const FOOTER_PAGES: PageSlug[] = ['notes', 'learning-from', 'people', 'contact', 'privacy'];
 
+/** The footer lists every page once, in three named groups. */
+export const FOOTER_GROUPS: { key: 'school' | 'group' | 'help'; pages: PageSlug[] }[] = [
+  { key: 'school', pages: ['philosophy', 'the-school', 'roadmap'] },
+  { key: 'group', pages: ['people', 'learning-from', 'notes'] },
+  { key: 'help', pages: ['join', 'find-a-place', 'contact', 'privacy'] },
+];
+
 export const PAGES_WITHOUT_HOME: PageSlug[] = PAGE_SLUGS.filter((p) => p !== 'home');
 
 export interface UiStrings {
@@ -56,6 +63,8 @@ export interface UiStrings {
     status: string;
     updated: string;
     tagline: string;
+    /** Headings of the three footer columns. */
+    groups: Record<'school' | 'group' | 'help', string>;
   };
   /** Label of the language toggle — always the OTHER language, in its own script (doc) */
   toggleLabel: string;
@@ -113,7 +122,6 @@ export interface UiStrings {
   homeTitle: string;
   hero: {
     primaryCta: string;
-    secondaryCta: string;
   };
   nextStep: {
     heading: string;
@@ -123,26 +131,11 @@ export interface UiStrings {
     placeTitle: string;
     placeText: string;
     placeCta: string;
-    notesLink: string;
+    readCta: string;
   };
   notes: {
-    allNotesLink: string;
-    readMore: string;
     filterLabel: string;
     filterAll: string;
-  };
-  phasesExploreHint: string;
-  learning: {
-    heading: string;
-    lead: string;
-    linkLabel: string;
-    tabListLabel: string;
-  };
-  jonakiInvite: {
-    eyebrow: string;
-    heading: string;
-    body: string;
-    ctaLabel: string;
   };
   notFound: {
     title: string;
@@ -207,6 +200,7 @@ export const ui: Record<Lang, UiStrings> = {
       status: 'We are a group of volunteers.', // doc (shortened)
       updated: 'Last updated {date}', // doc
       tagline: 'A school-in-the-making for the children of rural Bengal', // doc
+      groups: { school: 'The school', group: 'The group', help: 'Take part' },
     },
     toggleLabel: 'বাংলা', // doc
     langSwitchLabel: 'Language',
@@ -224,16 +218,16 @@ export const ui: Record<Lang, UiStrings> = {
     },
     forms: {
       sending: 'Sending…',
-      savedMembership: 'Thank you. Your details are saved — someone from the group will write back within 72 hours.',
-      savedPlace: 'Thank you. Your place details are saved — we will review them and get in touch.',
-      invalid: 'Please fill in the marked fields before sending.',
+      savedMembership: 'Thank you. Your details are saved. Someone from the group will write back within 72 hours.',
+      savedPlace: 'Thank you. Your place details are saved. We will read them and get in touch.',
+      invalid: 'Please fill in the marked fields.',
       requiredField: 'Please fill in this field.',
       tooLongField: 'Please keep this shorter.',
       rateLimited: 'Please wait a minute before sending another submission.',
-      error: 'Could not send the form just now. You can write to us directly instead:',
+      error: 'The form could not be sent just now. You can write to us instead:',
       unconfiguredDev: 'TODO(team): set GOOGLE_SHEET_WEBHOOK_URL in .env / Vercel (see docs/forms-google-sheet.md).',
       emailAlternative: 'Or write to us by email',
-      honeypotLabel: 'Leave this field blank',
+      honeypotLabel: 'Leave this field empty',
       membershipFields: {
         name: 'Your name',
         contact: 'Contact (email or phone)',
@@ -257,39 +251,23 @@ export const ui: Record<Lang, UiStrings> = {
       source: 'Source',
     },
     mailtoSubject: 'Hello from the website',
-    homeTitle: 'Pratham Aalo · প্রথম আলো — Dawn',
+    homeTitle: 'Pratham Aalo · প্রথম আলো · Dawn',
     hero: {
-      primaryCta: 'Join our circle',
-      secondaryCta: 'Read what we believe',
+      primaryCta: 'Join us',
     },
     nextStep: {
       heading: 'Where to go from here',
-      joinTitle: 'Help shape the work',
-      joinText: 'A few focused hours a month — teaching, research, design, or registration help. Replies within 72 hours.',
+      joinTitle: 'Give a few hours',
+      joinText: 'Teaching, research, writing, design or help with registration. A few focused hours a month is enough, and we reply within 72 hours.',
       joinCta: 'Join us',
       placeTitle: 'Know a rural place in Bengal?',
-      placeText: 'Tell us about land, an old building, or an existing school we could visit.',
-      placeCta: 'Find a place',
-      notesLink: 'Read our Field Notes',
+      placeText: 'Tell us about land, an old building or an existing school in rural West Bengal.',
+      placeCta: 'Tell us about a place',
+      readCta: 'Read this next',
     },
     notes: {
-      allNotesLink: 'Read all Field Notes',
-      readMore: 'Read note',
       filterLabel: 'Filter notes by topic',
       filterAll: 'All',
-    },
-    phasesExploreHint: 'Select a phase to inspect what happens there',
-    learning: {
-      heading: 'How children will learn',
-      lead: 'A gradual path from making things with hands to skilled work and earning with dignity.',
-      linkLabel: 'Read the full school vision',
-      tabListLabel: 'Applied learning stages',
-    },
-    jonakiInvite: {
-      eyebrow: 'Website companion',
-      heading: 'Still have a question? Ask Jonaki.',
-      body: 'Jonaki answers strictly from what is written on this site — and says plainly when something is still undecided.',
-      ctaLabel: 'Open Jonaki',
     },
     notFound: {
       title: 'Page not found',
@@ -352,6 +330,7 @@ export const ui: Record<Lang, UiStrings> = {
       status: 'আমরা কয়েকজন স্বেচ্ছাসেবী।', // doc (shortened)
       updated: 'শেষ বদল {date}', // doc
       tagline: 'গ্রামবাংলার ছেলেমেয়েদের জন্য একটা স্কুল গড়ার চেষ্টা', // doc
+      groups: { school: 'স্কুলের কথা', group: 'আমাদের কথা', help: 'পাশে থাকুন' }, // drafted
     },
     toggleLabel: 'English', // doc
     langSwitchLabel: 'ভাষা', // drafted
@@ -402,10 +381,9 @@ export const ui: Record<Lang, UiStrings> = {
       source: 'উৎস', // drafted
     },
     mailtoSubject: 'ওয়েবসাইট থেকে চিঠি', // drafted
-    homeTitle: 'প্রথম আলো · Pratham Aalo — ভোরের প্রথম আলো',
+    homeTitle: 'প্রথম আলো · Pratham Aalo · ভোরের প্রথম আলো',
     hero: {
       primaryCta: 'যুক্ত হোন', // doc
-      secondaryCta: 'আমাদের ভাবনা পড়ুন', // drafted
     },
     nextStep: {
       heading: 'এবার কী করতে পারেন', // drafted
@@ -415,26 +393,11 @@ export const ui: Record<Lang, UiStrings> = {
       placeTitle: 'গ্রামবাংলায় কোনো জায়গা জানা আছে?', // drafted
       placeText: 'জমি, পুরনো বাড়ি বা চালু স্কুলের খবর থাকলে আমাদের জানান।', // drafted
       placeCta: 'জায়গার খোঁজ দিন', // doc
-      notesLink: 'মাঠের খাতা পড়ুন', // drafted
+      readCta: 'এর পরে পড়ুন', // drafted
     },
     notes: {
-      allNotesLink: 'মাঠের খাতার সব লেখা', // drafted
-      readMore: 'পুরোটা পড়ুন', // drafted
       filterLabel: 'বিষয় বেছে নিন', // drafted
       filterAll: 'সব', // drafted
-    },
-    phasesExploreHint: 'কোন ধাপে কী কাজ, জানতে সেই ধাপে ক্লিক করুন', // drafted
-    learning: {
-      heading: 'শিশুরা কীভাবে শিখবে', // drafted
-      lead: 'শুরু হাতের কাজ দিয়ে, তারপর সমান সম্মানে নানা দক্ষতা, তারপর রোজগার।', // drafted
-      linkLabel: 'স্কুলের পুরো ভাবনা পড়ুন', // drafted
-      tabListLabel: 'শেখার ধাপগুলো', // drafted
-    },
-    jonakiInvite: {
-      eyebrow: 'কিছু জানতে চান?', // drafted
-      heading: 'প্রশ্ন থাকলে জোনাকিকে জিজ্ঞেস করুন।', // drafted
-      body: 'জোনাকি উত্তর দেয় শুধু এই ওয়েবসাইটের লেখা থেকে। যা এখনও ঠিক হয়নি, তা-ও সোজাসুজি বলে।', // drafted
-      ctaLabel: 'জোনাকি খুলুন', // drafted
     },
     notFound: {
       title: 'পাতাটা পাওয়া গেল না', // drafted

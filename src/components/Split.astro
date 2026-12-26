@@ -1,0 +1,24 @@
+---
+/**
+ * Split: the one content layout. Heading in columns 1–4, words in 5–12, the same on every page.
+ */
+interface Props {
+  id: string;
+  heading?: string;
+  /** Tint band behind the section. */
+  band?: boolean;
+  class?: string;
+}
+const { id, heading, band = false, class: className } = Astro.props;
+---
+
+<section class:list={['section', 'split-section', band && 'band', className]} id={id} aria-labelledby={heading ? `${id}-title` : undefined}>
+  <div class="container split">
+    <div>
+      <slot name="before" />
+      {heading && <h2 id={`${id}-title`}>{heading}</h2>}
+      <slot name="head" />
+    </div>
+    <div><slot /></div>
+  </div>
+</section>

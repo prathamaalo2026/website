@@ -1,68 +1,80 @@
 ---
 /**
- * Home, "First light": one day from dawn to dusk. Every sentence is the team's
- * own, from src/content/pages/{lang}/*.yaml.
+ * Home: the short version. Each section says one thing and links to the page that holds the rest.
+ * Dawn, a belief, the school, where we are, more to read, two ways to help.
  */
 import BaseLayout from './BaseLayout.astro';
+import ActionLink from '../components/ActionLink.astro';
 import DawnHero from '../components/dawn/DawnHero.astro';
-import FirstLight from '../components/dawn/FirstLight.astro';
 import DreamTree from '../components/dawn/DreamTree.astro';
-import LearningPath from '../components/dawn/LearningPath.astro';
-import Kites from '../components/dawn/Kites.astro';
 import Courtyard from '../components/dawn/Courtyard.astro';
-import Teachers from '../components/dawn/Teachers.astro';
 import RoadNow from '../components/dawn/RoadNow.astro';
-import HelpNow from '../components/dawn/HelpNow.astro';
 import Dusk from '../components/dawn/Dusk.astro';
-import { getHands, getPage, metaDescription } from '../lib/content';
-import { ui, type Lang } from '../i18n/ui';
+import Split from '../components/Split.astro';
+import { getPage, getPhases, metaDescription } from '../lib/content';
+import { helpWays } from '../lib/ways';
+import { pagePath, ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const { data } = await getPage(lang, 'home');
-const philosophy = (await getPage(lang, 'philosophy')).data;
-const school = (await getPage(lang, 'the-school')).data;
-const hands = await getHands(lang);
-const roadmap = (await getPage(lang, 'roadmap')).data;
-const joinPage = (await getPage(lang, 'join')).data;
-const models = (await getPage(lang, 'learning-from')).data;
-const notes = (await getPage(lang, 'notes')).data;
-const { hero, dream } = data;
-
-const story = philosophy.sections.find((s) => s.kind === 'story');
-const principles = philosophy.sections.find((s) => s.kind === 'principles');
-const who = school.sections.find((s) => s.id === 'who-is-it-for');
-const living = school.sections.find((s) => s.id === 'living-and-learning-together');
-const language = school.sections.find((s) => s.id === 'own-language');
-const rooted = school.sections.find((s) => s.id === 'rooted-in-local-life');
-const phases = roadmap.sections.find((s) => s.kind === 'phases');
-const decisions = roadmap.sections.find((s) => s.kind === 'decisions');
-const roles = joinPage.sections.find((s) => s.kind === 'roles');
-const firstNote = notes.sections.find((s) => s.id === 'people-before-buildings');
-const doors = data.sections.find((s) => s.kind === 'doors');
-if (
-  !hero || !dream || story?.kind !== 'story' || principles?.kind !== 'principles' || who?.kind !== 'prose' ||
-  living?.kind !== 'prose' || language?.kind !== 'prose' || rooted?.kind !== 'prose' || phases?.kind !== 'phases' ||
-  decisions?.kind !== 'decisions' || roles?.kind !== 'roles' || firstNote?.kind !== 'fieldNote' || doors?.kind !== 'doors'
-) {
-  throw new Error(`home.${lang}: a section the home page draws on is missing`);
-}
-const place = doors.items.find((d) => d.to === 'find-a-place')!;
-const schools = models.sections.flatMap((s) => (s.kind === 'model' ? [{ id: s.id, name: s.name }] : []));
 const t = ui[lang];
+const { data } = await getPage(lang, 'home');
+const phases = await getPhases(lang);
+const belief = (await getPage(lang, 'philosophy')).data.sections.find((s) => s.kind === 'belief');
+const teaser = (id: string) => {
+  const s = data.sections.find((x) => x.id === id);
+  if (s?.kind !== 'teaser') throw new Error(`home.${lang}: teaser "${id}" is missing`);
+  return s;
+};
+const [dream, school, road] = [teaser('dream'), teaser('school'), teaser('road')];
+const more = data.sections.find((s) => s.kind === 'links');
+if (!data.hero || belief?.kind !== 'belief' || more?.kind !== 'links') throw new Error(`home.${lang}: hero, links or belief is missing`);
 ---
 
 <BaseLayout lang={lang} slug="home" title={data.title} description={metaDescription(data)} showBnSuggestion={lang === 'en'} sky>
-  <DawnHero wordmark={hero.wordmark} tagline={t.footer.tagline} line={hero.line} stage={firstNote.tag} lang={lang} />
-  <FirstLight story={story.paragraphs[0]!} belief={dream.belief} />
-  <DreamTree heading={dream.heading} future={dream.future} who={{ heading: who.heading ?? '', body: who.body }} gather={dream.gather} branches={dream.branches} lang={lang} />
-  <LearningPath heading={school.title} items={hands} lang={lang} />
-  <Courtyard heading={living.heading ?? ''} body={living.body} below="var(--morning)" />
-  <Kites heading={language.heading ?? ''} body={language.body} rootedHeading={rooted.heading ?? ''} rooted={rooted.body} above="var(--morning)" />
-  <Teachers heading={models.title} lead={models.lede ?? ''} items={schools} lang={lang} />
-  <RoadNow heading={roadmap.title} guidingLine={phases.guidingLine} phases={phases.items} decided={decisions.decided} deciding={decisions.deciding} lang={lang} more />
-  <HelpNow lead={joinPage.lede ?? ''} items={roles.items} lang={lang} />
-  <Dusk id="doors" closing={principles.closing} place={place} lang={lang} above="var(--morning)" />
+  <DawnHero wordmark={data.hero.wordmark} tagline={t.footer.tagline} line={data.hero.line} lang={lang} />
+  <DreamTree id={dream.id} quote={dream.heading} paragraphs={[dream.body]} branches={belief.branches}>
+    <ActionLink href={pagePath(lang, dream.to)} variant="text" lang={lang}>{dream.cta}</ActionLink>
+  </DreamTree>
+  <Courtyard heading={school.heading} body={school.body} id={school.id}>
+    <ActionLink href={pagePath(lang, school.to)} variant="text" lang={lang}>{school.cta}</ActionLink>
+  </Courtyard>
+  <RoadNow heading={road.heading} guidingLine={road.body} phases={phases} lang={lang} id={road.id} brief>
+    <p class="after"><ActionLink href={pagePath(lang, road.to)} variant="text" lang={lang}>{road.cta}</ActionLink></p>
+  </RoadNow>
+  <Split id={more.id} heading={more.heading} class="more">
+    <ul class="ruled">
+      {more.items.map((item) => (
+        <li>
+          <h3><a href={pagePath(lang, item.to)}>{item.title}</a></h3>
+          <p>{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Split>
+  <Dusk ways={helpWays(lang)} lang={lang} />
 </BaseLayout>
+
+<style>
+  .after {
+    margin-top: var(--space-5);
+  }
+  :global(.more) {
+    padding-top: 0;
+  }
+  li p {
+    margin-top: var(--space-1);
+  }
+  h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    color: inherit;
+    text-decoration-color: var(--dawn-apricot);
+  }
+  h3 a:hover {
+    color: var(--red);
+  }
+</style>

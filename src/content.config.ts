@@ -15,26 +15,22 @@ import { glob } from 'astro/loaders';
 const crit = z.object({ text: z.string().optional(), todo: z.string().optional() });
 
 const sectionSchema = z.discriminatedUnion('kind', [
+  /** Home: one thing said briefly, with a link to the page that says it in full. */
   z.object({
     id: z.string(),
-    kind: z.literal('phases-mini'),
+    kind: z.literal('teaser'),
     heading: z.string(),
     body: z.string(),
-    marginalia: z.string().optional(),
-    todo: z.string().optional(),
+    /** One line used where another page points here. */
+    short: z.string(),
+    cta: z.string(),
+    to: z.enum(['philosophy', 'the-school', 'roadmap']),
   }),
   z.object({
     id: z.string(),
-    kind: z.literal('doors'),
-    heading: z.string().optional(),
-    items: z.array(
-      z.object({
-        title: z.string(),
-        text: z.string(),
-        to: z.enum(['philosophy', 'join', 'find-a-place']),
-        shape: z.enum(['page', 'hand', 'house']),
-      }),
-    ),
+    kind: z.literal('links'),
+    heading: z.string(),
+    items: z.array(z.object({ title: z.string(), text: z.string(), to: z.enum(['learning-from', 'notes', 'people']) })),
   }),
   z.object({
     id: z.string(),
@@ -49,6 +45,8 @@ const sectionSchema = z.discriminatedUnion('kind', [
     kind: z.literal('belief'),
     heading: z.string(),
     quote: z.string(),
+    /** The five boughs of the banyan. */
+    branches: z.array(z.string()).length(5),
     body: z.string(),
     marginalia: z.string().optional(),
     todo: z.string().optional(),
@@ -140,31 +138,9 @@ const sectionSchema = z.discriminatedUnion('kind', [
   }),
   z.object({
     id: z.string(),
-    kind: z.literal('callout'),
-    heading: z.string().optional(),
-    body: z.string(),
-    todo: z.string().optional(),
-  }),
-  z.object({
-    id: z.string(),
     kind: z.literal('criteria'),
     heading: z.string(),
     items: z.array(crit),
-    todo: z.string().optional(),
-  }),
-  z.object({
-    id: z.string(),
-    kind: z.literal('notesPreview'),
-    heading: z.string(),
-    lead: z.string().optional(),
-    items: z.array(
-      z.object({
-        tag: z.string(),
-        title: z.string(),
-        summary: z.string(),
-        toSection: z.string(),
-      }),
-    ),
     todo: z.string().optional(),
   }),
   z.object({
@@ -220,19 +196,7 @@ const pages = defineCollection({
     hero: z
       .object({
         wordmark: z.string(),
-        sub: z.string(),
         line: z.string(),
-        promise: z.string(),
-      })
-      .optional(),
-    /** Home page only: the dream, in sentences lifted from the philosophy page. */
-    dream: z
-      .object({
-        belief: z.string(),
-        heading: z.string(),
-        future: z.string(),
-        gather: z.string(),
-        branches: z.array(z.string()).length(5),
       })
       .optional(),
     sections: z.array(sectionSchema),

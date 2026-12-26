@@ -20,57 +20,27 @@ interface Props {
 const { name, city, cityTodo, doing, doingTodo, todo, lang } = Astro.props;
 ---
 
-<div class="person-row">
-  <p class="person-row__name">{name}</p>
-  <p class="person-row__meta">
-    {city && <span class="person-row__city">{city}</span>}
-    {city && doing && <span class="person-row__sep" aria-hidden="true">·</span>}
-    {doing && <span class="person-row__doing" set:html={mdInline(doing)} />}
-  </p>
+<div>
+  <p class="person__name" lang="en">{name}</p>
+  {city && <p class="person__city">{city}</p>}
+  {doing && <p set:html={mdInline(doing)} class="person__doing" />}
   <TodoBlock text={cityTodo} lang={lang} />
   <TodoBlock text={doingTodo} lang={lang} />
   <TodoBlock text={todo} lang={lang} />
 </div>
 
 <style>
-  .person-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-1);
-    padding-block: var(--person-row-pad);
-  }
-
-  .person-row__name {
-    margin: 0;
+  .person__name {
     font-family: var(--font-display);
-    font-size: var(--step-2);
+    font-weight: var(--font-weight-display);
+    font-size: var(--step-3);
     line-height: var(--leading-heading);
-    color: var(--ink);
   }
-
-  .person-row__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0;
-    font-size: var(--step-0);
-    color: var(--ink-soft);
+  .person__doing::first-letter {
+    text-transform: uppercase;
   }
-
-  .person-row__city {
-    font-weight: var(--font-weight-semibold);
-    color: var(--ink);
-  }
-
-  .person-row__sep {
-    color: var(--haldi-deep);
-  }
-
-  @media (min-width: 56rem) {
-    .person-row {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: baseline;
-      gap: var(--grid-gap);
-    }
+  .person__city {
+    margin-top: var(--space-1);
+    color: var(--graphite-soft);
   }
 </style>

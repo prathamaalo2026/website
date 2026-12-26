@@ -15,7 +15,10 @@ const rows = [0, 1, 2, 3, 4, 5, 6];
   </svg>
   <div class="container yard__copy">
     <h2 class="yard__title" id={`${id}-title`}>{heading}</h2>
-    <p>{body}</p>
+    <div>
+      <p>{body}</p>
+      <slot />
+    </div>
   </div>
   <svg class="yard__scene" viewBox="0 0 1600 470" aria-hidden="true" focusable="false">
     <circle cx="800" cy="470" r="420" fill="var(--on-night)" fill-opacity=".45" />
@@ -97,9 +100,9 @@ const rows = [0, 1, 2, 3, 4, 5, 6];
   .yard { position: relative; overflow: hidden; background: var(--dawn-apricot); color: var(--earth); }
   .yard__edge { position: absolute; top: -1px; left: 0; width: 100%; height: clamp(2rem, 6.9vw, 6.9rem); max-width: none; }
   .yard__copy { position: relative; padding-top: clamp(4.5rem, 10vw, 9.5rem); display: grid; gap: var(--space-4) var(--space-7); }
-  .yard__title { font-size: var(--step-6); line-height: 1.2; color: var(--earth); }
-  :lang(bn) .yard__title { line-height: 1.4; }
-  .yard__copy p { max-width: 46ch; font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
+  .yard__title { font-size: var(--step-6); color: var(--earth); }
+  .yard__copy :global(a) { --link: var(--earth); margin-top: var(--space-4); }
+  .yard__copy p { max-width: 46ch; font-size: var(--step-2); }
   .yard__scene { display: block; position: relative; left: 50%; width: max(100%, 76rem); max-width: none; height: auto; margin-top: clamp(-1rem, 1vw, 1rem); transform: translateX(-50%); }
   .yard__out { position: absolute; bottom: -1px; left: 0; width: 100%; height: clamp(1.4rem, 4.3vw, 4.3rem); max-width: none; background: linear-gradient(var(--trees), var(--trees)) bottom / 100% 0 no-repeat; }
   .yard__scene { margin-bottom: clamp(0.6rem, 2vw, 2rem); }
@@ -124,7 +127,7 @@ const rows = [0, 1, 2, 3, 4, 5, 6];
   @keyframes yard-wind { from { transform: skewX(-4deg); } to { transform: skewX(7deg); } }
 
   @media (min-width: 56rem) {
-    .yard__copy { grid-template-columns: 5fr 7fr; align-items: start; }
+    .yard__copy { grid-template-columns: 5fr 7fr; align-items: baseline; }
   }
   @media (max-width: 40rem) {
     .yard__scene { left: 0; transform: translateX(-12%); }

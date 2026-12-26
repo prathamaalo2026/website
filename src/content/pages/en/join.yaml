@@ -7,17 +7,18 @@ sections:
     kind: roles
     items:
       - title: Legal and registration help
-        text: "we need someone who understands trusts and societies in West Bengal."
-        note: "Most needed right now."
+        text: "We need someone who understands trusts and societies in West Bengal."
+        note: "Most needed right now"
       - title: Teachers and education people
-        text: "tell us what works in real classrooms."
+        text: "Tell us what works in real classrooms."
       - title: Field contacts in rural Bengal
-        text: "help us meet families, schools and organisations."
+        text: "Help us meet families, schools and organisations."
       - title: Makers of learning material
-        text: "illustrators, writers, film-makers, people who can explain science with a trick."
+        text: "Illustrators, writers, film-makers, and people who can explain science with a trick."
       - title: College students
-        text: "short projects that can count towards social-service credits or a winter internship."
+        text: "Take on a short project that can count towards social-service credits or a winter internship."
   - id: form
     kind: formHandoff
-    body: "The form asks your name, contact, city, the languages you read and speak, roughly how many hours a week you can give, and what you'd like to do. It takes about five minutes. Someone from the group will write back within 72 hours."
+    heading: Tell us about yourself
+    body: "It takes about five minutes. Someone from the group will write back within 72 hours."
     form: membership

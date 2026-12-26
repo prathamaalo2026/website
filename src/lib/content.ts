@@ -11,13 +11,10 @@ export interface SectionBase {
 }
 
 export type Section =
-  | (SectionBase & { kind: 'phases-mini'; heading: string; body: string })
-  | (SectionBase & {
-      kind: 'doors';
-      items: { title: string; text: string; to: PageSlug; shape: 'page' | 'hand' | 'house' }[];
-    })
+  | (SectionBase & { kind: 'teaser'; heading: string; body: string; short: string; cta: string; to: PageSlug })
+  | (SectionBase & { kind: 'links'; heading: string; items: { title: string; text: string; to: PageSlug }[] })
   | (SectionBase & { kind: 'story'; heading: string; paragraphs: string[] })
-  | (SectionBase & { kind: 'belief'; heading: string; quote: string; body: string })
+  | (SectionBase & { kind: 'belief'; heading: string; quote: string; body: string; branches: string[] })
   | (SectionBase & {
       kind: 'principles';
       heading: string;
@@ -54,14 +51,7 @@ export type Section =
       items: { title: string; text: string; note?: string }[];
     })
   | (SectionBase & { kind: 'formHandoff'; heading?: string; body: string; form: 'membership' | 'place' })
-  | (SectionBase & { kind: 'callout'; heading?: string; body: string })
   | (SectionBase & { kind: 'criteria'; heading: string; items: { text?: string; todo?: string }[] })
-  | (SectionBase & {
-      kind: 'notesPreview';
-      heading: string;
-      lead?: string;
-      items: { tag: string; title: string; summary: string; toSection: string }[];
-    })
   | (SectionBase & {
       kind: 'fieldNote';
       tag: string;
@@ -90,8 +80,7 @@ export interface PageData {
   title: string;
   lede?: string;
   teamNote?: string;
-  hero?: { wordmark: string; sub: string; line: string; promise: string };
-  dream?: { belief: string; heading: string; future: string; gather: string; branches: string[] };
+  hero?: { wordmark: string; line: string };
   sections: Section[];
 }
 
@@ -114,7 +103,7 @@ export async function getOtherPage(lang: Lang, page: PageSlug): Promise<PageEntr
   return entry ? { id: entry.id, data: entry.data as unknown as PageData } : null;
 }
 
-/** Phase list shared with the home page's RoadPhases mini. */
+/** Phase list shared with the road on the home page. */
 export async function getPhases(lang: Lang) {
   const roadmap = await getPage(lang, 'roadmap');
   const phasesSection = roadmap.data.sections.find((s) => s.kind === 'phases');
@@ -122,16 +111,6 @@ export async function getPhases(lang: Lang) {
     throw new Error(`roadmap.${lang} is missing its phases section`);
   }
   return phasesSection.items;
-}
-
-/** Applied-learning 3-step items shared with the home page's interactive switcher. */
-export async function getHands(lang: Lang) {
-  const school = await getPage(lang, 'the-school');
-  const handsSection = school.data.sections.find((s) => s.kind === 'hands');
-  if (!handsSection || handsSection.kind !== 'hands') {
-    throw new Error(`the-school.${lang} is missing its hands section`);
-  }
-  return handsSection.items;
 }
 
 export function hasTodo(value: unknown): boolean {
