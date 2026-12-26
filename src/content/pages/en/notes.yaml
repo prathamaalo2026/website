@@ -1,7 +1,7 @@
 page: notes
 lang: en
 title: Field notes
-lede: "Working reflections from our weekly meetings, study of rural school models, and open questions on the ground."
+lede: "What we are talking about in our weekly meetings, what we are learning from rural schools, and the questions we have not answered yet."
 teamNote: "TODO(team): add dated notes from village visits and pilot circles once field trips begin."
 sections:
   - id: people-before-buildings
@@ -11,29 +11,29 @@ sections:
     lead: "A school does not begin when walls go up. Our four-phase plan gives about five years from 2026 to learn on the ground first."
     paragraphs:
       - "We live across Kolkata, Chennai, Murshidabad and elsewhere, meeting online every week while everyone keeps their regular work. Before we ask any family to trust us with their children's schooling, we need teachers, field contacts, illustrators, and legal help who understand trusts and societies in West Bengal."
-      - "In our discussions, we have kept coming back to starting small — perhaps with evening learning circles run by local young people long before any permanent building exists."
+      - "In our discussions we keep coming back to starting small, perhaps with evening learning circles run by local young people, long before any permanent building exists."
     linkLabel: "See the four-phase road ahead"
     linkTo: roadmap
-    marginalia: "We publish what is still open alongside what is decided, rather than pretending a five-year effort is ready today."
+    marginalia: "We publish what is still open next to what is decided. A five-year effort is not ready today, and we would rather say so."
   - id: other-schools-to-bengal
     kind: fieldNote
-    tag: "Models · Research notes"
+    tag: "Other schools · Research notes"
     title: "What other schools taught us, and where Bengal is different"
     lead: "The schools that inspire us showed how a student-run residential community can tie learning to climate and daily life. Rural Bengal sets a very different test."
     paragraphs:
-      - "Together with Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, and Krishnamurti Foundation schools, student-run residential communities shaped our first compass."
-      - "At the same time, Bengal's heat, monsoon, floods, and river erosion are nothing like a cold mountain desert. Our children will be younger, we will work in Bengali and home languages, and we have explicitly ruled out high-fee models."
+      - "Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Pathshala in Vadodara, the Krishnamurti Foundation schools and student-run residential communities all shaped our early thinking."
+      - "But Bengal's heat, monsoon, floods, and river erosion are nothing like a cold mountain desert. Our children will be younger, we will work in Bengali and home languages, and we have ruled out high-fee models."
     linkLabel: "Who we're learning from"
     linkTo: learning-from
     marginalia: "These schools inspire our thinking; we have no formal connection with any of them."
   - id: hands-and-language
     kind: fieldNote
-    tag: "Pedagogy · Open inquiry"
+    tag: "How children learn · Open questions"
     title: "Hands first, mother tongue, and what we still don't know"
-    lead: "Younger children learn by making — cooking, building, clay, and simple science — before heavy reading and writing."
+    lead: "Younger children learn by making things before they do heavy reading and writing: cooking, building, clay, and simple science."
     paragraphs:
-      - "Our Applied Learning Model moves from hands first to practical skills with equal dignity, and then earning while learning for older students. Using NIOS (the National Institute of Open Schooling) would let students earn a nationally recognised certificate without forcing our timetable into a conventional exam mould."
-      - "Much stays open: which rural Bengal district fits best, at what age children should join, whether we register as a trust or a society, and how we support tribal home languages such as Santali alongside Bengali."
+      - "We picture it in three steps: hands first, then practical skills with equal dignity, then earning while learning for older students. Using NIOS (the National Institute of Open Schooling) would let students earn a nationally recognised certificate without forcing our timetable into a conventional exam mould."
+      - "Much is still open: which district of rural Bengal fits best, at what age children should join, whether we register as a trust or a society, and how we support tribal home languages such as Santali alongside Bengali."
     linkLabel: "Read about the school we dream of"
     linkTo: the-school
-    marginalia: "Have classroom or rural Bengal field experience? Write to us or share a few hours via Join us."
+    marginalia: "Have classroom or rural Bengal field experience? Write to us, or give a few hours through Join us."

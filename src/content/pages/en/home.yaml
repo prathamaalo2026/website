@@ -3,30 +3,40 @@ lang: en
 title: Pratham Aalo · প্রথম আলো
 hero:
   wordmark: প্রথম আলো
-  sub: Pratham Aalo · Dawn
   line: "We are a small group of friends and family working towards a school in rural Bengal where children learn with their hands, in their own language, and grow up confident in who they are."
-  promise: "Sometimes all a child needs is a chance, a community, and a place to begin."
-# Sentences below are taken word for word from the philosophy page.
-dream:
-  belief: "Nobody should feel invisible."
-  heading: "Our dream is simple."
-  future: "We dream of a future where learning is connected to life, where communities nurture talent, and where people are encouraged to discover who they are rather than merely fit into paths decided for them."
-  gather: "We hope to create places that bring together learning, work, culture, nature and community."
-  branches: ["Learning", "Work", "Culture", "Nature", "Community"]
+# Home says each thing once and briefly. The page it links to says it in full.
 sections:
-  - id: doors
-    kind: doors
-    heading: Three ways in
+  - id: dream
+    kind: teaser
+    heading: "Nobody should feel invisible."
+    body: "Many of us saw bright, hardworking people lose confidence because they had no place where they felt seen and supported. We hope to create such places, bringing together learning, work, culture, nature and community."
+    short: "Our story, the ten ways we try to work together, and what we will not do."
+    cta: What we believe
+    to: philosophy
+  - id: school
+    kind: teaser
+    heading: The school we dream of
+    body: "It does not exist yet. We are working towards a residential school for the children who need one most, where they learn by making things, are taught in Bengali and their home language, and help run the place themselves."
+    short: "Who it is for, how children would live and learn there, and what we don't know yet."
+    cta: How the school would work
+    to: the-school
+  - id: road
+    kind: teaser
+    heading: Where we are today
+    body: "We are in the first of four phases: finding our people. We would rather build something that lasts than build it quickly."
+    short: "Four phases, what we have decided, and what is still open."
+    cta: See the whole road
+    to: roadmap
+  - id: more
+    kind: links
+    heading: More about us
     items:
-      - title: What we believe
-        text: "Our story, our values, and the school we dream of."
-        to: philosophy
-        shape: page
-      - title: Join us
-        text: "Teach, research, write, draw, or help us with the paperwork. A few hours a month is enough."
-        to: join
-        shape: hand
-      - title: Know a place?
-        text: "We're looking for land or a building in rural West Bengal. Tell us what you know."
-        to: find-a-place
-        shape: house
+      - title: Who we're learning from
+        text: "Some of the schools and people who have done this before us."
+        to: learning-from
+      - title: Field notes
+        text: "What we are reading, discussing and still working out."
+        to: notes
+      - title: Who we are
+        text: "Volunteers in Chennai, Kolkata, Murshidabad and elsewhere."
+        to: people

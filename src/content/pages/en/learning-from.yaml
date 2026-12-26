@@ -1,41 +1,41 @@
 page: learning-from
 lang: en
 title: Who we're learning from
-lede: "We are not inventing this from nothing. These are some of the people and places we are learning from."
+lede: "We are not starting from nothing. These are some of the people and places we are learning from."
 sections:
   - id: barefoot-college
     kind: model
     name: Barefoot College, Tilonia
     meta: "Rajasthan, 1972"
-    body: "rural people trained as solar engineers, teachers and builders; campus built by its own students."
+    body: "Trains rural people as solar engineers, teachers and builders. Its campus was built by its own students."
   - id: vigyan-ashram
     kind: model
     name: Vigyan Ashram, Pabal
     meta: "Maharashtra"
-    body: "learning science and technology by doing real work for the village."
+    body: "Teaches science and technology through real work for the village."
   - id: kiss
     kind: model
     name: KISS, Bhubaneswar
     meta: "Odisha"
-    body: "residential education with vocational training for tribal children."
+    body: "Offers residential education with vocational training for tribal children."
   - id: kfi
     kind: model
     name: Krishnamurti Foundation schools
-    body: "learning without fear or comparison. We're also clear we don't want their high-fee model."
+    body: "Schools built on learning without fear or comparison. We are also clear that we don't want their high-fee model."
   - id: pathshala
     kind: model
     name: Pathshala (Srotoshwini Trust)
     meta: "Vadodara, Gujarat, 2013"
-    body: "started as a mobile school for migrant and street children, now a residential learning centre at Lasundra combining project-based learning with NIOS."
+    body: "Started as a mobile school for migrant and street children. It is now a residential learning centre at Lasundra that combines project-based learning with NIOS."
   - id: pathashaala-kfi
     kind: model
     name: Pathashaala (KFI)
     meta: "Vallipuram, Chengalpattu, 2010"
-    body: "a Krishnamurti Foundation residential school built around mixed-age groups, shared community work, and off-grid solar and composting systems."
+    body: "A Krishnamurti Foundation residential school built around mixed-age groups, shared community work, and off-grid solar and composting systems."
   - id: secmol
     kind: model
     name: SECMOL, Ladakh
     body: "The Students' Educational and Cultural Movement of Ladakh was started in 1988 by Sonam Wangchuk and a group of young Ladakhis who were frustrated that most students in Ladakh were failing their Class 10 exams. Its campus at Phey, near Leh, was built with low-cost traditional methods and is heated by the sun. Around seventy young people live there each year and run it themselves, with responsibilities that rotate. Its Foundation Year is a year-long residential course."
-    borrow: "student-run living; learning tied to the land and climate; respect for local language and culture."
-    different: "our children will be younger; Bengal's heat, floods and river erosion are not Ladakh's cold; we'll work in Bengali."
+    borrow: "Student-run living, learning tied to the land and climate, and respect for local language and culture."
+    different: "Our children will be younger. Bengal's heat, floods and river erosion are not Ladakh's cold. We will work in Bengali."
     source: https://secmol.org

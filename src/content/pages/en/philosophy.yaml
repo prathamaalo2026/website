@@ -6,45 +6,46 @@ sections:
     kind: story
     heading: Our story
     paragraphs:
-      - "Growing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. Not because they lacked talent, but because they lacked opportunities, guidance, encouragement, or simply a place where they felt seen and supported."
+      - "Growing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. They had the talent. What they lacked was opportunity, guidance, encouragement, or simply a place where they felt seen and supported."
       - "Then we came across people and schools that chose to build such places for others. That idea stayed with us."
-      - "Our dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local realities, welcomes different kinds of talent, and helps people discover confidence in themselves."
+      - "Our dream is simple. We want to find out what a meaningful learning community could look like in rural and remote Bengal: one that is rooted in local life, welcomes different kinds of talent, and helps people find confidence in themselves."
       - "We don't have a master plan. We are learning as we go."
-    marginalia: "Started by family and friends between Chennai and West Bengal, still in Phase 1: finding our people."
+    marginalia: "Started by family and friends between Chennai and West Bengal. We are still in Phase 1: finding our people."
   - id: what-we-believe
     kind: belief
     heading: What we believe
     quote: "Nobody should feel invisible. Sometimes all a child needs is a chance, a community, and a place to begin."
-    body: "We dream of a future where learning is connected to life, where communities nurture talent, and where people are encouraged to discover who they are rather than merely fit into paths decided for them. We hope to create places that bring together learning, work, culture, nature and community."
+    body: "We dream of a future where learning is connected to life, where communities nurture talent, and where people are encouraged to discover who they are rather than fit into paths decided for them. We hope to create places that bring together learning, work, culture, nature and community."
+    branches: ["Learning", "Work", "Culture", "Nature", "Community"]
   - id: how-we-work-together
     kind: principles
     heading: How we work together
     items:
       - title: Curiosity over certainty
-        text: "we value questions as much as answers."
+        text: "We value questions as much as answers."
       - title: People before positions
-        text: "disagreement is welcome; disrespect is not."
+        text: "Disagreement is welcome. Disrespect is not."
       - title: Learning by doing
-        text: "through action, trying, reflecting."
+        text: "We act, we try things, and then we think about what happened."
       - title: Progress over perfection
-        text: "small sincere steps over grand plans."
+        text: "Small, sincere steps matter more than grand plans."
       - title: Shared ownership
-        text: "this belongs to everyone who contributes."
+        text: "This belongs to everyone who contributes."
       - title: Openness
-        text: "we share what we learn and decide."
+        text: "We share what we learn and what we decide."
       - title: Collaboration over competition
         text: ""
       - title: Respect for diversity
-        text: "different backgrounds are a strength."
+        text: "Different backgrounds are a strength."
       - title: Space to fail and grow
-        text: "it's safe to try, fail, and try again."
+        text: "It is safe to try, fail, and try again."
       - title: Rooted in purpose
-        text: "what we do should be good for people and places around us."
+        text: "What we do should be good for the people and places around us."
     closing: "Be curious. Be kind. Take initiative. Share what you learn. Leave things better than you found them."
   - id: what-we-will-not-do
     kind: bullets
     heading: What we will not do
     items:
       - "We won't teach any religion as the truth. Our school will be secular and science-minded."
-      - "We won't take children away from their roots. Children should be free to stay in their village or go to the city."
+      - "We won't take children away from their roots. They should be free to stay in their village or go to the city."
       - "We won't publish photos of children without written permission from their families."

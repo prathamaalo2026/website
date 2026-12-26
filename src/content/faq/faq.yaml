@@ -212,7 +212,7 @@ items:
     q_en: "Can I enrol my child?"
     q_bn: "আমার সন্তানকে কি ভর্তি করাতে পারি?"
     ask: ["admission", "how to apply for admission", "admission date", "admission form", "ভর্তি কবে শুরু", "ভর্তি কীভাবে হবে", "bhorti kobe", "amar meye ke bhorti"]
-    a_en: "Not yet — there's no school to enrol in. Please write to us so we can stay in touch."
+    a_en: "Not yet. There's no school to enrol in. Please write to us so we can stay in touch."
     a_bn: "এখনও নয়। ভর্তি হওয়ার মতো স্কুলই এখনও তৈরি হয়নি। আমাদের লিখুন, যোগাযোগ থাকবে।"
     page: contact
     next: [when, age, contact]
@@ -378,7 +378,7 @@ items:
     q_en: "Can I donate?"
     q_bn: "আমি কি টাকা দিয়ে সাহায্য করতে পারি?"
     ask: ["Do you take donations", "how to send money", "bank account", "UPI", "fund you", "CSR funding", "আমি কিছু টাকা দিতে চাই", "দান করতে চাই", "taka dite chai", "donation"]
-    a_en: "Not yet. We don't accept money until we're a registered organisation. You can help with time instead — see Join us."
+    a_en: "Not yet. We don't accept money until we're a registered organisation. You can help with time instead. See Join us."
     a_bn: "এখনই নয়। নথিভুক্ত না হওয়া পর্যন্ত আমরা টাকা নিই না। তবে সময় দিয়ে সাহায্য করতে পারেন। 'যুক্ত হোন' পাতাটা দেখুন।"
     page: join
     next: [volunteer, roles, ngo]

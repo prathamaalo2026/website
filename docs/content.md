@@ -7,13 +7,16 @@ Rules:
 - This file is also the main source for Jonaki's knowledge base. Every sentence here is something Jonaki may say.
   Don't put anything here that isn't true.
 - Public pages carry no "we don't take money" lines (Saswata, Dec 2026). Jonaki still answers honestly if asked.
-- The home page (`src/content/pages/*/home.yaml`) only re-cuts sentences from "What we believe" and "The school".
+- The home page (`src/content/pages/*/home.yaml`) only shortens what other pages say. Jonaki does not read it, except the hero line.
 
 ---
 
 > **Bengali, December 2026.** All Bengali page copy was rewritten into plainer চলিত ভাষা. The current wording lives in
 > `src/content/pages/bn/`, `src/i18n/ui.ts` and `src/content/faq/faq.yaml`; the Bengali below is the earlier version,
-> kept for comparison. The English below is still the reference for meaning.
+> kept for comparison.
+>
+> **English, December 2026.** The English was tightened too, with no change of fact. The current wording lives in
+> `src/content/pages/en/` and `src/i18n/ui.ts`; the English below stays as the reference for meaning.
 
 ## Global
 

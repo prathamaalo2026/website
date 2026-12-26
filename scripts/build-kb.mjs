@@ -41,7 +41,7 @@ const PAGES = [
 ];
 const LANGS = ['en', 'bn'];
 
-const SKIP_KEYS = new Set(['id', 'kind', 'to', 'toSection', 'linkTo', 'shape', 'form', 'source', 'todo', 'page', 'marginalia']);
+const SKIP_KEYS = new Set(['id', 'kind', 'to', 'toSection', 'linkTo', 'branches', 'form', 'source', 'todo', 'page', 'marginalia']);
 
 function hasTodo(value) {
   return typeof value === 'string' && value.includes('TODO(team)');
@@ -119,7 +119,7 @@ function buildChunks() {
       }
 
       for (const section of data.sections || []) {
-        if (section.kind === 'notesPreview') continue; // preview of /notes; full chunks live on /notes
+        if (section.kind === 'teaser' || section.kind === 'links') continue; // home only points at pages; the full chunks live there
         if (hasTodo(section.todo)) continue; // whole section unconfirmed
         const text = textOf(section);
         if (!text) continue;

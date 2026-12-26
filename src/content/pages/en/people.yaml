@@ -9,29 +9,29 @@ sections:
     items:
       - name: Akib
         city: Murshidabad
-        doing: "ground research"
+        doing: "Ground research"
         todo: "TODO(team): surname spelling"
       - name: Julie Mukherjee
         city: Chennai
         doingTodo: "TODO(team): what she does"
       - name: Payel Ray
         cityTodo: "TODO(team): city"
-        doing: "school teacher; classroom ideas"
+        doing: "School teacher; brings classroom ideas"
       - name: Pragati Thapa
         cityTodo: "TODO(team): city"
         doingTodo: "TODO(team): what she does"
       - name: Ritika (Bristi)
         cityTodo: "TODO(team): city"
-        doing: "fine arts"
+        doing: "Fine arts"
       - name: Saswata Subhra Sengupta
         city: Kolkata
-        doing: "website, tools, systems"
+        doing: "Website, tools and systems"
       - name: Sudeshna Barat
         city: Kolkata
-        doing: "turning the vision into a plan"
+        doing: "Turns the vision into a plan"
       - name: Sulagna Barat (Nipa)
         city: Chennai
-        doing: "started the group; outside relationships"
+        doing: "Started the group; looks after outside relationships"
       - name: Sumanta Mukherjee
         city: Chennai
         doingTodo: "TODO(team): what he does"
