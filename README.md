@@ -87,9 +87,8 @@ For production, set these in **Vercel → Project → Settings → Environment V
    in `src/content/faq/faq.yaml` (skipped while its top-level `todo` is set).
 2. Splits by section id into chunks, pairs EN/BN by the same id, and adds the fixed `core-facts` chunk from
    `src/content/jonaki/core-facts.yaml`.
-3. Writes `src/generated/kb.json` and `src/generated/kb-hash.txt`. The current size (~2.0k EN / ~3.4k BN tokens) is
-   under the 6,000-token threshold, so `stats.mode` is `all` (whole language sent each time); MiniSearch retrieval
-   exists as the fallback when the KB grows.
+3. Writes `src/generated/kb.json` and `src/generated/kb-hash.txt`. The size (~5.9k EN / ~9.4k BN tokens) does
+   not affect what a question costs: MiniSearch picks the passages that bear on it, within `LIMITS.knowledgeTokens`.
 
 After any content or FAQ edit, run `npm run build` (or `npm run build:kb`) and commit the regenerated files.
 
@@ -107,11 +106,10 @@ With `npm run dev` running and a key in `.env`:
 
 **Groq free tier limits (observed Dec 2026).** Responses from the test key's Groq account showed
 `openai/gpt-oss-120b` limited to **8,000 tokens/minute** and 100 requests per quota window (the reset timer was
-hours away). Measured request sizes: one English answer uses ~4.9k input tokens (system prompt ~3.1k, 27 KB chunks
-~1.8k), one Bengali answer ~6.8k input tokens (Bengali tokenises less efficiently), before completion tokens and
-before the LLM judge. The judge (`groq:openai/gpt-oss-120b`) runs on the same key and model, so with 8k TPM:
+hours away). One answer now uses about 1.5k–1.9k tokens in all
+(measured December 2026; it was ~4.9k when the whole knowledge base was sent), and an exact match in the question bank
+uses none. Over the limit, `openai/gpt-oss-20b` answers from its own budget. The judge (`groq:openai/gpt-oss-120b`) runs on the same key and model, so with 8k TPM:
 
-- A judged Bengali case cannot fit in one minute's budget; B01 failed with `model_429` on repeated runs.
 - The full `npm run eval` (128 cases × 3 repeats, plus judge calls) is not practical on this tier. It needs a paid
   Groq tier or a key with higher token limits; then run it unpaced with `npm run eval`.
 

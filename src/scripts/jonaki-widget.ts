@@ -16,6 +16,8 @@ interface JonakiConfig {
     from: string;
     you: string;
     assistantName: string;
+    next: string;
+    retry: string;
   };
 }
 
@@ -30,6 +32,7 @@ interface ApiResponse {
   reply: string;
   citations: string[];
   sources?: Source[];
+  next?: string[];
   reply_lang?: string;
   signature?: string;
 }
@@ -64,9 +67,11 @@ function parseConfig(root: HTMLElement): JonakiConfig {
       tooLong: 'Please keep your message under 600 characters.',
       networkError: "Jonaki couldn't answer just now. Please try again in a little while.",
       thinking: 'Jonaki is thinking…',
-      from: 'From:',
+      from: 'Read more',
       you: 'You',
       assistantName: 'Jonaki',
+      next: 'Ask next',
+      retry: 'Try again',
     },
   };
   try {
@@ -115,6 +120,8 @@ export function initJonaki(root: HTMLElement): JonakiApi {
     if (counter) {
       counter.textContent = `${formatNumber(len, config.lang)}/${formatNumber(MAX_CHARS, config.lang)}`;
       counter.classList.toggle('is-over', len > MAX_CHARS);
+      // The count only matters near the limit.
+      counter.hidden = len < MAX_CHARS - 150;
     }
     if (len <= MAX_CHARS && errorEl && !errorEl.hidden && errorEl.dataset.kind === 'too-long') {
       errorEl.hidden = true;
@@ -137,6 +144,38 @@ export function initJonaki(root: HTMLElement): JonakiApi {
 
   const scrollToEnd = () => {
     log.scrollTop = log.scrollHeight;
+  };
+
+  /** Show a new answer from its first line, not its last. */
+  const scrollToRow = (row: HTMLElement) => {
+    const asked = row.previousElementSibling as HTMLElement | null;
+    log.scrollTop = (asked ?? row).offsetTop - log.offsetTop;
+  };
+
+  const makeChip = (label: string, onClick: () => void): HTMLButtonElement => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'jonaki__chip';
+    chip.textContent = label;
+    chip.addEventListener('click', onClick);
+    return chip;
+  };
+
+  /** Follow-up questions belong to the latest answer only. */
+  const clearNext = () => log.querySelectorAll('.jonaki__next').forEach((el) => el.remove());
+
+  const appendNext = (row: HTMLElement, questions: string[]) => {
+    if (questions.length === 0) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'jonaki__next';
+    const label = document.createElement('p');
+    label.className = 'jonaki__suggest-label';
+    label.textContent = config.replies.next;
+    const chips = document.createElement('div');
+    chips.className = 'jonaki__chips';
+    questions.forEach((q) => chips.append(makeChip(q, () => void send(q))));
+    wrap.append(label, chips);
+    row.append(wrap);
   };
 
   const makeWho = (label: string): HTMLParagraphElement => {
@@ -165,16 +204,20 @@ export function initJonaki(root: HTMLElement): JonakiApi {
     if (sources && sources.length > 0) {
       const p = document.createElement('p');
       p.className = 'jonaki__sources';
-      p.append(document.createTextNode(`${config.replies.from} `));
-      sources.forEach((source, index) => {
-        if (index > 0) p.append(document.createTextNode(', '));
+      const label = document.createElement('span');
+      label.textContent = config.replies.from;
+      p.append(label);
+      const seen = new Set<string>();
+      sources.forEach((source) => {
+        if (source.id === 'core-facts' || seen.has(source.title)) return;
+        seen.add(source.title);
         const a = document.createElement('a');
         const href = typeof source.url === 'string' ? source.url : '';
         a.href = href.startsWith('/') ? href : '#';
         a.textContent = source.title || source.id;
         p.append(a);
       });
-      row.append(p);
+      if (seen.size > 0) row.append(p);
     }
 
     log.append(row);
@@ -277,11 +320,23 @@ export function initJonaki(root: HTMLElement): JonakiApi {
     input.value = '';
     updateCounter();
     if (suggestions) suggestions.hidden = true;
+    clearNext();
 
     appendMessage('user', text);
     history.push({ role: 'user', content: text });
     const thinkingRow = appendThinking();
     setBusy(true);
+
+    /** Say what happened and offer the same question again; it leaves the history until then. */
+    const fail = (message: string, sources?: Source[]) => {
+      history.pop();
+      const row = appendMessage('notice', message, sources);
+      const chips = document.createElement('div');
+      chips.className = 'jonaki__chips jonaki__next';
+      chips.append(makeChip(config.replies.retry, () => void send(text)));
+      row.append(chips);
+      scrollToRow(row);
+    };
 
     try {
       const response = await fetch('/api/jonaki', {
@@ -303,9 +358,11 @@ export function initJonaki(root: HTMLElement): JonakiApi {
       }
       thinkingRow.remove();
       if (data.status === 'error' || data.status === 'rate_limited') {
-        appendMessage('notice', data.reply);
+        fail(data.reply, data.sources);
       } else {
-        appendMessage('assistant', data.reply, data.status === 'answered' ? data.sources : undefined);
+        const row = appendMessage('assistant', data.reply, data.status === 'answered' ? data.sources : undefined);
+        appendNext(row, Array.isArray(data.next) ? data.next.filter((q) => typeof q === 'string') : []);
+        scrollToRow(row);
         history.push({
           role: 'assistant',
           content: data.reply,
@@ -316,7 +373,7 @@ export function initJonaki(root: HTMLElement): JonakiApi {
       }
     } catch {
       thinkingRow.remove();
-      appendMessage('notice', config.replies.networkError);
+      fail(config.replies.networkError);
     } finally {
       setBusy(false);
       if (isOpen) input.focus();
@@ -324,6 +381,10 @@ export function initJonaki(root: HTMLElement): JonakiApi {
   };
 
   closeBtn?.addEventListener('click', close);
+  // A source on the page already open is behind the panel, so step aside.
+  log.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('.jonaki__sources a')) close();
+  });
   panel.addEventListener('keydown', onPanelKeydown);
 
   form.addEventListener('submit', (event) => {

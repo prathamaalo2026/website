@@ -11,6 +11,8 @@
 
 export const MODELS = {
   answer: 'openai/gpt-oss-120b',
+  /** Used when the first answer model is over its budget or unreachable. Its budget is separate. */
+  answerFallback: 'openai/gpt-oss-20b',
   injection: 'meta-llama/llama-prompt-guard-2-86m',
   policy: 'openai/gpt-oss-safeguard-20b',
 } as const;
@@ -28,6 +30,9 @@ export const LIMITS = {
   /** Reply schema max length. */
   maxReplyChars: 900,
   maxCitations: 4,
+  /** Knowledge sent with one question, besides the core facts (docs §4). */
+  knowledgeTokens: 1100,
+  knowledgeChunks: 7,
   /** Sliding-window limits per client (docs §5.2). */
   perMinute: 8,
   perDay: 60,

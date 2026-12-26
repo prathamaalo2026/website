@@ -246,10 +246,13 @@ const faq = defineCollection({
     items: z.array(
       z.object({
         id: z.string(),
-        q: z.string(),
+        q_en: z.string(),
+        q_bn: z.string(),
+        ask: z.array(z.string()),
         a_en: z.string(),
         a_bn: z.string(),
         page: z.string(),
+        next: z.array(z.string()).max(3),
       }),
     ),
   }),

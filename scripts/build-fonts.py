@@ -28,9 +28,10 @@ OUT = os.path.join(ROOT, "public", "fonts")
 BENGALI = "U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+09E6-09EF"
 # OpenType features the Bengali shaper (Indic engine) actually uses. Dropping the rest
 # trims ~10% from each Bengali file without touching any conjunct or mark placement.
+# Keep abvm and blwm: they place vowel signs, and without them the sign in "যুক্ত" lands under the next letter.
 BENGALI_FEATURES = (
     "ccmp,locl,nukt,akhn,rphf,pref,blwf,abvf,half,pstf,vatu,cjct,init,pres,abvs,blws,"
-    "psts,haln,calt,liga,clig,rlig,mark,mkmk,kern,dist,curs"
+    "psts,haln,calt,liga,clig,rlig,mark,mkmk,abvm,blwm,kern,dist,curs"
 )
 LATIN = (
     "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,"

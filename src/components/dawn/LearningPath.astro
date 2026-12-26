@@ -5,16 +5,16 @@
  * gamchha woven in the second are what is on the stall in the third.
  */
 import { pagePath, ui, type Lang } from '../../i18n/ui';
-interface Props { heading: string; items: { lead: string; text: string }[]; lang: Lang }
-const { heading, items, lang } = Astro.props;
+interface Props { heading: string; items: { lead: string; text: string }[]; lang: Lang; id?: string; more?: boolean }
+const { heading, items, lang, id = 'learning', more = true } = Astro.props;
 const t = ui[lang];
 const warp = Array.from({ length: 15 }, (_, i) => 96 + i * 12);
 const weft = Array.from({ length: 11 }, (_, i) => 236 - i * 13);
 ---
 
-<section class="path" id="learning" aria-labelledby="path-title" data-scene>
+<section class="path" id={id} aria-labelledby={`${id}-title`} data-scene>
   <div class="container">
-    <h2 class="path__title" id="path-title">{heading}</h2>
+    <h2 class="path__title" id={`${id}-title`}>{heading}</h2>
     <div class="path__walk">
       <svg class="path__thread" viewBox="0 0 1000 1500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
@@ -98,23 +98,23 @@ const weft = Array.from({ length: 11 }, (_, i) => 236 - i * 13);
         </li>
       </ol>
     </div>
-    <p class="path__more"><a href={pagePath(lang, 'the-school')}>{t.learning.linkLabel}</a></p>
+    {more && <p class="path__more"><a href={pagePath(lang, 'the-school')}>{t.learning.linkLabel}</a></p>}
   </div>
 </section>
 
 <style>
-  .path { padding-block: 0 clamp(4rem, 8vw, 7rem); overflow: clip; }
-  .path__title { max-width: 16ch; font-size: var(--step-6); }
-  .path__walk { position: relative; margin-top: clamp(2.5rem, 6vw, 5rem); }
+  .path { padding-block: 0 clamp(3rem, 6vw, 5rem); overflow: clip; }
+  .path__title { max-width: 22ch; font-size: var(--step-6); }
+  .path__walk { position: relative; margin-top: clamp(2rem, 4vw, 3rem); }
   .path__thread { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-  .path__list { position: relative; list-style: none; display: grid; gap: clamp(4rem, 9vw, 7.5rem); }
+  .path__list { position: relative; list-style: none; display: grid; gap: clamp(2.5rem, 4vw, 3.5rem); }
   .path__step { display: grid; gap: var(--space-5); align-items: center; }
   .path__art { width: min(100%, 27rem); height: auto; overflow: visible; }
   .path__words { max-width: 27rem; background: var(--paper); padding-block: var(--space-3); }
   .path__words h3 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.25; }
   :lang(bn) .path__words h3 { line-height: 1.4; }
   .path__words p { margin-top: var(--space-3); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
-  .path__more { margin-top: clamp(3rem, 6vw, 5rem); font-weight: var(--font-weight-semibold); }
+  .path__more { margin-top: var(--space-6); font-weight: var(--font-weight-semibold); }
   .path__more a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
 
   .path__spin path { stroke-dasharray: 16 34; animation: wheel 1.6s linear infinite; }

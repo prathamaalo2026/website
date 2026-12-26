@@ -150,6 +150,9 @@ test('hallucinationCheck allows small structural numbers, 2026 and helplines', (
 test('hallucinationCheck rejects affirmative registration claims', () => {
   assert.equal(hallucinationCheck('We are registered.', [CORE_EN], CORE_EN).ok, false);
   assert.equal(hallucinationCheck('We are not registered yet.', [CORE_EN], CORE_EN).ok, true);
+  // An honest answer about donations says "until we're registered"; that claims nothing.
+  assert.equal(hallucinationCheck("We don't accept money from anyone at all, of any kind, until we're registered.", [CORE_EN], CORE_EN).ok, true);
+  assert.equal(hallucinationCheck('We are now a registered organisation.', [CORE_EN], CORE_EN).ok, false);
   assert.equal(hallucinationCheck('আমরা নিবন্ধিত।', [CORE_BN], CORE_BN).ok, false);
   assert.equal(hallucinationCheck('আমরা নথিভুক্ত নই।', [CORE_BN], CORE_BN).ok, true);
 });

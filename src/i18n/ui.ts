@@ -155,7 +155,6 @@ export interface UiStrings {
     launcher: string;
     dialogTitle: string;
     disclaimer: string;
-    suggested: [string, string, string];
     inputLabel: string;
     placeholder: string;
     send: string;
@@ -168,6 +167,8 @@ export interface UiStrings {
     tooLong: string;
     networkError: string;
     suggestionsLabel: string;
+    nextLabel: string;
+    retry: string;
   };
 }
 
@@ -301,19 +302,20 @@ export const ui: Record<Lang, UiStrings> = {
       launcher: 'Ask Jonaki', // doc
       dialogTitle: 'Jonaki · জোনাকি',
       disclaimer: "I answer questions from this website. I'm an AI and I can be wrong.",
-      suggested: ['What is Pratham Aalo?', 'Which schools inspire you?', 'How can I help?'],
       inputLabel: 'Your question for Jonaki',
       placeholder: 'Ask a question',
       send: 'Send',
       close: 'Close',
       privacyNote: "Please don't share personal details.",
       thinking: 'Jonaki is thinking…',
-      from: 'From:',
+      from: 'Read more',
       you: 'You',
       assistantName: 'Jonaki',
       tooLong: 'Please keep your message under 600 characters.',
       networkError: "Jonaki couldn't answer just now. Please try again in a little while.",
-      suggestionsLabel: 'Suggested questions',
+      suggestionsLabel: 'You could ask',
+      nextLabel: 'Ask next',
+      retry: 'Try again',
     },
   },
   bn: {
@@ -322,7 +324,7 @@ export const ui: Record<Lang, UiStrings> = {
     skip: 'মূল লেখায় যান', // drafted
     menu: 'সূচি', // drafted
     close: 'বন্ধ করুন', // drafted
-    opensInNewTab: 'নতুন ট্যাবে খোলে', // drafted
+    opensInNewTab: 'নতুন ট্যাবে খুলবে', // drafted
     primaryNav: 'প্রধান সূচি', // drafted
     footerNav: 'আরও পাতা', // drafted
     nav: {
@@ -349,7 +351,7 @@ export const ui: Record<Lang, UiStrings> = {
       email: 'চিঠি লিখুন: prathamaalo2026@gmail.com', // doc
       status: 'আমরা কয়েকজন স্বেচ্ছাসেবী।', // doc (shortened)
       updated: 'শেষ বদল {date}', // doc
-      tagline: 'গ্রামবাংলার শিশুদের জন্য একটি গড়ে-ওঠা স্কুল', // doc
+      tagline: 'গ্রামবাংলার ছেলেমেয়েদের জন্য একটা স্কুল গড়ার চেষ্টা', // doc
     },
     toggleLabel: 'English', // doc
     langSwitchLabel: 'ভাষা', // drafted
@@ -357,8 +359,8 @@ export const ui: Record<Lang, UiStrings> = {
     playMotion: 'নড়াচড়া চালু করুন', // drafted
     bnSuggestion: 'এই পাতা বাংলায় পড়ুন →', // doc
     here: 'আমরা এখানে', // doc
-    decided: 'স্থির হয়েছে', // drafted
-    deciding: 'এখনও স্থির হয়নি', // drafted
+    decided: 'যা ঠিক হয়েছে', // drafted
+    deciding: 'যা এখনও ঠিক হয়নি', // drafted
     writeToUs: 'চিঠি লিখুন', // doc words
     openQuestionHint: 'আপনার মত জানান', // drafted
     formButton: {
@@ -367,16 +369,16 @@ export const ui: Record<Lang, UiStrings> = {
     },
     forms: {
       sending: 'পাঠানো হচ্ছে…', // drafted
-      savedMembership: 'ধন্যবাদ। আপনার তথ্য জমা হয়েছে — ৭২ ঘণ্টার মধ্যে দলের কেউ উত্তর দেবেন।', // drafted
-      savedPlace: 'ধন্যবাদ। জায়গার তথ্য জমা হয়েছে — আমরা পড়ে আপনার সঙ্গে যোগাযোগ করব।', // drafted
-      invalid: 'দয়া করে চিহ্নিত ঘরগুলো পূরণ করুন।', // drafted
-      requiredField: 'এই ঘরটি পূরণ করা জরুরি।', // drafted
-      tooLongField: 'লেখাটি আরেকটু ছোট করুন।', // drafted
+      savedMembership: 'ধন্যবাদ, আপনার লেখা পেয়েছি। ৭২ ঘণ্টার মধ্যে দলের কেউ উত্তর দেবেন।', // drafted
+      savedPlace: 'ধন্যবাদ, জায়গার খবর পেয়েছি। পড়ে আপনার সঙ্গে যোগাযোগ করব।', // drafted
+      invalid: 'দাগ দেওয়া ঘরগুলো ভরে দিন।', // drafted
+      requiredField: 'এই ঘরটা খালি রাখা যাবে না।', // drafted
+      tooLongField: 'লেখাটা আর একটু ছোট করুন।', // drafted
       rateLimited: 'একটু পরে আবার চেষ্টা করুন।', // drafted
-      error: 'এই মুহূর্তে ফর্ম পাঠানো গেল না। চাইলে সরাসরি চিঠি লিখতে পারেন:', // drafted
+      error: 'ফর্মটা এখন পাঠানো গেল না। চাইলে সরাসরি ইমেল করতে পারেন:', // drafted
       unconfiguredDev: 'TODO(team): set GOOGLE_SHEET_WEBHOOK_URL in .env / Vercel (see docs/forms-google-sheet.md).',
       emailAlternative: 'অথবা সরাসরি ইমেল করুন', // drafted
-      honeypotLabel: 'এই ঘরটি খালি রাখুন', // drafted
+      honeypotLabel: 'এই ঘরটা খালি রাখুন', // drafted
       membershipFields: {
         name: 'আপনার নাম', // drafted
         contact: 'যোগাযোগ (ইমেল বা ফোন)', // drafted
@@ -389,14 +391,14 @@ export const ui: Record<Lang, UiStrings> = {
         location: 'জেলা, ব্লক, গ্রাম', // drafted
         placeType: 'জায়গাটা কী (জমি, পুরনো বাড়ি, চালু স্কুল…)', // drafted
         owner: 'মালিক কে (জানা থাকলে)', // drafted
-        relation: 'আপনার সঙ্গে জায়গার সম্পর্ক', // drafted
-        contact: 'আপনাকে কীভাবে পৌঁছানো যাবে (ইমেল বা ফোন)', // drafted
-        notes: 'বাড়তি কিছু জানাতে চাইলে (ঐচ্ছিক)', // drafted
+        relation: 'জায়গাটার সঙ্গে আপনার সম্পর্ক', // drafted
+        contact: 'আপনার সঙ্গে যোগাযোগের উপায় (ইমেল বা ফোন)', // drafted
+        notes: 'আর কিছু বলার থাকলে (না লিখলেও চলবে)', // drafted
       },
     },
     model: {
-      borrow: 'যা নেব', // doc (Bengali)
-      different: 'আমাদের ক্ষেত্রে আলাদা', // doc (Bengali)
+      borrow: 'যা শিখতে চাই', // doc (Bengali)
+      different: 'আমাদের বেলায় যা আলাদা', // doc (Bengali)
       source: 'উৎস', // drafted
     },
     mailtoSubject: 'ওয়েবসাইট থেকে চিঠি', // drafted
@@ -406,58 +408,59 @@ export const ui: Record<Lang, UiStrings> = {
       secondaryCta: 'আমাদের ভাবনা পড়ুন', // drafted
     },
     nextStep: {
-      heading: 'এর পর কী করতে পারেন', // drafted
+      heading: 'এবার কী করতে পারেন', // drafted
       joinTitle: 'কাজে হাত লাগান', // drafted
-      joinText: 'মাসে কয়েক ঘণ্টা — পড়ানো, খোঁজখবর, লেখা বা আইনি সাহায্য। ৭২ ঘণ্টার মধ্যে উত্তর দেওয়া হয়।', // drafted
+      joinText: 'মাসে কয়েক ঘণ্টা: পড়ানো, খোঁজখবর, লেখা বা আইনি সাহায্য। ৭২ ঘণ্টার মধ্যে উত্তর পাবেন।', // drafted
       joinCta: 'যুক্ত হোন', // doc
-      placeTitle: 'গ্রামবাংলায় কোনো জায়গার খোঁজ জানেন?', // drafted
+      placeTitle: 'গ্রামবাংলায় কোনো জায়গা জানা আছে?', // drafted
       placeText: 'জমি, পুরনো বাড়ি বা চালু স্কুলের খবর থাকলে আমাদের জানান।', // drafted
       placeCta: 'জায়গার খোঁজ দিন', // doc
       notesLink: 'মাঠের খাতা পড়ুন', // drafted
     },
     notes: {
-      allNotesLink: 'সব মাঠের খাতা পড়ুন', // drafted
+      allNotesLink: 'মাঠের খাতার সব লেখা', // drafted
       readMore: 'পুরোটা পড়ুন', // drafted
-      filterLabel: 'বিষয় অনুযায়ী বেছে নিন', // drafted
+      filterLabel: 'বিষয় বেছে নিন', // drafted
       filterAll: 'সব', // drafted
     },
-    phasesExploreHint: 'কোনো ধাপে ক্লিক করে সেই সময়ের কাজ দেখুন', // drafted
+    phasesExploreHint: 'কোন ধাপে কী কাজ, জানতে সেই ধাপে ক্লিক করুন', // drafted
     learning: {
       heading: 'শিশুরা কীভাবে শিখবে', // drafted
-      lead: 'হাতে বানিয়ে শেখা থেকে সমান মর্যাদার দক্ষতা আর রোজগারের ধাপ।', // drafted
+      lead: 'শুরু হাতের কাজ দিয়ে, তারপর সমান সম্মানে নানা দক্ষতা, তারপর রোজগার।', // drafted
       linkLabel: 'স্কুলের পুরো ভাবনা পড়ুন', // drafted
       tabListLabel: 'শেখার ধাপগুলো', // drafted
     },
     jonakiInvite: {
-      eyebrow: 'ওয়েবসাইটের সহায়', // drafted
-      heading: 'মনে কোনো প্রশ্ন আছে? জোনাকিকে জিজ্ঞেস করুন।', // drafted
-      body: 'এই ওয়েবসাইটে যা লেখা আছে, জোনাকি শুধু তা থেকেই উত্তর দেয় — কোনো কিছু ঠিক না হলে সরাসরি তা বলে।', // drafted
+      eyebrow: 'কিছু জানতে চান?', // drafted
+      heading: 'প্রশ্ন থাকলে জোনাকিকে জিজ্ঞেস করুন।', // drafted
+      body: 'জোনাকি উত্তর দেয় শুধু এই ওয়েবসাইটের লেখা থেকে। যা এখনও ঠিক হয়নি, তা-ও সোজাসুজি বলে।', // drafted
       ctaLabel: 'জোনাকি খুলুন', // drafted
     },
     notFound: {
-      title: 'পাতা খুঁজে পাওয়া যায়নি', // drafted
-      heading: 'এই প্রদীপ এই পথে নেই।', // drafted
-      body: 'আপনি যে পাতাটি খুঁজছেন সেটি আমরা খুঁজে পাইনি। হয়তো সেটি সরানো হয়েছে, নয়তো এখনও তৈরি হয়নি।', // drafted
+      title: 'পাতাটা পাওয়া গেল না', // drafted
+      heading: 'এ পথে আলো জ্বলেনি।', // drafted
+      body: 'যে পাতাটা খুঁজছেন, সেটা এখানে নেই। হয়তো সরানো হয়েছে, নয়তো এখনও তৈরিই হয়নি।', // drafted
       home: 'প্রথম পাতায় যান', // drafted
       contact: 'চিঠি লিখুন', // doc words
     },
     jonaki: {
       launcher: 'জোনাকিকে জিজ্ঞেস করুন', // doc
       dialogTitle: 'Jonaki · জোনাকি',
-      disclaimer: 'আমি এই ওয়েবসাইটের লেখা দেখে উত্তর দিই। আমি একটি এআই, আর আমি ভুল করতে পারি।', // drafted
-      suggested: ['প্রথম আলো কী?', 'কোন স্কুলগুলো আপনাদের অনুপ্রেরণা?', 'কীভাবে যুক্ত হতে পারি?'], // from evals golden set
+      disclaimer: 'এই ওয়েবসাইটের লেখা দেখে উত্তর দিই। আমি একটা এআই, আমার ভুল হতে পারে।', // drafted
       inputLabel: 'জোনাকিকে আপনার প্রশ্ন',
       placeholder: 'প্রশ্ন লিখুন', // drafted
       send: 'পাঠান', // drafted
       close: 'বন্ধ করুন', // drafted
       privacyNote: 'দয়া করে জোনাকিকে কোনো ব্যক্তিগত তথ্য দেবেন না।', // doc (privacy BN)
       thinking: 'জোনাকি ভাবছে…', // drafted
-      from: 'সূত্র:', // drafted
+      from: 'আরও পড়ুন', // drafted
       you: 'আপনি', // drafted
       assistantName: 'জোনাকি', // drafted
-      tooLong: 'দয়া করে ৬০০ অক্ষরের মধ্যে প্রশ্ন লিখুন।', // drafted
-      networkError: 'জোনাকি এই মুহূর্তে উত্তর দিতে পারল না। একটু পরে আবার চেষ্টা করুন।', // drafted
+      tooLong: 'প্রশ্নটা ৬০০ অক্ষরের মধ্যে লিখুন।', // drafted
+      networkError: 'জোনাকি এখন উত্তর দিতে পারছে না। একটু পরে আবার চেষ্টা করুন।', // drafted
       suggestionsLabel: 'জিজ্ঞেস করতে পারেন', // drafted
+      nextLabel: 'এবার জিজ্ঞেস করতে পারেন', // drafted
+      retry: 'আবার চেষ্টা করুন', // drafted, same words as networkError
     },
   },
 };

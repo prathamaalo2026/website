@@ -4,8 +4,8 @@
  * kites over the paddy, above what the school says about language and knowledge.
  */
 import { grass } from './scene';
-interface Props { heading: string; body: string; rootedHeading: string; rooted: string }
-const { heading, body, rootedHeading, rooted } = Astro.props;
+interface Props { heading: string; body: string; rootedHeading: string; rooted: string; above?: string }
+const { heading, body, rootedHeading, rooted, above = 'var(--paper)' } = Astro.props;
 const kites = [
   { l: 'অ', x: 690, y: 250, s: 1.5, c: 'var(--sun)', k: 'var(--on-night)', gx: 640 },
   { l: 'ক', x: 920, y: 130, s: 1.15, c: 'var(--dawn-gold)', k: 'var(--night)', gx: 760 },
@@ -17,7 +17,7 @@ const kites = [
 
 <section class="kites" aria-labelledby="kites-title" data-scene>
   <svg class="kites__edge" viewBox="0 0 1600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d="M0 0H1600V30C1330 104 1080 92 800 62S260 6 0 74z" fill="var(--paper)" />
+    <path d="M0 0H1600V30C1330 104 1080 92 800 62S260 6 0 74z" fill={above} />
   </svg>
   <svg class="kites__sky" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
     {kites.map((k, i) => (
@@ -53,8 +53,7 @@ const kites = [
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    min-height: 58rem;
-    margin-bottom: calc(clamp(2.5rem, 7.5vw, 7.5rem) * -1);
+    min-height: 48rem;
     background: var(--morning);
   }
   .kites__edge {
@@ -68,7 +67,7 @@ const kites = [
   .kites__sky {
     position: absolute;
     z-index: -1;
-    bottom: clamp(1.5rem, 5vw, 5rem);
+    bottom: 0;
     left: 50%;
     width: max(100%, 90rem);
     max-width: none;
@@ -80,9 +79,9 @@ const kites = [
   .kites__copy {
     display: grid;
     gap: var(--space-7);
-    padding-block: clamp(6rem, 14vw, 13rem) 20rem;
+    padding-block: clamp(5rem, 10vw, 9rem) 15rem;
   }
-  .kites__copy > div { max-width: 25rem; }
+  .kites__copy > div { max-width: 22rem; }
   .kites__title { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
   .kites__copy p { margin-top: var(--space-3); font-size: clamp(1.125rem, 1.5vw, 1.3rem); }
 
@@ -98,6 +97,6 @@ const kites = [
   @media (max-width: 56rem) {
     .kites { min-height: 0; }
     .kites__sky { width: 64rem; left: 0; transform: translateX(-46%); }
-    .kites__copy { padding-bottom: 36rem; }
+    .kites__copy { padding-bottom: 35rem; }
   }
 </style>

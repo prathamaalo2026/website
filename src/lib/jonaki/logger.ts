@@ -18,6 +18,8 @@ export interface JonakiLogFields {
   crisis_label?: boolean;
   personal_data?: boolean;
   retries?: number;
+  /** Where the words came from when not the first answer model. */
+  answered_by?: 'question_bank' | 'question_bank_offline' | 'fallback_model';
   fallback?: string;
   canary_leak?: boolean;
   rate_limited?: boolean;

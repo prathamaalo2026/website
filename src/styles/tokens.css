@@ -242,11 +242,12 @@
   --jonaki-launch-h: 48px;
   --jonaki-launch-shadow: none;
   --jonaki-launch-offset: var(--space-5);
-  --jonaki-panel-width: 24rem;
-  --jonaki-panel-height: min(38rem, calc(100dvh - var(--space-10)));
+  --jonaki-panel-width: 26rem;
+  --jonaki-panel-height: min(42rem, calc(100dvh - var(--space-10)));
   --jonaki-panel-pad: var(--space-4);
   --jonaki-gap: var(--space-3);
-  --jonaki-radius: var(--radius-1);
+  --jonaki-radius: 28px;         /* the chat window */
+  --jonaki-bubble: 22px;         /* chat bubbles, chips and the question field */
   --jonaki-msg-max: 92%;
   --jonaki-flame-duration: 0.9s;
 
