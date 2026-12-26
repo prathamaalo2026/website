@@ -1,7 +1,7 @@
 page: people
 lang: bn
 title: আমরা কারা
-lede: "আমরা থাকি চেন্নাই, কলকাতা, মুর্শিদাবাদ আর অন্য নানা জায়গায়; প্রতি সপ্তাহে অনলাইনে বসি।"
+lede: "আমরা থাকি চেন্নাই, কলকাতা, মুর্শিদাবাদ আর আরও নানা জায়গায়। প্রতি সপ্তাহে অনলাইনে একসঙ্গে বসি।"
 sections:
   - id: people
     kind: people
@@ -9,14 +9,14 @@ sections:
     items:
       - name: Akib
         city: মুর্শিদাবাদ
-        doing: "মাঠের খোঁজখবর"
+        doing: "এলাকায় ঘুরে খোঁজখবর"
         todo: "TODO(team): surname spelling"
       - name: Julie Mukherjee
         city: চেন্নাই
         doingTodo: "TODO(team): what she does"
       - name: Payel Ray
         cityTodo: "TODO(team): city"
-        doing: "স্কুলশিক্ষক; ক্লাসঘরের ভাবনা"
+        doing: "স্কুলে পড়ান; ক্লাস নিয়ে নানা ভাবনা জোগান"
       - name: Pragati Thapa
         cityTodo: "TODO(team): city"
         doingTodo: "TODO(team): what she does"
@@ -25,13 +25,13 @@ sections:
         doing: "চারুকলা"
       - name: Saswata Subhra Sengupta
         city: কলকাতা
-        doing: "ওয়েবসাইট, টুলস, সিস্টেম"
+        doing: "ওয়েবসাইট আর কারিগরি দিক"
       - name: Sudeshna Barat
         city: কলকাতা
-        doing: "ভাবনাকে পরিকল্পনায় রূপ দেওয়া"
+        doing: "ভাবনাকে পরিকল্পনার চেহারা দেওয়া"
       - name: Sulagna Barat (Nipa)
         city: চেন্নাই
-        doing: "দল শুরু করেছেন; বাইরের যোগাযোগ"
+        doing: "দলটা শুরু করেছেন; বাইরের সঙ্গে যোগাযোগ"
       - name: Sumanta Mukherjee
         city: চেন্নাই
         doingTodo: "TODO(team): what he does"

@@ -11,6 +11,10 @@ Rules:
 
 ---
 
+> **Bengali, December 2026.** All Bengali page copy was rewritten into plainer চলিত ভাষা. The current wording lives in
+> `src/content/pages/bn/`, `src/i18n/ui.ts` and `src/content/faq/faq.yaml`; the Bengali below is the earlier version,
+> kept for comparison. The English below is still the reference for meaning.
+
 ## Global
 
 | Key | EN | BN |

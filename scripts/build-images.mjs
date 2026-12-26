@@ -47,7 +47,7 @@ const MARK_SVG = readFileSync(join(PUBLIC, 'favicon.svg'), 'utf8').replace(
 function ogHtml(lang) {
   const isBn = lang === 'bn';
   const tagline = isBn
-    ? 'গ্রামবাংলার শিশুদের জন্য একটি গড়ে-ওঠা স্কুল'
+    ? 'গ্রামবাংলার ছেলেমেয়েদের জন্য একটা স্কুল গড়ার চেষ্টা'
     : 'A school-in-the-making for the children of rural Bengal';
   return `<!doctype html>
 <html lang="${isBn ? 'bn' : 'en'}">
