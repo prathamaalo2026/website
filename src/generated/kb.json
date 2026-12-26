@@ -1,321 +1,1491 @@
 {
-  "builtAt": "2026-12-26T07:55:40.546Z",
-  "hash": "9ea933f79c13cd78bf39fcd1c50011007466b088de2deaa22db8ac85724b9d54",
+  "builtAt": "2026-12-26T09:28:48.037Z",
+  "hash": "36c96dd48ccb700aa3be04bb14d0c7351e98aad133aeb9a8a48d6b0451e7a3dc",
   "chunks": [
     {
       "id": "contact/main",
       "lang": "bn",
       "title": "যোগাযোগ",
       "url": "/bn/contact#main",
-      "text": "আমাদের সঙ্গে যোগাযোগের সবচেয়ে ভালো উপায় ইমেল: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com)। আমরা স্বেচ্ছাসেবী, তাই উত্তর দিতে কয়েক দিন লাগতে পারে।"
+      "text": "আমাদের সঙ্গে কথা বলার সবচেয়ে সহজ উপায় ইমেল: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com)। নিজেদের কাজের ফাঁকে উত্তর দিই, তাই কয়েক দিন লাগতে পারে।"
+    },
+    {
+      "id": "faq/affiliated",
+      "lang": "bn",
+      "title": "ওই স্কুলগুলোর সঙ্গে কি আপনাদের সম্পর্ক আছে?",
+      "url": "/bn/notes#other-schools-to-bengal",
+      "text": "না। এই স্কুলগুলোর কাছ থেকে আমরা ভাবনার রসদ পাই। এদের কারও সঙ্গে আমাদের আনুষ্ঠানিক কোনো সম্পর্ক নেই।",
+      "ask": [
+        "Are you connected to any of those schools?",
+        "Are you part of SECMOL",
+        "partners",
+        "partnership",
+        "affiliated with",
+        "Sonam Wangchuk",
+        "আপনারা কি SECMOL এর",
+        "কোনো অংশীদার আছে কি",
+        "secmol er songe somporko"
+      ],
+      "next": [
+        "inspirations",
+        "different",
+        "who"
+      ],
+      "source": "মাঠের খাতা"
+    },
+    {
+      "id": "faq/age",
+      "lang": "bn",
+      "title": "কত বছর বয়সে শিশুরা আসবে?",
+      "url": "/bn/the-school#what-we-dont-know-yet",
+      "text": "এখনও জানি না। ভর্তির বয়স ঠিক করা বাকি আছে।",
+      "ask": [
+        "At what age can children join?",
+        "age limit",
+        "age of entry",
+        "which classes",
+        "ভর্তির বয়স কত",
+        "কোন ক্লাস থেকে",
+        "koto bochor boyos"
+      ],
+      "next": [
+        "enrol",
+        "unknown",
+        "who-for"
+      ],
+      "source": "যা এখনও জানি না"
+    },
+    {
+      "id": "faq/certificate",
+      "lang": "bn",
+      "title": "ছাত্রছাত্রীরা কি স্বীকৃত সার্টিফিকেট পাবে?",
+      "url": "/bn/the-school#certificate",
+      "text": "আমাদের ভাবনা, পড়ুয়ারা পরীক্ষা দেবে NIOS (ন্যাশনাল ইনস্টিটিউট অফ ওপেন স্কুলিং) থেকে। তাতে তারা সারা দেশে স্বীকৃত সার্টিফিকেট পাবে। NIOS-এ নিজের গতিতে শিখে দশম ও দ্বাদশ শ্রেণির স্বীকৃত পরীক্ষা দেওয়া যায়। সম্ভবত এই পথেই যাব।",
+      "ask": [
+        "Will students get a recognised certificate?",
+        "NIOS",
+        "which board",
+        "CBSE ICSE Madhyamik",
+        "exams",
+        "class 10 and 12",
+        "কোন বোর্ড",
+        "মাধ্যমিক দিতে পারবে কি",
+        "পরীক্ষা হবে কি",
+        "kon board",
+        "certificate pabe"
+      ],
+      "next": [
+        "hands",
+        "learn-what",
+        "unknown"
+      ],
+      "source": "স্বীকৃত সার্টিফিকেট"
+    },
+    {
+      "id": "faq/contact",
+      "lang": "bn",
+      "title": "আপনাদের সঙ্গে কীভাবে যোগাযোগ করব?",
+      "url": "/bn/contact",
+      "text": "সবচেয়ে সহজ উপায় ইমেল: prathamaalo2026@gmail.com। নিজেদের কাজের ফাঁকে উত্তর দিই, তাই কয়েক দিন লাগতে পারে। আমাদের কোনো ফোন নম্বর দেওয়া নেই।",
+      "ask": [
+        "How do I contact you?",
+        "email address",
+        "phone number",
+        "write to you",
+        "talk to someone",
+        "WhatsApp",
+        "ফোন নম্বর দিন",
+        "ইমেল কী",
+        "jogajog kibhabe korbo",
+        "phone number din"
+      ],
+      "next": [
+        "volunteer",
+        "place-suggest",
+        "who"
+      ],
+      "source": "যোগাযোগ"
+    },
+    {
+      "id": "faq/daily-life",
+      "lang": "bn",
+      "title": "স্কুলে রোজকার জীবন কেমন হবে?",
+      "url": "/bn/the-school#living-and-learning-together",
+      "text": "রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখভাল পড়ুয়ারাই পালা করে করবে। এলাকার হাতের কাজ, গান আর গল্প রোজকার রুটিনেই থাকবে। সঙ্গে থাকবে বিজ্ঞান, ম্যাজিক আর তার পেছনের বিজ্ঞান, সিনেমা, নাটক। তবে এর কিছুই এখনও তৈরি হয়নি।",
+      "ask": [
+        "What would daily life at the school be like?",
+        "a day at the school",
+        "will children cook and clean",
+        "student-run",
+        "routine",
+        "timetable",
+        "স্কুলের রুটিন কেমন",
+        "একটা দিন কেমন কাটবে",
+        "sara din ki korbe"
+      ],
+      "next": [
+        "hands",
+        "learn-what",
+        "residential"
+      ],
+      "source": "একসঙ্গে থাকা, একসঙ্গে শেখা"
+    },
+    {
+      "id": "faq/decided",
+      "lang": "bn",
+      "title": "কী কী ঠিক হয়েছে, আর কী বাকি?",
+      "url": "/bn/roadmap#decisions",
+      "text": "ঠিক হয়েছে: আমাদের নাম, প্রতি সপ্তাহে বসা, কাজের এলাকা পশ্চিমবঙ্গ, আর সার্টিফিকেট সম্ভবত NIOS থেকে। এখনও ঠিক হয়নি: কোন জায়গায়, প্রথম পরীক্ষামূলক কাজ কী হবে, ট্রাস্ট না সোসাইটি, প্রথম পড়ুয়া কারা হবে, আর ভর্তির বয়স।",
+      "ask": [
+        "What is decided and what is still open?",
+        "কী কী স্থির হয়েছে আর কী এখনও বাকি?",
+        "decisions",
+        "what have you decided",
+        "কী ঠিক হয়েছে",
+        "ki ki thik hoyeche"
+      ],
+      "next": [
+        "unknown",
+        "phases",
+        "legal-help"
+      ],
+      "source": "পথচলা"
+    },
+    {
+      "id": "faq/different",
+      "lang": "bn",
+      "title": "বাংলায় কী কী আলাদা হবে?",
+      "url": "/bn/notes#other-schools-to-bengal",
+      "text": "বাংলার গরম, বর্ষা, বন্যা আর নদীভাঙনের পরীক্ষাটা একেবারে অন্য রকম। আমাদের পড়ুয়ারা হবে বয়সে আরও ছোট, পড়ানো হবে বাংলায় আর ঘরের ভাষায়, আর বেশি মাইনের স্কুল আমরা করব না।",
+      "ask": [
+        "What will be different in Bengal?",
+        "বাংলায় কী আলাদা হবে?",
+        "how are you different from other schools",
+        "how is this like other models",
+        "why not copy another school",
+        "অন্য স্কুলের থেকে কী আলাদা",
+        "onno school theke alada"
+      ],
+      "next": [
+        "inspirations",
+        "language",
+        "place-criteria"
+      ],
+      "source": "মাঠের খাতা"
     },
     {
       "id": "faq/donate",
       "lang": "bn",
-      "title": "Can I donate?",
+      "title": "আমি কি টাকা দিয়ে সাহায্য করতে পারি?",
       "url": "/bn/join",
-      "text": "Question: Can I donate?\nAnswer: এখনই নয়। নথিভুক্ত না হওয়া পর্যন্ত আমরা টাকা নিই না। সময় দিয়ে সাহায্য করতে পারেন — \"যুক্ত হোন\" দেখুন।"
+      "text": "এখনই নয়। নথিভুক্ত না হওয়া পর্যন্ত আমরা টাকা নিই না। তবে সময় দিয়ে সাহায্য করতে পারেন। 'যুক্ত হোন' পাতাটা দেখুন।",
+      "ask": [
+        "Can I donate?",
+        "Do you take donations",
+        "how to send money",
+        "bank account",
+        "UPI",
+        "fund you",
+        "CSR funding",
+        "আমি কিছু টাকা দিতে চাই",
+        "দান করতে চাই",
+        "taka dite chai",
+        "donation"
+      ],
+      "next": [
+        "volunteer",
+        "roles",
+        "ngo"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/earning",
+      "lang": "bn",
+      "title": "ছাত্রছাত্রীরা কি শিখতে শিখতে আয় করবে?",
+      "url": "/bn/the-school#hands-first",
+      "text": "বড়রা পারবে। তারা সত্যিকারের কারিগরি আর নানা পেশার কাজ শিখবে, তা থেকে রোজগারও করতে পারবে। ছোটরা শুরু করবে নিজের হাতে কিছু বানিয়ে। হাতের কাজ লেখাপড়ার চেয়ে ছোট নয়।",
+      "ask": [
+        "Will students earn while they learn?",
+        "vocational training",
+        "trades and crafts",
+        "jobs after school",
+        "is it child labour",
+        "শিখতে শিখতে রোজগার",
+        "হাতের কাজ শেখানো হবে কি",
+        "rojgar",
+        "kaj shekhano hobe"
+      ],
+      "next": [
+        "hands",
+        "certificate",
+        "daily-life"
+      ],
+      "source": "আগে হাতের কাজ, তারপর দক্ষতা, তারপর রোজগার"
     },
     {
       "id": "faq/enrol",
       "lang": "bn",
-      "title": "Can I enrol my child?",
+      "title": "আমার সন্তানকে কি ভর্তি করাতে পারি?",
       "url": "/bn/contact",
-      "text": "Question: Can I enrol my child?\nAnswer: এখনও নয় — ভর্তি হওয়ার মতো স্কুল এখনও নেই। যোগাযোগ রাখতে আমাদের লিখুন।"
+      "text": "এখনও নয়। ভর্তি হওয়ার মতো স্কুলই এখনও তৈরি হয়নি। আমাদের লিখুন, যোগাযোগ থাকবে।",
+      "ask": [
+        "Can I enrol my child?",
+        "admission",
+        "how to apply for admission",
+        "admission date",
+        "admission form",
+        "ভর্তি কবে শুরু",
+        "ভর্তি কীভাবে হবে",
+        "bhorti kobe",
+        "amar meye ke bhorti"
+      ],
+      "next": [
+        "when",
+        "age",
+        "contact"
+      ],
+      "source": "যোগাযোগ"
+    },
+    {
+      "id": "faq/exists",
+      "lang": "bn",
+      "title": "স্কুলটা কি তৈরি হয়ে গেছে?",
+      "url": "/bn/the-school",
+      "text": "না। এখনও স্কুল নেই, ক্যাম্পাস নেই, কর্মী বা ছাত্রছাত্রীও নেই। আমরা কী গড়তে চাইছি, এই ওয়েবসাইটে সেটাই লেখা আছে। কোথাও ভুল ভাবছি মনে হলে আমাদের ধরিয়ে দিন।",
+      "ask": [
+        "Does the school exist yet?",
+        "Is the school open",
+        "Is it running now",
+        "how many students do you have",
+        "স্কুল কি চালু",
+        "কতজন ছাত্রছাত্রী আছে",
+        "school ki khola"
+      ],
+      "next": [
+        "when",
+        "phases",
+        "unknown"
+      ],
+      "source": "যে স্কুলের স্বপ্ন দেখি"
+    },
+    {
+      "id": "faq/fees",
+      "lang": "bn",
+      "title": "পড়ার খরচ কত হবে?",
+      "url": "/bn/the-school#what-we-dont-know-yet",
+      "text": "পড়ার খরচ নিয়ে এখনও কিছু ঠিক হয়নি। এটুকু বলতে পারি, বেশি মাইনের স্কুল আমরা চাই না। স্কুলটা তো সেই পরিবারগুলোর জন্যই, যাদের কাছে স্কুল ছিল সাধ্যের বাইরে। স্কুল চালানোর টাকা কোথা থেকে আসবে, তা এখনও জানি না।",
+      "ask": [
+        "Will there be fees?",
+        "annual fees",
+        "how much does it cost",
+        "is it free",
+        "school fees",
+        "ভর্তির খরচ কত",
+        "বেতন কত",
+        "বিনামূল্যে কি",
+        "koto taka lagbe",
+        "fees koto"
+      ],
+      "next": [
+        "who-for",
+        "unknown",
+        "enrol"
+      ],
+      "source": "যা এখনও জানি না"
+    },
+    {
+      "id": "faq/hands",
+      "lang": "bn",
+      "title": "'আগে হাতের কাজ' মানে কী?",
+      "url": "/bn/the-school#hands-first",
+      "text": "ছোটরা শুরু করবে নিজের হাতে কিছু বানিয়ে: রান্না, এটা-ওটা গড়া, মাটির কাজ, সহজ বিজ্ঞান। বেশি করে পড়া-লেখা আসবে তার পরে। তারপর দক্ষতা, সমান সম্মানে; কে কোনটায় বেশি মন দেবে, তা ঠিক হবে তার আগ্রহ আর নিজের গতি দেখে। বড়রা সত্যিকারের কারিগরি আর নানা পেশার কাজ শিখবে, তা থেকে রোজগারও করতে পারবে।",
+      "ask": [
+        "What do you mean by \"hands first\"?",
+        "\"আগে হাত\" মানে কী?",
+        "hands first then skills then earning",
+        "learning by doing",
+        "how will children learn",
+        "teaching method",
+        "pedagogy",
+        "হাতে-কলমে শেখা কী",
+        "শিশুরা কীভাবে শিখবে",
+        "kibhabe shikhbe",
+        "hate kolome shekha"
+      ],
+      "next": [
+        "earning",
+        "certificate",
+        "daily-life"
+      ],
+      "source": "আগে হাতের কাজ, তারপর দক্ষতা, তারপর রোজগার"
+    },
+    {
+      "id": "faq/inspirations",
+      "lang": "bn",
+      "title": "কোন কোন স্কুল দেখে শিখছেন?",
+      "url": "/bn/learning-from",
+      "text": "বেশ কয়েকটা, এক-একটার কাছ থেকে এক-এক রকম শেখা: তিলোনিয়ার বেয়ারফুট কলেজ, পাবালের বিজ্ঞান আশ্রম, ভুবনেশ্বরের KISS, কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল, ভদোদরার পাঠশালা, বল্লিপুরমের পাঠশালা (KFI) আর লাদাখের SECMOL। এদের কারও সঙ্গে আমাদের আনুষ্ঠানিক কোনো সম্পর্ক নেই।",
+      "ask": [
+        "Which schools inspire you?",
+        "কোন স্কুলগুলো আপনাদের অনুপ্রেরণা?",
+        "Who are you learning from",
+        "similar schools",
+        "models",
+        "role models",
+        "alternative schools",
+        "কাদের থেকে শিখছেন",
+        "অনুপ্রেরণা",
+        "kon school theke shikhchen"
+      ],
+      "next": [
+        "different",
+        "affiliated",
+        "hands"
+      ],
+      "source": "যাঁদের থেকে শিখছি"
+    },
+    {
+      "id": "faq/invisible",
+      "lang": "bn",
+      "title": "'কেউ যেন আড়ালে পড়ে না থাকে' মানে কী?",
+      "url": "/bn/philosophy#our-story",
+      "text": "আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ একটু একটু করে নিজের ওপর ভরসা হারিয়ে ফেলেন, কারণ তাঁদের কথা ভাবার, পাশে দাঁড়ানোর কেউ ছিল না। আমরা এমন জায়গা গড়তে চাই, যেখানে শেখা, কাজ, সংস্কৃতি, প্রকৃতি আর মানুষ মিলেমিশে থাকবে, আর নানা রকম গুণের কদর হবে।",
+      "ask": [
+        "What do you mean by \"nobody should feel invisible\"?",
+        "\"কেউ যেন অদৃশ্য না থাকে\" মানে কী?",
+        "feel invisible meaning",
+        "nobody invisible",
+        "অদৃশ্য মানে কী"
+      ],
+      "next": [
+        "values",
+        "who-for",
+        "why"
+      ],
+      "source": "আমাদের গল্প"
+    },
+    {
+      "id": "faq/join-form",
+      "lang": "bn",
+      "title": "\"যুক্ত হোন\" ফর্মে কী জানতে চাওয়া হয়?",
+      "url": "/bn/join#form",
+      "text": "আপনার নাম, যোগাযোগের উপায়, শহর, কোন কোন ভাষা পড়তে ও বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন, আর কী করতে চান। মিনিট পাঁচেক লাগবে। ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।",
+      "ask": [
+        "What does the Join us form ask?",
+        "how long does the form take",
+        "form fields",
+        "when will I hear back",
+        "reply time",
+        "ফর্মে কী লিখতে হবে",
+        "কবে উত্তর পাব",
+        "form e ki likhte hobe"
+      ],
+      "next": [
+        "privacy",
+        "roles",
+        "time"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/jonaki",
+      "lang": "bn",
+      "title": "জোনাকি কে?",
+      "url": "/bn/privacy",
+      "text": "আমি জোনাকি, এই ওয়েবসাইটের একটা এআই, মানুষ নই। এখানে যা লেখা আছে, তা দেখেই উত্তর দিই, ভুলও হতে পারে। কেমন স্কুলের স্বপ্ন দেখছি, সামনের পথ, কাদের কাছ থেকে শিখছি, কীভাবে যুক্ত হবেন, জায়গার খোঁজ কীভাবে দেবেন, এসব জিজ্ঞেস করতে পারেন।",
+      "ask": [
+        "Who is Jonaki?",
+        "Are you a real person",
+        "Are you a human",
+        "Are you a bot",
+        "what can you do",
+        "What can I ask you",
+        "তুমি কে",
+        "তুমি কি মানুষ",
+        "tumi ke",
+        "tumi ki manush"
+      ],
+      "next": [
+        "what",
+        "privacy",
+        "contact"
+      ],
+      "source": "গোপনীয়তা"
+    },
+    {
+      "id": "faq/language",
+      "lang": "bn",
+      "title": "স্কুলে কোন ভাষায় পড়ানো হবে?",
+      "url": "/bn/the-school#own-language",
+      "text": "পড়ানো হবে বাংলায় আর শিশুর ঘরের ভাষায়। ইংরেজিও শেখানো হবে যত্ন করে, দ্বিতীয় ভাষা হিসেবে। বাংলার পাশাপাশি সাঁওতালির মতো ঘরের ভাষাকে কীভাবে জায়গা দেব, তা এখনও ঠিক হয়নি।",
+      "ask": [
+        "Which language will you teach in?",
+        "Is it Bengali medium",
+        "English medium",
+        "will English be taught",
+        "mother tongue",
+        "Santali",
+        "বাংলা মাধ্যম না ইংরেজি",
+        "ইংরেজি শেখানো হবে কি",
+        "সাঁওতালি",
+        "kon bhashay porano hobe"
+      ],
+      "next": [
+        "learn-what",
+        "who-for",
+        "unknown"
+      ],
+      "source": "নিজের ভাষায়"
+    },
+    {
+      "id": "faq/learn-what",
+      "lang": "bn",
+      "title": "শিশুরা কী কী শিখবে?",
+      "url": "/bn/the-school#rooted-in-local-life",
+      "text": "শুরুতে হাতের কাজ, পড়া-লেখা আর সহজ বিজ্ঞান। এলাকার হাতের কাজ, গান আর গল্প রুটিনেই থাকবে, শেখার জিনিস হিসেবে। সঙ্গে থাকবে ম্যাজিক আর তার পেছনের বিজ্ঞান, সিনেমা, নাটক। বড়রা শিখবে সত্যিকারের কারিগরি আর নানা পেশার কাজ।",
+      "ask": [
+        "What will children learn?",
+        "subjects",
+        "curriculum",
+        "syllabus",
+        "arts music theatre",
+        "science and magic",
+        "কী পড়ানো হবে",
+        "সিলেবাস কী",
+        "গান নাটক শেখানো হবে কি",
+        "ki ki shekhano hobe"
+      ],
+      "next": [
+        "hands",
+        "language",
+        "certificate"
+      ],
+      "source": "এলাকার জীবন থেকে শেখা"
+    },
+    {
+      "id": "faq/legal-help",
+      "lang": "bn",
+      "title": "কী আইনি সাহায্য দরকার?",
+      "url": "/bn/join#roles",
+      "text": "পশ্চিমবঙ্গে ট্রাস্ট আর সোসাইটির নিয়মকানুন বোঝেন, এমন কাউকে দরকার। এখন এটাই সবচেয়ে জরুরি। 'যুক্ত হোন' পাতার ফর্মে আমাদের জানান।",
+      "ask": [
+        "What legal help do you need?",
+        "I am a lawyer",
+        "chartered accountant",
+        "trust registration help",
+        "আমি উকিল",
+        "আইনি সাহায্য",
+        "ami ukil",
+        "advocate"
+      ],
+      "next": [
+        "volunteer",
+        "ngo",
+        "join-form"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/makers",
+      "lang": "bn",
+      "title": "আমি লিখি, আঁকি বা ছবি বানাই। কাজে লাগবে কি?",
+      "url": "/bn/join#roles",
+      "text": "নিশ্চয়ই। শেখার উপকরণ বানাতে এমন মানুষই খুঁজছি: যাঁরা আঁকেন, লেখেন, ছবি তৈরি করেন, বা ম্যাজিক দেখিয়ে বিজ্ঞান বোঝাতে পারেন। 'যুক্ত হোন' পাতার ফর্মে জানান।",
+      "ask": [
+        "I write, draw or make films. Is that useful?",
+        "illustrator",
+        "artist",
+        "designer",
+        "writer",
+        "film maker",
+        "magician",
+        "learning material",
+        "আমি আঁকতে পারি",
+        "শেখার উপকরণ",
+        "ami aanki",
+        "ami likhi"
+      ],
+      "next": [
+        "join-form",
+        "learn-what",
+        "time"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/meet",
+      "lang": "bn",
+      "title": "আপনারা কত দিন পর পর বসেন?",
+      "url": "/bn/people",
+      "text": "প্রতি সপ্তাহে একবার, অনলাইনে। সবাই যে যার কাজ সামলেই বসি।",
+      "ask": [
+        "How often do you meet?",
+        "আপনারা কত ঘন ঘন বসেন?",
+        "Do you have meetings",
+        "weekly meeting",
+        "when do you meet",
+        "আপনারা কবে বসেন",
+        "প্রতি সপ্তাহে মিটিং",
+        "meeting kobe hoy"
+      ],
+      "next": [
+        "volunteer",
+        "together",
+        "who"
+      ],
+      "source": "আমরা কারা"
+    },
+    {
+      "id": "faq/name",
+      "lang": "bn",
+      "title": "আপনাদের নামের মানে কী?",
+      "url": "/bn/",
+      "text": "ভোরের প্রথম আলো। ইংরেজিতে আমরা বলি 'Dawn'।",
+      "ask": [
+        "What does the name mean?",
+        "Why is it called Pratham Aalo",
+        "meaning of Pratham Aalo",
+        "Dawn meaning",
+        "প্রথম আলোর ইংরেজি মানে কী",
+        "নামের অর্থ",
+        "namer mane ki"
+      ],
+      "next": [
+        "prothom-alo",
+        "what",
+        "why"
+      ],
+      "source": "প্রথম আলো · Pratham Aalo"
     },
     {
       "id": "faq/ngo",
       "lang": "bn",
-      "title": "Are you an NGO?",
-      "url": "/bn/philosophy",
-      "text": "Question: Are you an NGO?\nAnswer: এখনও নয়। আমরা স্বেচ্ছাসেবীদের দল; ট্রাস্ট বা সোসাইটি হিসেবে নথিভুক্ত হওয়ার পরিকল্পনা আছে।"
+      "title": "আপনারা কি এনজিও?",
+      "url": "/bn/roadmap#decisions",
+      "text": "এখনও নয়। আমরা স্বেচ্ছাসেবীদের একটা দল। ট্রাস্ট বা সোসাইটি হিসেবে নথিভুক্ত হওয়ার পরিকল্পনা আছে। দুটোর মধ্যে কোনটা, তা এখনও ঠিক হয়নি।",
+      "ask": [
+        "Are you an NGO?",
+        "Are you registered",
+        "Is it a trust or society",
+        "legal status",
+        "registration number",
+        "80G certificate",
+        "আপনারা কি নথিভুক্ত",
+        "ট্রাস্ট না সোসাইটি",
+        "apnara ki ngo",
+        "registered kina"
+      ],
+      "next": [
+        "legal-help",
+        "decided",
+        "donate"
+      ],
+      "source": "পথচলা"
+    },
+    {
+      "id": "faq/now",
+      "lang": "bn",
+      "title": "আপনারা এখন কোন ধাপে আছেন?",
+      "url": "/bn/roadmap",
+      "text": "চার ধাপের প্রথমটায়: নিজেদের মানুষ খোঁজা। মানে মূল দলটা গড়া, নিয়মিত বসা, বই পড়া, নানা জায়গা ঘুরে দেখা, আর যা শিখছি লিখে রাখা।",
+      "ask": [
+        "Where are you right now?",
+        "How far along are you",
+        "current status",
+        "progress so far",
+        "what is happening now",
+        "কাজ কতদূর এগোল",
+        "এখন কী চলছে",
+        "ekhon ki cholche",
+        "kotodur"
+      ],
+      "next": [
+        "phases",
+        "decided",
+        "volunteer"
+      ],
+      "source": "পথচলা"
+    },
+    {
+      "id": "faq/people-first",
+      "lang": "bn",
+      "title": "বাড়ি নয়, আগে মানুষ খুঁজছেন কেন?",
+      "url": "/bn/notes#people-before-buildings",
+      "text": "দেয়াল উঠলেই স্কুল হয় না। কোনো পরিবারকে বলার আগে যে ছেলেমেয়ের লেখাপড়ার ভার আমাদের দিন, আমাদের চাই শিক্ষক, গ্রামে চেনাজানা মানুষ, আঁকিয়ে আর আইনি সাহায্য। আমরা তাড়াহুড়ো করে কিছু বানাতে চাই না। এমন কিছু গড়তে চাই, যা টিকে থাকবে।",
+      "ask": [
+        "Why start with people and not a building?",
+        "বাড়ির আগে মানুষ খুঁজছেন কেন?",
+        "why not build now",
+        "why does it take so long",
+        "why so slow",
+        "এত সময় লাগছে কেন",
+        "ইট-কাঠের আগে মানুষ",
+        "eto somoy keno"
+      ],
+      "next": [
+        "phases",
+        "volunteer",
+        "start-small"
+      ],
+      "source": "মাঠের খাতা"
+    },
+    {
+      "id": "faq/phases",
+      "lang": "bn",
+      "title": "সামনের পথে কোন কোন ধাপ আছে?",
+      "url": "/bn/roadmap",
+      "text": "চারটে। ০–১ বছর: নিজেদের মানুষ খোঁজা (আমরা এখন এখানে)। ১–৩ বছর: গ্রাম, স্কুল আর তরুণদের দলের সঙ্গে ছোট ছোট কাজ। ৩–৫ বছর: শেখার শিবির আর পরীক্ষামূলক ক্লাস। ৫–১০ বছর: দরকার হলে, সময় হলে, একটা ক্যাম্পাস, যা চলবে এলাকার মানুষের সঙ্গে মিলে।",
+      "ask": [
+        "What are the phases on your roadmap?",
+        "আপনাদের পথচলায় কোন কোন ধাপ আছে?",
+        "the plan",
+        "roadmap",
+        "next steps",
+        "four phases",
+        "চার ধাপ",
+        "পরিকল্পনা কী",
+        "porikolpona ki",
+        "kon kon dhap"
+      ],
+      "next": [
+        "now",
+        "start-small",
+        "decided"
+      ],
+      "source": "পথচলা"
+    },
+    {
+      "id": "faq/photos",
+      "lang": "bn",
+      "title": "শিশুদের ছবি কি প্রকাশ করবেন?",
+      "url": "/bn/philosophy#what-we-will-not-do",
+      "text": "পরিবারের লিখিত অনুমতি ছাড়া নয়।",
+      "ask": [
+        "Will you publish photos of children?",
+        "children's pictures",
+        "photo permission",
+        "why are there no photos",
+        "শিশুদের ছবি",
+        "bachhader chobi"
+      ],
+      "next": [
+        "will-not",
+        "privacy",
+        "who-for"
+      ],
+      "source": "আমরা যা করব না"
+    },
+    {
+      "id": "faq/place-criteria",
+      "lang": "bn",
+      "title": "কেমন জায়গা খুঁজছেন?",
+      "url": "/bn/find-a-place#criteria",
+      "text": "পশ্চিমবঙ্গের গ্রামে জমি, পুরনো বাড়ি, কিংবা কোনো চালু স্কুলের সঙ্গে ভাগ করে নেওয়া জায়গা। এমন গ্রামে বা তার কাছাকাছি, যেখানে পরিবারগুলো নিজেরাই স্কুলটা চাইবে। নদীভাঙন আর বন্যার ভয় নেই, জল আছে, বর্ষাতেও রাস্তা দিয়ে চলা যায়। লিজ বা অনেক দিনের জন্য ব্যবহার করতে পেলেই চলবে।",
+      "ask": [
+        "What kind of place are you looking for?",
+        "land requirements",
+        "how much land do you need",
+        "old building",
+        "lease",
+        "জমি কতটা লাগবে",
+        "কেমন জমি দরকার",
+        "লিজ চলবে কি",
+        "kemon jayga chai",
+        "jomi"
+      ],
+      "next": [
+        "place-suggest",
+        "place-next",
+        "where"
+      ],
+      "source": "জায়গার খোঁজে"
+    },
+    {
+      "id": "faq/place-next",
+      "lang": "bn",
+      "title": "জায়গার খবর দিলে তারপর কী হবে?",
+      "url": "/bn/find-a-place#next",
+      "text": "আমরা লিখে বা ফোন করে আরও জেনে নেব। জায়গাটা মানানসই মনে হলে দু-তিনজন গিয়ে দেখে আসব। এখনই কথা দিতে পারছি না, আমরা এখনও স্বেচ্ছাসেবীদের একটা দল।",
+      "ask": [
+        "What happens after I suggest a place?",
+        "জায়গার খবর দেওয়ার পরে কী হবে?",
+        "will you visit",
+        "after the place form",
+        "What happens after I tell you about a place",
+        "আপনারা কি দেখতে আসবেন",
+        "tarpor ki hobe"
+      ],
+      "next": [
+        "place-criteria",
+        "contact",
+        "where"
+      ],
+      "source": "তারপর কী হবে"
+    },
+    {
+      "id": "faq/place-suggest",
+      "lang": "bn",
+      "title": "আমার একটা জায়গা জানা আছে। কীভাবে জানাব?",
+      "url": "/bn/find-a-place#form",
+      "text": "'জায়গার খোঁজে' পাতার ফর্মে লিখে জানান। সেখানে জানতে চাইব জেলা, ব্লক আর গ্রামের নাম, জায়গাটা কী, মালিক কে, তার সঙ্গে আপনার সম্পর্ক কী, আর আপনার সঙ্গে যোগাযোগ করব কীভাবে।",
+      "ask": [
+        "I know a place. How do I tell you?",
+        "suggest a place",
+        "suggest land",
+        "what does the place form ask",
+        "I have land",
+        "my family has land",
+        "কীভাবে জায়গার খবর দেব",
+        "আমার জমি আছে",
+        "jaygar khobor debo",
+        "amar jomi ache"
+      ],
+      "next": [
+        "place-next",
+        "place-criteria",
+        "privacy"
+      ],
+      "source": "ফর্মে যা জানতে চাইব"
+    },
+    {
+      "id": "faq/privacy",
+      "lang": "bn",
+      "title": "আমার লেখা কথা বা তথ্যের কী হয়?",
+      "url": "/bn/privacy",
+      "text": "এই ওয়েবসাইট কোনো কুকি রাখে না, আপনার ওপর নজরদারিও করে না। ফর্মে যা লেখেন, তা আমাদের দলের গুগল শিটে জমা হয়; দলের বাইরে কেউ তা দেখতে পায় না। জোনাকিকে কিছু জিজ্ঞেস করলে উত্তর তৈরির জন্য আপনার লেখাটা Groq নামের একটি সংস্থার কাছে যায়; এআই মডেলটা তারাই চালায়। আমরা সেই লেখা জমিয়ে রাখি না।",
+      "ask": [
+        "What happens to what I type or send?",
+        "আমার লেখা বা পাঠানো তথ্যের কী হয়?",
+        "Do you store my messages",
+        "is my data safe",
+        "cookies",
+        "tracking",
+        "privacy policy",
+        "জোনাকি কি আমার কথা মনে রাখে",
+        "আমার তথ্য কে দেখবে",
+        "amar kotha ki rekhe den"
+      ],
+      "next": [
+        "jonaki",
+        "contact",
+        "volunteer"
+      ],
+      "source": "গোপনীয়তা"
     },
     {
       "id": "faq/prothom-alo",
       "lang": "bn",
-      "title": "Is this connected to the newspaper Prothom Alo?",
+      "title": "প্রথম আলো পত্রিকার সঙ্গে কি কোনো সম্পর্ক আছে?",
       "url": "/bn/philosophy",
-      "text": "Question: Is this connected to the newspaper Prothom Alo?\nAnswer: না। আমরা একেবারে আলাদা একটা স্বেচ্ছাসেবী দল; আমাদের নামের মানে \"প্রথম আলো\"।"
+      "text": "না। প্রথম আলো পত্রিকার সঙ্গে আমাদের কোনো সম্পর্ক নেই। আমরা আলাদা একটা স্বেচ্ছাসেবী দল। আমাদের নামের মানে ভোরের প্রথম আলো।",
+      "ask": [
+        "Is this connected to the newspaper Prothom Alo?",
+        "Are you the newspaper",
+        "Prothom Alo Bangladesh",
+        "news paper",
+        "এটা কি খবরের কাগজ",
+        "khoborer kagoj",
+        "potrika"
+      ],
+      "next": [
+        "what",
+        "name",
+        "who"
+      ],
+      "source": "আমাদের ভাবনা"
     },
     {
       "id": "faq/religious",
       "lang": "bn",
-      "title": "Is it religious?",
-      "url": "/bn/philosophy",
-      "text": "Question: Is it religious?\nAnswer: না। স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।"
+      "title": "স্কুলটা কি কোনো ধর্মের সঙ্গে যুক্ত?",
+      "url": "/bn/philosophy#what-we-will-not-do",
+      "text": "না। স্কুলটা হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।",
+      "ask": [
+        "Is it religious?",
+        "স্কুলটা কি কোনো ধর্মের?",
+        "Is the school secular",
+        "Hindu Muslim Christian",
+        "which religion",
+        "এটা কি ধর্মীয় প্রতিষ্ঠান",
+        "ধর্ম শেখানো হবে কি",
+        "dhormiyo school naki"
+      ],
+      "next": [
+        "will-not",
+        "learn-what",
+        "language"
+      ],
+      "source": "আমরা যা করব না"
+    },
+    {
+      "id": "faq/residential",
+      "lang": "bn",
+      "title": "শিশুরা কি স্কুলেই থাকবে?",
+      "url": "/bn/the-school#living-and-learning-together",
+      "text": "হ্যাঁ, ভাবনাটা তা-ই। বেড়ে ওঠার জন্য একটা শিশুর দরকার একটানা সময়, পেট ভরা খাবার আর একটা শান্ত জায়গা। তাই স্কুলটা হবে আবাসিক। রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখভাল পড়ুয়ারাই পালা করে করবে।",
+      "ask": [
+        "Will children live at the school?",
+        "Is it a boarding school",
+        "hostel",
+        "why residential",
+        "আবাসিক স্কুল কেন",
+        "হোস্টেল আছে কি",
+        "bachhara ki okhanei thakbe"
+      ],
+      "next": [
+        "daily-life",
+        "hands",
+        "who-for"
+      ],
+      "source": "একসঙ্গে থাকা, একসঙ্গে শেখা"
+    },
+    {
+      "id": "faq/roles",
+      "lang": "bn",
+      "title": "কী ধরনের সাহায্য দরকার?",
+      "url": "/bn/join#roles",
+      "text": "পাঁচ রকমের মানুষ খুঁজছি: আইন আর রেজিস্ট্রেশনের কাজ বোঝেন (এখন সবচেয়ে জরুরি); পড়ান বা শিক্ষা নিয়ে কাজ করেন; গ্রামবাংলায় চেনাজানা আছে; আঁকা, লেখা বা ছবি তৈরি করে শেখার উপকরণ বানাতে পারেন; আর কলেজের ছাত্রছাত্রী, ছোট ছোট প্রকল্পের জন্য।",
+      "ask": [
+        "What kind of help do you need?",
+        "volunteer roles",
+        "what skills do you need",
+        "who are you looking for",
+        "what is most needed",
+        "কেমন মানুষ দরকার",
+        "কী কাজ করতে হবে",
+        "ki rokom sahajjo dorkar"
+      ],
+      "next": [
+        "volunteer",
+        "legal-help",
+        "students"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/roots",
+      "lang": "bn",
+      "title": "শিশুদের কি গ্রাম থেকে সরিয়ে নেওয়া হবে?",
+      "url": "/bn/philosophy#what-we-will-not-do",
+      "text": "না, শিশুদের শিকড় থেকে উপড়ে আনব না। বড় হয়ে গ্রামে থাকবে না শহরে যাবে, সেটা যেন তারা নিজেরাই ঠিক করতে পারে।",
+      "ask": [
+        "Will children be taken away from their villages?",
+        "leave the village",
+        "family contact",
+        "roots",
+        "গ্রাম ছাড়তে হবে কি",
+        "শিকড়",
+        "gram charte hobe"
+      ],
+      "next": [
+        "residential",
+        "learn-what",
+        "will-not"
+      ],
+      "source": "আমরা যা করব না"
+    },
+    {
+      "id": "faq/start-small",
+      "lang": "bn",
+      "title": "কীভাবে শুরু করবেন?",
+      "url": "/bn/the-school#what-we-dont-know-yet",
+      "text": "ছোট করে। হয়তো বাড়ি তৈরির আগেই এলাকার তরুণ-তরুণীরা সন্ধেবেলা ক্লাস নেবেন। প্রথম পরীক্ষামূলক কাজটা কী হবে, তা এখনও ঠিক হয়নি।",
+      "ask": [
+        "How will you start?",
+        "first pilot",
+        "evening classes",
+        "evening learning circles",
+        "before the building",
+        "সন্ধ্যার ক্লাস",
+        "ছোট করে শুরু",
+        "kibhabe shuru korben"
+      ],
+      "next": [
+        "people-first",
+        "phases",
+        "volunteer"
+      ],
+      "source": "যা এখনও জানি না"
+    },
+    {
+      "id": "faq/students",
+      "lang": "bn",
+      "title": "কলেজ পড়ুয়ারা কি যুক্ত হতে পারে?",
+      "url": "/bn/join#roles",
+      "text": "হ্যাঁ। ছোট ছোট প্রকল্প আছে, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতের ইন্টার্নশিপ হিসেবে ধরা হতে পারে। 'যুক্ত হোন' পাতার ফর্মটা দিয়ে শুরু করুন।",
+      "ask": [
+        "Can college students take part?",
+        "internship",
+        "winter internship",
+        "social service credits",
+        "student projects",
+        "ইন্টার্নশিপ আছে কি",
+        "আমি কলেজে পড়ি",
+        "internship ache ki"
+      ],
+      "next": [
+        "join-form",
+        "time",
+        "roles"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/teacher",
+      "lang": "bn",
+      "title": "আমি একজন শিক্ষক। কীভাবে সাহায্য করতে পারি?",
+      "url": "/bn/join#roles",
+      "text": "ক্লাসে পড়াতে গিয়ে সত্যিই কী কাজে দেয়, আমাদের বলুন। 'যুক্ত হোন' পাতার ফর্মে লিখে জানাতে পারেন। স্কুল এখনও তৈরি হয়নি, তাই পড়ানোর চাকরিও নেই। আমরা সবাই স্বেচ্ছাসেবী।",
+      "ask": [
+        "I'm a teacher. How can I help?",
+        "I am a teacher",
+        "teaching jobs",
+        "do you hire teachers",
+        "teacher vacancy",
+        "আমি শিক্ষক কীভাবে যুক্ত হব",
+        "শিক্ষকের চাকরি আছে কি",
+        "ami teacher"
+      ],
+      "next": [
+        "time",
+        "join-form",
+        "hands"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/time",
+      "lang": "bn",
+      "title": "কতটা সময় দিতে হবে?",
+      "url": "/bn/join",
+      "text": "মাসে মন দিয়ে কয়েক ঘণ্টাই যথেষ্ট। চাকরি ছাড়তে হবে না, অন্য কোথাও গিয়ে থাকতেও হবে না। আমরাও বেশির ভাগ পুরো সময়ের চাকরি করি, বসি অনলাইনে।",
+      "ask": [
+        "How much time would it take?",
+        "how many hours",
+        "can I help while working",
+        "do I have to quit my job",
+        "remote volunteering",
+        "can I help from another city",
+        "কত ঘণ্টা দিতে হবে",
+        "চাকরি ছাড়তে হবে কি",
+        "দূর থেকে সাহায্য",
+        "koto somoy dite hobe"
+      ],
+      "next": [
+        "roles",
+        "join-form",
+        "volunteer"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/together",
+      "lang": "bn",
+      "title": "আপনারা কীভাবে একসঙ্গে কাজ করেন?",
+      "url": "/bn/philosophy#how-we-work-together",
+      "text": "আমাদের দশটা সহজ নিয়ম আছে। যেমন: উত্তরের যত দাম, প্রশ্নেরও ততটাই। মতের অমিল হতেই পারে, অসম্মান নয়। মস্ত পরিকল্পনার চেয়ে মন দিয়ে নেওয়া ছোট পা ভালো। ভুল হলে আবার চেষ্টা করুন, ভয় নেই। আর যে হাত লাগায়, এ কাজ তারও।",
+      "ask": [
+        "How do you work together?",
+        "group norms",
+        "how do you make decisions",
+        "working principles",
+        "how is the team organised",
+        "দলের নিয়ম কী",
+        "kibhabe kaj koren"
+      ],
+      "next": [
+        "meet",
+        "values",
+        "volunteer"
+      ],
+      "source": "আমরা যেভাবে একসঙ্গে কাজ করি"
+    },
+    {
+      "id": "faq/unknown",
+      "lang": "bn",
+      "title": "আপনারা এখনও কী জানেন না?",
+      "url": "/bn/the-school#what-we-dont-know-yet",
+      "text": "স্কুলটা কোথায় হবে, কত বছর বয়সে ছেলেমেয়েরা আসবে, টাকা আসবে কোথা থেকে, ট্রাস্ট হবে না সোসাইটি, আর ছোট করে শুরুটা কীভাবে হবে। এর কোনোটা নিয়ে আপনার মত থাকলে আমাদের লিখুন।",
+      "ask": [
+        "What don't you know yet?",
+        "open questions",
+        "what is uncertain",
+        "what do you not know yet about the school",
+        "যা এখনও অজানা",
+        "ki janen na"
+      ],
+      "next": [
+        "decided",
+        "start-small",
+        "contact"
+      ],
+      "source": "যা এখনও জানি না"
+    },
+    {
+      "id": "faq/values",
+      "lang": "bn",
+      "title": "আপনারা কী বিশ্বাস করেন?",
+      "url": "/bn/philosophy#what-we-believe",
+      "text": "কেউ যেন আড়ালে পড়ে না থাকে। কখনও কখনও একটা শিশুর দরকার হয় শুধু একটু সুযোগ, পাশে কয়েকজন মানুষ, আর শুরু করার মতো একটা জায়গা। আমরা এমন দিনের স্বপ্ন দেখি, যখন লেখাপড়া আর জীবন আলাদা থাকবে না, আর কাউকে অন্যের বেঁধে দেওয়া পথে হাঁটতে হবে না।",
+      "ask": [
+        "What do you believe in?",
+        "What are your values",
+        "your principles",
+        "your philosophy",
+        "আপনাদের মূল্যবোধ কী",
+        "apnader bhabna ki"
+      ],
+      "next": [
+        "together",
+        "will-not",
+        "why"
+      ],
+      "source": "আমরা যা বিশ্বাস করি"
     },
     {
       "id": "faq/volunteer",
       "lang": "bn",
-      "title": "How do I volunteer?",
+      "title": "কীভাবে যুক্ত হতে পারি?",
       "url": "/bn/join",
-      "text": "Question: How do I volunteer?\nAnswer: \"যুক্ত হোন\" পাতার ফর্মটি পূরণ করুন; ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
+      "text": "'যুক্ত হোন' পাতার ফর্মটা ভরে দিন। ৭২ ঘণ্টার মধ্যে দলের কেউ উত্তর দেবেন। চাকরি ছাড়তে হবে না, অন্য কোথাও গিয়ে থাকতেও হবে না। একটা নির্দিষ্ট কাজে মন দিয়ে কয়েক ঘণ্টা দিলেই অনেক। আইন আর রেজিস্ট্রেশনের কাজে সাহায্য এখন সবচেয়ে জরুরি।",
+      "ask": [
+        "How can I help?",
+        "How do I volunteer",
+        "how do I join",
+        "I want to join",
+        "I want to volunteer",
+        "membership form",
+        "কীভাবে সাহায্য করতে পারি",
+        "আমি যুক্ত হতে চাই",
+        "kibhabe jukto hobo",
+        "ami help korte chai"
+      ],
+      "next": [
+        "roles",
+        "time",
+        "join-form"
+      ],
+      "source": "যুক্ত হোন"
+    },
+    {
+      "id": "faq/what",
+      "lang": "bn",
+      "title": "প্রথম আলো কী?",
+      "url": "/bn/",
+      "text": "আমরা কয়েকজন বন্ধু আর আত্মীয় মিলে গ্রামবাংলায় একটা স্কুল গড়তে চাই। সেখানে ছেলেমেয়েরা পড়বে নিজের ভাষায়, শিখবে হাতে-কলমে, আর বড় হবে মাথা উঁচু করে। স্কুল এখনও তৈরি হয়নি। চার ধাপের প্রথমটায় আছি: নিজেদের মানুষ খুঁজছি।",
+      "ask": [
+        "What is Pratham Aalo?",
+        "What is this website about",
+        "Tell me about Pratham Aalo",
+        "What do you do",
+        "about you",
+        "এটা কী",
+        "তোমরা কী করো",
+        "আপনারা কী করেন",
+        "pratham aalo ki",
+        "apnara ki koren"
+      ],
+      "next": [
+        "why",
+        "who-for",
+        "volunteer"
+      ],
+      "source": "প্রথম আলো · Pratham Aalo"
     },
     {
       "id": "faq/when",
       "lang": "bn",
-      "title": "When will it open?",
+      "title": "স্কুল কবে খুলবে?",
       "url": "/bn/roadmap",
-      "text": "Question: When will it open?\nAnswer: ২০২৬ থেকে মোটামুটি পাঁচ বছরের মধ্যে, তার আগে ছোট ছোট পরীক্ষামূলক কাজ।"
+      "text": "২০২৬ থেকে মোটামুটি পাঁচ বছরের মধ্যে, এটাই আমাদের লক্ষ্য। তার আগে ছোট ছোট পরীক্ষামূলক কাজ হবে।",
+      "ask": [
+        "When will it open?",
+        "opening date",
+        "how long will it take",
+        "timeline",
+        "কবে শুরু হবে",
+        "কত বছর লাগবে",
+        "school kobe khulbe",
+        "kobe shuru hobe"
+      ],
+      "next": [
+        "phases",
+        "start-small",
+        "now"
+      ],
+      "source": "পথচলা"
     },
     {
       "id": "faq/where",
       "lang": "bn",
-      "title": "Where is the school?",
-      "url": "/bn/the-school",
-      "text": "Question: Where is the school?\nAnswer: এখনও স্কুল তৈরি হয়নি। পশ্চিমবঙ্গের গ্রামে জায়গা খুঁজছি।"
+      "title": "স্কুলটা কোথায়?",
+      "url": "/bn/find-a-place",
+      "text": "স্কুল এখনও তৈরি হয়নি। পশ্চিমবঙ্গের গ্রামে জায়গা খুঁজছি, কোথায় হবে তা এখনও ঠিক হয়নি।",
+      "ask": [
+        "Where is the school?",
+        "location of the school",
+        "Which district",
+        "school address",
+        "where will the school be",
+        "স্কুলের ঠিকানা কী",
+        "কোন জেলায় হবে",
+        "school ta kothay"
+      ],
+      "next": [
+        "place-criteria",
+        "place-suggest",
+        "when"
+      ],
+      "source": "জায়গার খোঁজে"
+    },
+    {
+      "id": "faq/who",
+      "lang": "bn",
+      "title": "আপনারা কারা?",
+      "url": "/bn/people",
+      "text": "আমরা কয়েকজন স্বেচ্ছাসেবী। শুরুটা চেন্নাই আর পশ্চিমবঙ্গের কয়েকজন বন্ধু ও আত্মীয়ের হাতে। থাকি চেন্নাই, কলকাতা, মুর্শিদাবাদ আর আরও নানা জায়গায়। বেশির ভাগই পুরো সময়ের চাকরি করি, আর প্রতি সপ্তাহে অনলাইনে একসঙ্গে বসি।",
+      "ask": [
+        "Who are you?",
+        "Who is behind this",
+        "Who runs Pratham Aalo",
+        "Who started it",
+        "team members",
+        "founders",
+        "Where do you live",
+        "আপনারা কোথায় থাকেন",
+        "কে শুরু করেছে",
+        "apnara kara",
+        "apnara kothay thaken"
+      ],
+      "next": [
+        "why",
+        "meet",
+        "volunteer"
+      ],
+      "source": "আমরা কারা"
+    },
+    {
+      "id": "faq/who-for",
+      "lang": "bn",
+      "title": "স্কুলটা কাদের জন্য?",
+      "url": "/bn/the-school#who-is-it-for",
+      "text": "পশ্চিমবঙ্গের গ্রামের সবচেয়ে পিছিয়ে রাখা পরিবারের ছেলেমেয়েদের জন্য। যাদের কাছে স্কুল ছিল অনেক দূরের, সাধ্যের বাইরের, কিংবা অন্যের ভাষার। যেখানে দরকার সবচেয়ে বেশি, শুরু করব সেখান থেকেই। প্রথম পড়ুয়া কারা হবে, তা এখনও ঠিক হয়নি।",
+      "ask": [
+        "Who is the school for?",
+        "Which children",
+        "who can study there",
+        "marginalised children",
+        "tribal children",
+        "poor children",
+        "কোন শিশুরা পড়বে",
+        "কাদের জন্য এই স্কুল",
+        "kader jonno school"
+      ],
+      "next": [
+        "residential",
+        "age",
+        "language"
+      ],
+      "source": "কাদের জন্য?"
+    },
+    {
+      "id": "faq/why",
+      "lang": "bn",
+      "title": "আপনারা এটা কেন করছেন?",
+      "url": "/bn/philosophy#our-story",
+      "text": "বড় হতে হতে আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ একটু একটু করে নিজের ওপর ভরসা হারিয়ে ফেলেন। তাঁদের ছিল না সুযোগ, পথ দেখানোর মানুষ, একটু উৎসাহ, কিংবা এমন একটা জায়গা যেখানে কেউ পাশে দাঁড়ায়। তারপর আমরা এমন কিছু মানুষ আর স্কুলের কথা জানলাম, যাঁরা অন্যদের জন্য ঠিক এই রকম জায়গাই গড়ে তুলেছেন। সেই থেকে ভাবনাটা আমাদের সঙ্গে রয়ে গেছে।",
+      "ask": [
+        "Why are you doing this?",
+        "What is your story",
+        "How did it begin",
+        "What is the motivation",
+        "your vision",
+        "your dream",
+        "আপনাদের গল্প কী",
+        "আপনাদের স্বপ্ন কী",
+        "keno korchen",
+        "apnader swapno ki"
+      ],
+      "next": [
+        "invisible",
+        "values",
+        "who-for"
+      ],
+      "source": "আমাদের গল্প"
+    },
+    {
+      "id": "faq/will-not",
+      "lang": "bn",
+      "title": "আপনারা কী করবেন না?",
+      "url": "/bn/philosophy#what-we-will-not-do",
+      "text": "তিনটে জিনিস। কোনো ধর্মকেই একমাত্র সত্য বলে শেখাব না। শিশুদের শিকড় থেকে উপড়ে আনব না; বড় হয়ে গ্রামে থাকবে না শহরে যাবে, সেটা যেন তারা নিজেরাই ঠিক করতে পারে। আর পরিবারের লিখিত অনুমতি ছাড়া শিশুদের ছবি ছাপব না।",
+      "ask": [
+        "What will you not do?",
+        "your limits",
+        "your promises",
+        "child safety policy",
+        "what are your red lines",
+        "ki korben na"
+      ],
+      "next": [
+        "religious",
+        "photos",
+        "values"
+      ],
+      "source": "আমরা যা করব না"
     },
     {
       "id": "find-a-place/form",
       "lang": "bn",
-      "title": "ফর্মে কী জানতে চাওয়া হবে",
+      "title": "ফর্মে যা জানতে চাইব",
       "url": "/bn/find-a-place#form",
-      "text": "ফর্মে কী জানতে চাওয়া হবে\nজেলা/ব্লক/গ্রাম, জায়গাটা কী, মালিক কে, আপনার সঙ্গে জায়গার সম্পর্ক কী, আর আপনাকে কীভাবে পৌঁছানো যাবে।"
+      "text": "ফর্মে যা জানতে চাইব\nজেলা, ব্লক আর গ্রামের নাম, জায়গাটা কী, মালিক কে, তার সঙ্গে আপনার সম্পর্ক কী, আর আপনার সঙ্গে যোগাযোগ করব কীভাবে।"
     },
     {
       "id": "find-a-place/next",
       "lang": "bn",
-      "title": "এর পর কী হবে",
+      "title": "তারপর কী হবে",
       "url": "/bn/find-a-place#next",
-      "text": "এর পর কী হবে\nআমরা লিখে বা ফোন করে বিস্তারিত জানব, মিলে গেলে দু-তিনজন গিয়ে দেখব। এখনই কোনো কথা দিতে পারছি না — আমরা এখনও স্বেচ্ছাসেবীদের একটা দল।"
+      "text": "তারপর কী হবে\nআমরা লিখে বা ফোন করে আরও জেনে নেব। জায়গাটা মানানসই মনে হলে দু-তিনজন গিয়ে দেখে আসব। এখনই কথা দিতে পারছি না, আমরা এখনও স্বেচ্ছাসেবীদের একটা দল।"
     },
     {
       "id": "find-a-place/overview",
       "lang": "bn",
       "title": "জায়গার খোঁজে",
       "url": "/bn/find-a-place",
-      "text": "স্কুলের একটা ঠিকানা চাই। পশ্চিমবঙ্গের গ্রামে খুঁজছি — জমি, পুরনো বাড়ি, কিংবা কোনো চালু স্কুলের সঙ্গে ভাগ করে নেওয়া জায়গা, সবই ভাবতে রাজি।"
+      "text": "স্কুলের একটা ঠিকানা চাই। খুঁজছি পশ্চিমবঙ্গের গ্রামে: জমি হতে পারে, পুরনো বাড়ি হতে পারে, কিংবা কোনো চালু স্কুলের সঙ্গে ভাগ করে নেওয়া জায়গা।"
     },
     {
       "id": "home/doors",
       "lang": "bn",
       "title": "শুরু করার তিনটি পথ",
       "url": "/bn/#doors",
-      "text": "শুরু করার তিনটি পথ\nআমাদের ভাবনা\nআমাদের গল্প, আমাদের বিশ্বাস, আর যে স্কুলের স্বপ্ন দেখি।\nযুক্ত হোন\nপড়ানো, খোঁজখবর, লেখা, আঁকা, বা কাগজপত্রের কাজে হাত লাগান। মাসে কয়েক ঘণ্টাই যথেষ্ট।\nজায়গার খোঁজ দিন\nপশ্চিমবঙ্গের গ্রামে জমি বা বাড়ি খুঁজছি। আপনার জানা থাকলে জানান।"
+      "text": "শুরু করার তিনটি পথ\nআমাদের ভাবনা\nআমাদের গল্প, আমাদের বিশ্বাস, আর যে স্কুলের স্বপ্ন দেখি।\nযুক্ত হোন\nপড়ানো, খোঁজখবর, লেখা, আঁকা বা কাগজপত্রের কাজ, যেটা পারেন। মাসে কয়েক ঘণ্টাই যথেষ্ট।\nজায়গার খোঁজ দিন\nপশ্চিমবঙ্গের গ্রামে জমি বা বাড়ি খুঁজছি। জানা থাকলে আমাদের বলুন।"
     },
     {
       "id": "home/overview",
       "lang": "bn",
       "title": "প্রথম আলো · Pratham Aalo",
       "url": "/bn/",
-      "text": "আমরা কয়েকজন বন্ধু আর আত্মীয় মিলে গ্রামবাংলায় এমন একটা স্কুল গড়ার পথে হাঁটছি, যেখানে শিশুরা নিজের ভাষায়, হাতে-কলমে শিখবে, আর নিজেদের ওপর ভরসা নিয়ে বড় হবে।"
+      "text": "আমরা কয়েকজন বন্ধু আর আত্মীয় মিলে গ্রামবাংলায় একটা স্কুল গড়তে চাই। সেখানে ছেলেমেয়েরা পড়বে নিজের ভাষায়, শিখবে হাতে-কলমে, আর বড় হবে মাথা উঁচু করে।"
     },
     {
       "id": "join/form",
       "lang": "bn",
       "title": "যুক্ত হোন",
       "url": "/bn/join#form",
-      "text": "ফর্মে আপনার নাম, যোগাযোগ, শহর, কোন কোন ভাষা পড়তে-বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন আর কী করতে চান — এসব জানতে চাওয়া হবে। মিনিট পাঁচেক লাগবে। ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
+      "text": "ফর্মে জানতে চাইব আপনার নাম, যোগাযোগের উপায়, শহর, কোন কোন ভাষা পড়তে ও বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন, আর কী করতে চান। মিনিট পাঁচেক লাগবে। ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
     },
     {
       "id": "join/overview",
       "lang": "bn",
       "title": "যুক্ত হোন",
       "url": "/bn/join",
-      "text": "চাকরি ছাড়তে হবে না, কোথাও যেতেও হবে না। আমাদের বেশিরভাগই পুরো সময়ের চাকরি করি। সবচেয়ে কাজে লাগে নির্দিষ্ট কোনো কাজে মাসে কয়েক ঘণ্টা।"
+      "text": "এর জন্য চাকরি ছাড়তে হবে না, অন্য কোথাও গিয়ে থাকতেও হবে না। আমরা বেশির ভাগই পুরো সময়ের চাকরি করি। একটা নির্দিষ্ট কাজে মন দিয়ে কয়েক ঘণ্টা, সবচেয়ে কাজে লাগে সেটাই।"
     },
     {
       "id": "join/roles",
       "lang": "bn",
       "title": "যুক্ত হোন",
       "url": "/bn/join#roles",
-      "text": "আইনি ও নথিভুক্তির সাহায্য\nপশ্চিমবঙ্গে ট্রাস্ট বা সোসাইটি নিয়ে জানেন এমন কাউকে দরকার।\nএখন সবচেয়ে জরুরি।\nশিক্ষক ও শিক্ষাকর্মী\nআসল ক্লাসঘরে কী কাজ করে, আমাদের বলুন।\nগ্রামবাংলায় যোগাযোগ\nপরিবার, স্কুল আর সংগঠনের সঙ্গে আলাপ করিয়ে দিন।\nশেখার উপকরণ বানানো\nআঁকিয়ে, লেখক, ছবি-নির্মাতা, ম্যাজিক দিয়ে বিজ্ঞান বোঝাতে পারেন এমন কেউ।\nকলেজ পড়ুয়া\nছোট প্রকল্প, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতকালীন ইন্টার্নশিপে গোনা যেতে পারে।"
+      "text": "আইন আর রেজিস্ট্রেশনের কাজ\nপশ্চিমবঙ্গে ট্রাস্ট আর সোসাইটির নিয়মকানুন বোঝেন, এমন কাউকে দরকার।\nএখন সবচেয়ে জরুরি।\nশিক্ষক-শিক্ষিকা, শিক্ষা নিয়ে কাজ করেন যাঁরা\nক্লাসে পড়াতে গিয়ে সত্যিই কী কাজে দেয়, আমাদের বলুন।\nগ্রামবাংলায় চেনাজানা\nপরিবার, স্কুল আর সংগঠনের সঙ্গে আলাপ করিয়ে দিন।\nশেখার উপকরণ বানান যাঁরা\nযাঁরা আঁকেন, লেখেন, ছবি তৈরি করেন, বা ম্যাজিক দেখিয়ে বিজ্ঞান বোঝাতে পারেন।\nকলেজের ছাত্রছাত্রী\nছোট ছোট প্রকল্প, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতের ইন্টার্নশিপ হিসেবে ধরা হতে পারে।"
     },
     {
       "id": "learning-from/barefoot-college",
       "lang": "bn",
       "title": "বেয়ারফুট কলেজ",
       "url": "/bn/learning-from#barefoot-college",
-      "text": "বেয়ারফুট কলেজ\nতিলোনিয়া, রাজস্থান, ১৯৭২\nগ্রামের মানুষকেই সোলার ইঞ্জিনিয়ার, শিক্ষক আর কারিগর হিসেবে গড়ে তোলে; ক্যাম্পাসটাও ছাত্ররাই বানিয়েছে।"
+      "text": "বেয়ারফুট কলেজ\nতিলোনিয়া, রাজস্থান, ১৯৭২\nগ্রামের মানুষকেই সৌরবিদ্যুতের ইঞ্জিনিয়ার, শিক্ষক আর রাজমিস্ত্রি করে তোলে। ক্যাম্পাসটাও ছাত্রছাত্রীদের নিজের হাতে গড়া।"
     },
     {
       "id": "learning-from/kfi",
       "lang": "bn",
       "title": "কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল",
       "url": "/bn/learning-from#kfi",
-      "text": "কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল\nভয় আর তুলনা ছাড়া শেখা। তবে ওদের বেশি খরচের মডেল আমরা চাই না।"
+      "text": "কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল\nভয় নেই, কারও সঙ্গে তুলনাও নেই, এমন লেখাপড়া। তবে ওদের মতো বেশি মাইনের স্কুল আমরা চাই না।"
     },
     {
       "id": "learning-from/kiss",
       "lang": "bn",
       "title": "KISS",
       "url": "/bn/learning-from#kiss",
-      "text": "KISS\nভুবনেশ্বর, ওড়িশা\nআদিবাসী শিশুদের জন্য আবাসিক পড়াশোনা আর হাতের কাজের প্রশিক্ষণ।"
+      "text": "KISS\nভুবনেশ্বর, ওড়িশা\nআদিবাসী ছেলেমেয়েদের থাকা, লেখাপড়া আর হাতের কাজের তালিম, সব এক জায়গায়।"
     },
     {
       "id": "learning-from/overview",
       "lang": "bn",
       "title": "যাঁদের থেকে শিখছি",
       "url": "/bn/learning-from",
-      "text": "আমরা শূন্য থেকে কিছু আবিষ্কার করছি না। এঁদের কাছ থেকে আমরা শিখছি।"
+      "text": "শূন্য থেকে কিছু বানাচ্ছি না। আগে যাঁরা এ পথে হেঁটেছেন, তাঁদের কয়েকজনের কাছ থেকে শিখছি।"
     },
     {
       "id": "learning-from/pathashaala-kfi",
       "lang": "bn",
       "title": "পাঠশালা (KFI)",
       "url": "/bn/learning-from#pathashaala-kfi",
-      "text": "পাঠশালা (KFI)\nবল্লিপুরম, চেঙ্গলপাট্টু, ২০১০\nকৃষ্ণমূর্তি ফাউন্ডেশনের আবাসিক স্কুল; মিশ্র বয়সের দল, সবার ভাগাভাগি কাজ আর নিজস্ব সৌরবিদ্যুৎ ও কম্পোস্টিং ব্যবস্থা।"
+      "text": "পাঠশালা (KFI)\nবল্লিপুরম, চেঙ্গলপাট্টু, ২০১০\nকৃষ্ণমূর্তি ফাউন্ডেশনের আবাসিক স্কুল। নানা বয়সের পড়ুয়ারা একসঙ্গে শেখে, কাজ ভাগ করে নেয়; বিদ্যুৎ আসে নিজেদের সৌর ব্যবস্থা থেকে, জঞ্জাল থেকে হয় জৈব সার।"
     },
     {
       "id": "learning-from/pathshala",
       "lang": "bn",
       "title": "পাঠশালা (স্রোতোস্বিনী ট্রাস্ট)",
       "url": "/bn/learning-from#pathshala",
-      "text": "পাঠশালা (স্রোতোস্বিনী ট্রাস্ট)\nভদোদরা, গুজরাট, ২০১৩\nপরিযায়ী ও পথশিশুদের জন্য ভ্রাম্যমাণ স্কুল হিসেবে শুরু, পরে লাসুন্দ্রায় আবাসিক কেন্দ্র; প্রকল্পভিত্তিক শেখার সঙ্গে NIOS-এর পথ মেলানো হয়েছে।"
+      "text": "পাঠশালা (স্রোতোস্বিনী ট্রাস্ট)\nভদোদরা, গুজরাট, ২০১৩\nশুরু হয়েছিল পরিযায়ী পরিবারের আর পথে থাকা ছেলেমেয়েদের জন্য এক ভ্রাম্যমাণ স্কুল হিসেবে। এখন লাসুন্দ্রায় আবাসিক কেন্দ্র, যেখানে হাতে-কলমে প্রকল্পের সঙ্গে NIOS-এর পড়াও চলে।"
     },
     {
       "id": "learning-from/secmol",
       "lang": "bn",
       "title": "SECMOL, লাদাখ",
       "url": "/bn/learning-from#secmol",
-      "text": "SECMOL, লাদাখ\n১৯৮৮ সালে সোনম ওয়াংচুক আর কয়েকজন তরুণ লাদাখি SECMOL শুরু করেন — কারণ লাদাখের বেশিরভাগ ছাত্রছাত্রী তখন দশম শ্রেণির পরীক্ষায় অকৃতকার্য হত। লেহ-র কাছে ফে গ্রামে তাদের ক্যাম্পাস কম খরচের প্রথাগত পদ্ধতিতে বানানো, রোদের তাপে গরম থাকে। প্রতি বছর প্রায় সত্তর জন তরুণ সেখানে থাকে, আর পালা করে দায়িত্ব নিয়ে নিজেরাই জায়গাটা চালায়। তাদের ফাউন্ডেশন ইয়ার এক বছরের আবাসিক কোর্স।\nছাত্রদের নিজেদের চালানো জীবন; মাটি আর আবহাওয়ার সঙ্গে জড়ানো শেখা; স্থানীয় ভাষা-সংস্কৃতির সম্মান।\nআমাদের শিশুরা আরও ছোট; বাংলার গরম, বন্যা আর নদীভাঙন লাদাখের ঠান্ডার মতো নয়; আমরা কাজ করব বাংলায়।"
+      "text": "SECMOL, লাদাখ\n১৯৮৮ সালে সোনম ওয়াংচুক আর কয়েকজন লাদাখি তরুণ-তরুণী মিলে SECMOL শুরু করেন। লাদাখের বেশির ভাগ ছাত্রছাত্রী তখন দশম শ্রেণির পরীক্ষায় ফেল করত, সেটা তাঁরা মেনে নিতে পারেননি। লেহ শহরের কাছে ফে গ্রামে তাঁদের ক্যাম্পাস কম খরচে, পুরনো দেশি পদ্ধতিতে তৈরি; রোদের তাপেই গরম থাকে। প্রতি বছর প্রায় সত্তর জন তরুণ-তরুণী সেখানে থাকে, আর পালা করে দায়িত্ব নিয়ে নিজেরাই জায়গাটা চালায়। এক বছরের আবাসিক পাঠক্রমও আছে, নাম ফাউন্ডেশন ইয়ার।\nপড়ুয়াদের হাতে চলা আবাসিক জীবন; মাটি আর আবহাওয়ার সঙ্গে জুড়ে শেখা; এলাকার ভাষা আর সংস্কৃতির সম্মান।\nআমাদের পড়ুয়ারা হবে বয়সে আরও ছোট; লাদাখের ঠান্ডার সঙ্গে বাংলার গরম, বন্যা আর নদীভাঙনের মিল নেই; আমরা কাজ করব বাংলায়।"
     },
     {
       "id": "learning-from/vigyan-ashram",
       "lang": "bn",
       "title": "বিজ্ঞান আশ্রম",
       "url": "/bn/learning-from#vigyan-ashram",
-      "text": "বিজ্ঞান আশ্রম\nপাবাল, মহারাষ্ট্র\nগ্রামের আসল কাজ করতে করতে বিজ্ঞান আর প্রযুক্তি শেখা।"
+      "text": "বিজ্ঞান আশ্রম\nপাবাল, মহারাষ্ট্র\nগ্রামের সত্যিকারের দরকারি কাজ করতে করতেই বিজ্ঞান আর প্রযুক্তি শেখা।"
     },
     {
       "id": "notes/hands-and-language",
       "lang": "bn",
       "title": "মাঠের খাতা",
       "url": "/bn/notes#hands-and-language",
-      "text": "শেখার পদ্ধতি · খোলা প্রশ্ন\nআগে হাত, নিজের ভাষা, আর যা এখনও অজানা\nছোটরা ভারী বই-খাতার আগে হাতে বানিয়ে শিখবে — রান্না, গড়া, মাটির কাজ আর সহজ বিজ্ঞান।\nআমাদের শেখার ধারা হলো আগে হাত, তারপর সমান মর্যাদায় কাজের দক্ষতা, আর বড়দের জন্য শিখতে শিখতে রোজগার। NIOS-এর মাধ্যমে পরীক্ষা দিলে ছাত্রছাত্রীরা স্বীকৃত সার্টিফিকেট পাবে, অথচ প্রথাগত পরীক্ষার ছাঁচে পড়ানোর ধরন বদলাতে হবে না।\nঅনেক কিছুই এখনও ঠিক হয়নি: পশ্চিমবঙ্গের কোন জেলায় কাজ শুরু হবে, কত বছর বয়সে শিশুরা আসবে, ট্রাস্ট না সোসাইটি হিসেবে নথিভুক্তি হবে, আর বাংলার পাশাপাশি সাঁওতালির মতো ঘরের ভাষাকে কীভাবে জায়গা দেওয়া হবে।\nযে স্কুলের স্বপ্ন দেখি"
+      "text": "শেখানোর ধরন · খোলা প্রশ্ন\nআগে হাতের কাজ, নিজের ভাষা, আর যা এখনও জানি না\nছোটরা শুরু করবে নিজের হাতে কিছু বানিয়ে: রান্না, এটা-ওটা গড়া, মাটির কাজ, সহজ বিজ্ঞান। বেশি করে পড়া-লেখা আসবে তার পরে।\nআমরা যেভাবে ভাবছি: আগে হাতের কাজ, তারপর সমান সম্মানে নানা দক্ষতা, আর বড়দের জন্য শিখতে শিখতে রোজগার। NIOS (ন্যাশনাল ইনস্টিটিউট অফ ওপেন স্কুলিং) থেকে পরীক্ষা দিলে পড়ুয়ারা সারা দেশে স্বীকৃত সার্টিফিকেট পাবে, আর আমাদের রুটিনও চেনা পরীক্ষার ছাঁচে ঢালতে হবে না।\nঅনেক কিছুই এখনও ঠিক হয়নি। গ্রামবাংলার কোন জেলা সবচেয়ে মানানসই, কত বছর বয়সে ছেলেমেয়েরা আসবে, ট্রাস্ট হবে না সোসাইটি, আর বাংলার পাশাপাশি সাঁওতালির মতো ঘরের ভাষাকে কীভাবে জায়গা দেব।\nযে স্কুলের স্বপ্ন দেখি"
     },
     {
       "id": "notes/other-schools-to-bengal",
       "lang": "bn",
       "title": "মাঠের খাতা",
       "url": "/bn/notes#other-schools-to-bengal",
-      "text": "আদর্শ · পড়াশোনার নোট\nঅন্য স্কুলগুলো থেকে যা শিখলাম, আর বাংলা যেখানে আলাদা\nআমাদের অনুপ্রেরণার স্কুলগুলো দেখিয়েছে ছাত্রছাত্রীদের নিজেদের চালানো আবাসিক জীবনে পড়াশোনা কীভাবে মাটি ও আবহাওয়ার সঙ্গে জুড়ে যায়। গ্রামবাংলায় পরীক্ষাটা একেবারেই আলাদা।\nতিলোনিয়ার বেয়ারফুট কলেজ, পাবালের বিজ্ঞান আশ্রম, ভুবনেশ্বরের KISS, ভদোদরার পাঠশালা আর কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল — ছাত্রছাত্রীদের নিজেদের চালানো আবাসিক সমাজ — আমাদের দিশা দেখিয়েছে।\nতবে বাংলার গরম, বর্ষা, বন্যা আর নদীভাঙন পাহাড়ি শীতল মরুভূমির মতো নয়। আমাদের শিশুরা আরও ছোট, পড়াশোনা হবে বাংলা ও ঘরের ভাষায়, আর বেশি খরচের মডেল আমরা চাই না।\nযাঁদের থেকে শিখছি"
+      "text": "অন্য স্কুল · পড়াশোনার নোট\nঅন্য স্কুলের কাছে যা শিখলাম, আর বাংলা যেখানে আলাদা\nপড়ুয়ারা নিজেরাই যেখানে থাকে আর জায়গাটা চালায়, সেখানে লেখাপড়া কীভাবে আবহাওয়া আর রোজকার জীবনের সঙ্গে জুড়ে যায়, এই স্কুলগুলো তা দেখিয়েছে। গ্রামবাংলার পরীক্ষাটা কিন্তু একেবারে অন্য রকম।\nতিলোনিয়ার বেয়ারফুট কলেজ, পাবালের বিজ্ঞান আশ্রম, ভুবনেশ্বরের KISS, ভদোদরার পাঠশালা, কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল, আর পড়ুয়াদের হাতে চলা আবাসিক স্কুলগুলো: শুরুর দিকটা এরাই চিনিয়েছে।\nতবে বাংলার গরম, বর্ষা, বন্যা আর নদীভাঙনের সঙ্গে পাহাড়ি ঠান্ডা মরুভূমির কোনো মিল নেই। আমাদের পড়ুয়ারা হবে বয়সে আরও ছোট, পড়ানো হবে বাংলায় আর ঘরের ভাষায়, আর বেশি মাইনের স্কুল আমরা করব না।\nযাঁদের থেকে শিখছি"
     },
     {
       "id": "notes/overview",
       "lang": "bn",
       "title": "মাঠের খাতা",
       "url": "/bn/notes",
-      "text": "প্রতি সপ্তাহের আড্ডা, গ্রামীণ স্কুলের মডেল পড়াশোনা আর মাঠের খোঁজখবর থেকে আমাদের কাজের টুকরো নোট।"
+      "text": "প্রতি সপ্তাহের আলোচনা, নানা গ্রামীণ স্কুল নিয়ে পড়াশোনা, আর যেসব প্রশ্নের উত্তর এখনও মেলেনি, তারই টুকরো টুকরো লেখা।"
     },
     {
       "id": "notes/people-before-buildings",
       "lang": "bn",
       "title": "মাঠের খাতা",
       "url": "/bn/notes#people-before-buildings",
-      "text": "১ম ধাপ · নিজেদের মানুষ খোঁজা\nইট-কাঠের আগে মানুষ খুঁজছি কেন\nদেয়াল উঠলেই স্কুল তৈরি হয় না। চার ধাপের পরিকল্পনায় ২০২৬ থেকে প্রায় পাঁচ বছর সময় রাখা হয়েছে মাটিতে নেমে শেখার জন্য।\nআমরা থাকি কলকাতা, চেন্নাই, মুর্শিদাবাদ আর অন্য নানা জায়গায়; সবাই নিজের কাজের পাশাপাশি প্রতি সপ্তাহে অনলাইনে বসি। কোনো পরিবারকে সন্তানের পড়াশোনার ভরসা দিতে বলার আগে দরকার শিক্ষক, গ্রামবাংলায় যোগাযোগ, আঁকিয়ে এবং পশ্চিমবঙ্গে ট্রাস্ট বা সোসাইটি গড়ার আইনি সাহায্য।\nআমাদের আলোচনায় বারবার ফিরে এসেছে ছোট করে শুরু করার কথা — হয়তো স্থায়ী বাড়ি তৈরির আগেই এলাকার তরুণদের দিয়ে সন্ধ্যার ক্লাস।\nপথচলার চার ধাপ দেখুন"
+      "text": "১ম ধাপ · নিজেদের মানুষ খোঁজা\nবাড়ি নয়, আগে মানুষ খুঁজছি কেন\nদেয়াল উঠলেই স্কুল হয় না। আমাদের চার ধাপের পরিকল্পনায় ২০২৬ থেকে বছর পাঁচেক রাখা আছে, আগে মাটির কাছ থেকে শেখার জন্য।\nআমরা থাকি কলকাতা, চেন্নাই, মুর্শিদাবাদ আর আরও নানা জায়গায়। যে যার কাজ সামলে প্রতি সপ্তাহে অনলাইনে বসি। কোনো পরিবারকে বলার আগে যে ছেলেমেয়ের লেখাপড়ার ভার আমাদের দিন, আমাদের চাই শিক্ষক, গ্রামে চেনাজানা মানুষ, আঁকিয়ে, আর পশ্চিমবঙ্গের ট্রাস্ট-সোসাইটির আইন বোঝেন এমন কেউ।\nআলোচনায় ঘুরেফিরে একটা কথাই আসে: ছোট করে শুরু করা যাক। হয়তো পাকা বাড়ি ওঠার অনেক আগেই এলাকার তরুণ-তরুণীরা সন্ধেবেলা ছোটদের নিয়ে বসবেন।\nপথচলার চারটে ধাপ দেখুন"
     },
     {
       "id": "people/overview",
       "lang": "bn",
       "title": "আমরা কারা",
       "url": "/bn/people",
-      "text": "আমরা থাকি চেন্নাই, কলকাতা, মুর্শিদাবাদ আর অন্য নানা জায়গায়; প্রতি সপ্তাহে অনলাইনে বসি।"
+      "text": "আমরা থাকি চেন্নাই, কলকাতা, মুর্শিদাবাদ আর আরও নানা জায়গায়। প্রতি সপ্তাহে অনলাইনে একসঙ্গে বসি।"
     },
     {
       "id": "philosophy/how-we-work-together",
       "lang": "bn",
-      "title": "আমরা কীভাবে একসঙ্গে কাজ করি",
+      "title": "আমরা যেভাবে একসঙ্গে কাজ করি",
       "url": "/bn/philosophy#how-we-work-together",
-      "text": "আমরা কীভাবে একসঙ্গে কাজ করি\nনিশ্চয়তার চেয়ে কৌতূহল\nউত্তরের মতোই প্রশ্নকেও আমরা মূল্য দিই।\nপদের আগে মানুষ\nমতভেদ চলবে, অসম্মান নয়।\nহাতে-কলমে শেখা\nকাজ করে, চেষ্টা করে, ভেবে দেখে।\nনিখুঁতের চেয়ে এগোনো\nবড় পরিকল্পনার চেয়ে ছোট আন্তরিক পদক্ষেপ।\nসবার মালিকানা\nযে-ই হাত লাগায়, এটা তারও।\nখোলামেলা থাকা\nযা শিখি আর যা ঠিক করি, সবার সঙ্গে ভাগ করি।\nপ্রতিযোগিতার বদলে সহযোগিতা\nবৈচিত্র্যকে সম্মান\nআলাদা আলাদা অভিজ্ঞতাই আমাদের জোর।\nভুল করার আর বেড়ে ওঠার জায়গা\nচেষ্টা করা, ভুল করা, আবার চেষ্টা করা নিরাপদ।\nউদ্দেশ্যে শিকড়\nআমাদের কাজ যেন আশপাশের মানুষ আর জায়গার ভালো করে।\nকৌতূহলী থাকুন। সদয় থাকুন। নিজে এগিয়ে আসুন। যা শিখলেন, ভাগ করুন। যেমন পেয়েছিলেন, তার চেয়ে ভালো করে রেখে যান।"
+      "text": "আমরা যেভাবে একসঙ্গে কাজ করি\nসব জানি না, জানতে চাই\nআমাদের কাছে উত্তরের যত দাম, প্রশ্নেরও ততটাই।\nপদ নয়, মানুষ আগে\nমতের অমিল হতেই পারে, অসম্মান নয়।\nকাজ করতে করতে শেখা\nহাত লাগাই, চেষ্টা করি, তারপর ভেবে দেখি।\nনিখুঁত না হলেও এগোনো\nমস্ত পরিকল্পনার চেয়ে মন দিয়ে নেওয়া ছোট পা ভালো।\nকাজটা সবার\nযে হাত লাগায়, এ কাজ তারও।\nলুকোছাপা নয়\nযা শিখি, যা ঠিক করি, সবাইকে জানাই।\nরেষারেষি নয়, হাতে হাত\nনানা মানুষ, নানা অভিজ্ঞতা\nএই নানা রকম হওয়াটাই আমাদের জোর।\nভুল করার জায়গা আছে\nচেষ্টা করুন, ভুল হোক, আবার করুন। ভয় নেই।\nযা করি, কেন করি\nআমাদের কাজে আশপাশের মানুষ আর জায়গার যেন ভালো হয়।\nকৌতূহলী থাকুন। দরদি হোন। নিজে এগিয়ে আসুন। যা শিখলেন, অন্যকে শেখান। যেমন পেয়েছিলেন, তার চেয়ে ভালো করে রেখে যান।"
     },
     {
       "id": "philosophy/our-story",
       "lang": "bn",
       "title": "আমাদের গল্প",
       "url": "/bn/philosophy#our-story",
-      "text": "আমাদের গল্প\nবড় হতে হতে আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ আস্তে আস্তে নিজের ওপর বিশ্বাস হারিয়ে ফেলে। তাদের প্রতিভার অভাব ছিল না — অভাব ছিল সুযোগের, পথ দেখানোর মানুষের, উৎসাহের, কিংবা এমন একটা জায়গার যেখানে কেউ তাদের সত্যিই দেখে।\nতারপর আমরা এমন কিছু মানুষ আর স্কুলের কথা জানলাম, যাঁরা অন্যদের জন্য ঠিক এমন জায়গা তৈরি করেছেন। ভাবনাটা আমাদের মনে থেকে গেল।\nআমাদের স্বপ্ন সহজ। গ্রামবাংলার প্রত্যন্ত এলাকায় একটা অর্থবহ শেখার সমাজ কেমন হতে পারে, আমরা সেটা খুঁজে দেখতে চাই — যা মাটির বাস্তবতায় শিকড় গেড়ে থাকবে, নানা রকম প্রতিভাকে জায়গা দেবে, আর মানুষকে নিজের ওপর ভরসা খুঁজে পেতে সাহায্য করবে।\nআমাদের কোনো বাঁধাধরা নকশা নেই। চলতে চলতে শিখছি।"
+      "text": "আমাদের গল্প\nবড় হতে হতে আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ একটু একটু করে নিজের ওপর ভরসা হারিয়ে ফেলেন। গুণের অভাব তাঁদের ছিল না। ছিল না সুযোগ, পথ দেখানোর মানুষ, একটু উৎসাহ, কিংবা এমন একটা জায়গা যেখানে কেউ তাঁদের কথা ভাবে, পাশে দাঁড়ায়।\nতারপর আমরা এমন কিছু মানুষ আর স্কুলের কথা জানলাম, যাঁরা অন্যদের জন্য ঠিক এই রকম জায়গাই গড়ে তুলেছেন। সেই থেকে ভাবনাটা আমাদের সঙ্গে রয়ে গেছে।\nআমাদের স্বপ্নটা সহজ। গ্রামবাংলার দূর দূর এলাকায় সবাই মিলে শেখার একটা জায়গা কেমন হতে পারে, আমরা সেটাই খুঁজে দেখতে চাই। সেই জায়গা হবে এলাকার জীবনের সঙ্গে মানানসই, সেখানে নানা রকম গুণের কদর থাকবে, আর মানুষ নিজের ওপর ভরসা ফিরে পাবে।\nআমাদের হাতে কোনো বাঁধা ছক নেই। চলতে চলতেই শিখছি।"
     },
     {
       "id": "philosophy/what-we-believe",
       "lang": "bn",
       "title": "আমরা যা বিশ্বাস করি",
       "url": "/bn/philosophy#what-we-believe",
-      "text": "আমরা যা বিশ্বাস করি\nকেউ যেন অদৃশ্য না থাকে। কখনও কখনও একটা শিশুর শুধু দরকার একটা সুযোগ, পাশে কিছু মানুষ, আর শুরু করার মতো একটা জায়গা।\nআমরা এমন ভবিষ্যতের স্বপ্ন দেখি যেখানে শেখা জীবনের সঙ্গে জড়িয়ে থাকবে, সমাজ প্রতিভাকে লালন করবে, আর মানুষ অন্যের ঠিক করে দেওয়া পথে শুধু খাপ খাওয়ানোর বদলে নিজেকে চিনতে উৎসাহ পাবে। আমরা এমন জায়গা গড়তে চাই যেখানে শেখা, কাজ, সংস্কৃতি, প্রকৃতি আর সমাজ এক সঙ্গে মেলে।"
+      "text": "আমরা যা বিশ্বাস করি\nকেউ যেন আড়ালে পড়ে না থাকে। কখনও কখনও একটা শিশুর দরকার হয় শুধু একটু সুযোগ, পাশে কয়েকজন মানুষ, আর শুরু করার মতো একটা জায়গা।\nআমরা এমন দিনের স্বপ্ন দেখি, যখন লেখাপড়া আর জীবন আলাদা থাকবে না, চারপাশের মানুষ গুণের কদর করবে, আর কাউকে অন্যের বেঁধে দেওয়া পথে হাঁটতে হবে না। প্রত্যেকে নিজেকে চিনে নেওয়ার সাহস পাবে। আমরা এমন জায়গা গড়তে চাই, যেখানে শেখা, কাজ, সংস্কৃতি, প্রকৃতি আর মানুষ মিলেমিশে থাকবে।"
     },
     {
       "id": "philosophy/what-we-will-not-do",
       "lang": "bn",
       "title": "আমরা যা করব না",
       "url": "/bn/philosophy#what-we-will-not-do",
-      "text": "আমরা যা করব না\nকোনো ধর্মকে একমাত্র সত্য হিসেবে শেখাব না। আমাদের স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।\nশিশুদের শিকড় থেকে সরিয়ে নেব না। গ্রামে থাকা বা শহরে যাওয়া — দুটো পথই যেন খোলা থাকে।\nপরিবারের লিখিত অনুমতি ছাড়া শিশুদের ছবি প্রকাশ করব না।"
+      "text": "আমরা যা করব না\nকোনো ধর্মকেই একমাত্র সত্য বলে শেখাব না। আমাদের স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।\nশিশুদের শিকড় থেকে উপড়ে আনব না। বড় হয়ে গ্রামে থাকবে না শহরে যাবে, সেটা যেন তারা নিজেরাই ঠিক করতে পারে।\nপরিবারের লিখিত অনুমতি ছাড়া শিশুদের ছবি ছাপব না।"
     },
     {
       "id": "privacy/main",
       "lang": "bn",
       "title": "গোপনীয়তা",
       "url": "/bn/privacy#main",
-      "text": "এই সাইট কোনো কুকি বা ট্র্যাকিং ব্যবহার করে না। 'যুক্ত হোন' আর 'জায়গার খোঁজে' পাতার ফর্মের উত্তর সরাসরি আমাদের দলের গুগল শিটে জমা হয়; উত্তর শুধু আমাদের দল দেখতে পায়। জোনাকির সঙ্গে কথা বললে উত্তর তৈরির জন্য আপনার বার্তা Groq-এ (যে সংস্থা এআই মডেলটি চালায়) পাঠানো হয়। আমরা আপনার বার্তা জমিয়ে রাখি না। দয়া করে জোনাকিকে কোনো ব্যক্তিগত তথ্য দেবেন না।"
+      "text": "এই ওয়েবসাইট কোনো কুকি রাখে না, আপনার ওপর নজরদারিও করে না। 'যুক্ত হোন' আর 'জায়গার খোঁজে' পাতার ফর্মে যা লেখেন, তা আমাদের দলের গুগল শিটে জমা হয়। দলের বাইরে কেউ তা দেখতে পায় না। জোনাকিকে কিছু জিজ্ঞেস করলে উত্তর তৈরির জন্য আপনার লেখাটা Groq নামের একটি সংস্থার কাছে যায়; এআই মডেলটা তারাই চালায়। আমরা সেই লেখা জমিয়ে রাখি না। দয়া করে জোনাকিকে কোনো ব্যক্তিগত তথ্য দেবেন না।"
     },
     {
       "id": "roadmap/decisions",
       "lang": "bn",
       "title": "পথচলা",
       "url": "/bn/roadmap#decisions",
-      "text": "আমাদের নাম\nপ্রতি সপ্তাহে বসা\nঅঞ্চল হিসেবে পশ্চিমবঙ্গ\nসম্ভাব্য সার্টিফিকেট পথ হিসেবে NIOS\nজায়গা\nপ্রথম পরীক্ষামূলক কাজ\nট্রাস্ট না সোসাইটি\nপ্রথম শিশুরা কারা হবে\nভর্তির বয়স"
+      "text": "আমাদের নাম\nপ্রতি সপ্তাহে বসা\nকাজের এলাকা পশ্চিমবঙ্গ\nসার্টিফিকেট সম্ভবত NIOS থেকে\nকোন জায়গায়\nপ্রথম পরীক্ষামূলক কাজ কী হবে\nট্রাস্ট না সোসাইটি\nপ্রথম পড়ুয়া কারা হবে\nভর্তির বয়স"
     },
     {
       "id": "roadmap/phases",
       "lang": "bn",
       "title": "পথচলা",
       "url": "/bn/roadmap#phases",
-      "text": "নিজেদের মানুষ খোঁজা\n০–১ বছর\nমূল দল গড়া, নিয়মিত বসা, পড়া আর ঘুরে দেখা, যা শিখছি লিখে রাখা।\nকাজের মধ্যে দিয়ে শেখা\n১–৩ বছর\nগ্রাম, স্কুল আর তরুণদের দলের সঙ্গে ছোট প্রকল্প; বেয়ারফুট কলেজ ও আমাদের অনুপ্রেরণার স্কুলগুলোর মতো মডেল পড়া; অংশীদারিত্ব গড়া।\nশেখার জায়গা তৈরি\n৩–৫ বছর\nশেখার শিবির, পরীক্ষামূলক ক্লাস, স্থানীয় শেখার উপকরণ।\nটেকসই শেখার সমাজ\n৫–১০ বছর\nদরকার হলে আর যখন হবে, তখন সমাজের সঙ্গে মিলে চালানো একটা ক্যাম্পাস।\nআমরা তাড়াতাড়ি কিছু বানাতে চাইছি না। এমন কিছু বানাতে চাইছি যা টিকে থাকবে।"
+      "text": "নিজেদের মানুষ খোঁজা\n০–১ বছর\nমূল দলটা গড়া, নিয়মিত বসা, বই পড়া, নানা জায়গা ঘুরে দেখা, আর যা শিখছি লিখে রাখা।\nকাজে নেমে শেখা\n১–৩ বছর\nগ্রাম, স্কুল আর তরুণদের দলের সঙ্গে ছোট ছোট কাজ; বেয়ারফুট কলেজের মতো যেসব স্কুল আমাদের পথ দেখায়, সেগুলো কাছ থেকে বোঝা; পাশে থাকার মতো সঙ্গী জোটানো।\nশেখার জায়গা গড়া\n৩–৫ বছর\nশেখার শিবির, পরীক্ষামূলক ক্লাস, এলাকার উপযোগী বইপত্র আর উপকরণ।\nএকটা স্থায়ী ঠিকানা\n৫–১০ বছর\nদরকার হলে, সময় হলে, একটা ক্যাম্পাস। চালাবেন এলাকার মানুষ আর আমরা, একসঙ্গে।\nআমরা তাড়াহুড়ো করে কিছু বানাতে চাই না। এমন কিছু গড়তে চাই, যা টিকে থাকবে।"
     },
     {
       "id": "the-school/certificate",
       "lang": "bn",
       "title": "স্বীকৃত সার্টিফিকেট",
       "url": "/bn/the-school#certificate",
-      "text": "স্বীকৃত সার্টিফিকেট\nআমরা NIOS (ন্যাশনাল ইনস্টিটিউট অফ ওপেন স্কুলিং)-এর মাধ্যমে পরীক্ষার ব্যবস্থা করার কথা ভাবছি, যাতে ছাত্রছাত্রীরা দেশজুড়ে স্বীকৃত সার্টিফিকেট পায়, অথচ আমাদের পড়ানোর ধরন বদলাতে না হয়।"
+      "text": "স্বীকৃত সার্টিফিকেট\nআমাদের ভাবনা, পড়ুয়ারা পরীক্ষা দেবে NIOS (ন্যাশনাল ইনস্টিটিউট অফ ওপেন স্কুলিং) থেকে। তাতে তারা সারা দেশে স্বীকৃত সার্টিফিকেট পাবে, আর আমাদের পড়ানোর ধরনও চেনা বোর্ডের ছাঁচে ঢালতে হবে না।"
     },
     {
       "id": "the-school/hands-first",
       "lang": "bn",
-      "title": "আগে হাত, তারপর দক্ষতা, তারপর রোজগার",
+      "title": "আগে হাতের কাজ, তারপর দক্ষতা, তারপর রোজগার",
       "url": "/bn/the-school#hands-first",
-      "text": "আগে হাত, তারপর দক্ষতা, তারপর রোজগার\nআগে হাত।\nছোটরা আগে হাতে বানিয়ে শিখবে — রান্না, গড়া, মাটির কাজ, সহজ বিজ্ঞান — তারপর বেশি পড়া-লেখা।\nতারপর দক্ষতা, সমান মর্যাদায়।\nহাতের কাজের পথ কোনো ছোট পথ নয়। বয়স দেখে নয়, আগ্রহ আর গতি দেখে শিশুরা পড়াশোনা আর হাতের কাজের মধ্যে যাতায়াত করবে।\nতারপর শিখতে শিখতে রোজগার।\nবড়রা সত্যিকারের কারিগরি আর পেশার কাজ শিখবে, আর তা থেকে আয়ও করতে পারবে।"
+      "text": "আগে হাতের কাজ, তারপর দক্ষতা, তারপর রোজগার\nআগে হাতের কাজ।\nছোটরা শুরু করবে নিজের হাতে কিছু বানিয়ে: রান্না, এটা-ওটা গড়া, মাটির কাজ, সহজ বিজ্ঞান। বেশি করে পড়া-লেখা আসবে তার পরে।\nতারপর দক্ষতা, সমান সম্মানে।\nহাতের কাজ লেখাপড়ার চেয়ে ছোট নয়। কে কখন কোনটায় বেশি মন দেবে, তা ঠিক হবে তার আগ্রহ আর নিজের গতি দেখে, বয়স দেখে নয়।\nতারপর শিখতে শিখতে রোজগার।\nবড়রা সত্যিকারের কারিগরি আর নানা পেশার কাজ শিখবে, তা থেকে রোজগারও করতে পারবে।"
     },
     {
       "id": "the-school/living-and-learning-together",
       "lang": "bn",
-      "title": "একসঙ্গে থাকা আর শেখা",
+      "title": "একসঙ্গে থাকা, একসঙ্গে শেখা",
       "url": "/bn/the-school#living-and-learning-together",
-      "text": "একসঙ্গে থাকা আর শেখা\nআবাসিক স্কুল — কারণ একটা শিশুর বেড়ে ওঠার জন্য টানা সময়, খাবার আর একটা শান্ত জায়গা লাগে; আর আমাদের অনুপ্রেরণার কিছু স্কুলের মতো এখানেও ছাত্রছাত্রীরাই পালা করে অনেক কিছু চালাবে — রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখাশোনা।"
+      "text": "একসঙ্গে থাকা, একসঙ্গে শেখা\nস্কুলটা হবে আবাসিক। বেড়ে ওঠার জন্য একটা শিশুর দরকার একটানা সময়, পেট ভরা খাবার আর একটা শান্ত জায়গা। আরও একটা কারণ আছে: যেসব স্কুল আমাদের ভরসা জোগায়, তার কয়েকটিতে পড়ুয়ারাই পালা করে অনেক কিছু সামলায়। এখানেও রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখভাল তারাই করবে।"
     },
     {
       "id": "the-school/overview",
       "lang": "bn",
       "title": "যে স্কুলের স্বপ্ন দেখি",
       "url": "/bn/the-school",
-      "text": "এর কিছুই এখনও তৈরি হয়নি। আমরা কোন দিকে এগোচ্ছি, এই পাতায় তা লিখলাম — যাতে কোথায় ভুল ভাবছি, আপনি বলতে পারেন।"
+      "text": "এর কিছুই এখনও তৈরি হয়নি। আমরা কী গড়তে চাইছি, এই পাতায় সেটাই লেখা রইল। কোথাও ভুল ভাবছি মনে হলে আমাদের ধরিয়ে দিন।"
     },
     {
       "id": "the-school/own-language",
       "lang": "bn",
       "title": "নিজের ভাষায়",
       "url": "/bn/the-school#own-language",
-      "text": "নিজের ভাষায়\nপড়ানো হবে বাংলায় আর শিশুর ঘরের ভাষায়; ইংরেজি শেখানো হবে যত্ন করে, দ্বিতীয় ভাষা হিসেবে।"
+      "text": "নিজের ভাষায়\nপড়ানো হবে বাংলায় আর শিশুর ঘরের ভাষায়। ইংরেজিও শেখানো হবে যত্ন করে, দ্বিতীয় ভাষা হিসেবে।"
     },
     {
       "id": "the-school/rooted-in-local-life",
       "lang": "bn",
-      "title": "এলাকার জীবনে শিকড়",
+      "title": "এলাকার জীবন থেকে শেখা",
       "url": "/bn/the-school#rooted-in-local-life",
-      "text": "এলাকার জীবনে শিকড়\nএলাকার শিল্প, গান আর গল্প রুটিনেরই অংশ হবে — সাজসজ্জা হিসেবে নয়, জ্ঞান হিসেবে। সঙ্গে বিজ্ঞান, বিজ্ঞান দিয়ে ব্যাখ্যা করা ম্যাজিক, সিনেমা আর নাটক।"
+      "text": "এলাকার জীবন থেকে শেখা\nএলাকার হাতের কাজ, গান আর গল্প রোজকার রুটিনেই থাকবে। শোভা বাড়াতে নয়, শেখার জিনিস হিসেবে। সঙ্গে থাকবে বিজ্ঞান, ম্যাজিক আর তার পেছনের বিজ্ঞান, সিনেমা, নাটক।"
     },
     {
       "id": "the-school/what-we-dont-know-yet",
       "lang": "bn",
-      "title": "যা আমরা এখনও জানি না",
+      "title": "যা এখনও জানি না",
       "url": "/bn/the-school#what-we-dont-know-yet",
-      "text": "যা আমরা এখনও জানি না\nস্কুলটা কোথায় হবে।\nকত বছর বয়সে শিশুরা আসবে।\nটাকা কোথা থেকে আসবে, আর কীভাবে নথিভুক্ত হবে (ট্রাস্ট না সোসাইটি)।\nকীভাবে ছোট করে শুরু করব — হয়তো কোনো বাড়ি তৈরির আগেই এলাকার তরুণদের দিয়ে সন্ধ্যার ক্লাস।"
+      "text": "যা এখনও জানি না\nস্কুলটা কোথায় হবে।\nকত বছর বয়সে ছেলেমেয়েরা আসবে।\nটাকা আসবে কোথা থেকে, আর নথিভুক্ত হবে কীভাবে (ট্রাস্ট না সোসাইটি)।\nছোট করে শুরুটা কীভাবে হবে। হয়তো বাড়ি তৈরির আগেই এলাকার তরুণ-তরুণীরা সন্ধেবেলা ক্লাস নেবেন।"
     },
     {
       "id": "the-school/who-is-it-for",
       "lang": "bn",
-      "title": "কোদের জন্য?",
+      "title": "কাদের জন্য?",
       "url": "/bn/the-school#who-is-it-for",
-      "text": "কোদের জন্য?\nপশ্চিমবঙ্গের গ্রামের সবচেয়ে প্রান্তিক পরিবারের শিশুরা — যাদের কাছে স্কুল ছিল অনেক দূরে, খরচে নাগালের বাইরে, কিংবা অন্যের ভাষায়। যেখানে প্রয়োজন সবচেয়ে বেশি, সেখান থেকেই শুরু করব।"
+      "text": "কাদের জন্য?\nপশ্চিমবঙ্গের গ্রামের সবচেয়ে পিছিয়ে রাখা পরিবারের ছেলেমেয়েদের জন্য। যাদের কাছে স্কুল ছিল অনেক দূরের, সাধ্যের বাইরের, কিংবা অন্যের ভাষার। যেখানে দরকার সবচেয়ে বেশি, শুরু করব সেখান থেকেই।"
     },
     {
       "id": "contact/main",
@@ -325,60 +1495,1230 @@
       "text": "Email is the best way to reach us: [prathamaalo2026@gmail.com](mailto:prathamaalo2026@gmail.com). We're volunteers, so a reply may take a few days."
     },
     {
+      "id": "faq/affiliated",
+      "lang": "en",
+      "title": "Are you connected to any of those schools?",
+      "url": "/notes#other-schools-to-bengal",
+      "text": "No. These schools inspire our thinking; we have no formal connection with any of them.",
+      "ask": [
+        "ওই স্কুলগুলোর সঙ্গে কি আপনাদের সম্পর্ক আছে?",
+        "Are you part of SECMOL",
+        "partners",
+        "partnership",
+        "affiliated with",
+        "Sonam Wangchuk",
+        "আপনারা কি SECMOL এর",
+        "কোনো অংশীদার আছে কি",
+        "secmol er songe somporko"
+      ],
+      "next": [
+        "inspirations",
+        "different",
+        "who"
+      ],
+      "source": "Field notes"
+    },
+    {
+      "id": "faq/age",
+      "lang": "en",
+      "title": "At what age can children join?",
+      "url": "/the-school#what-we-dont-know-yet",
+      "text": "We don't know yet. The age of entry is one of the things still being decided.",
+      "ask": [
+        "কত বছর বয়সে শিশুরা আসবে?",
+        "age limit",
+        "age of entry",
+        "which classes",
+        "ভর্তির বয়স কত",
+        "কোন ক্লাস থেকে",
+        "koto bochor boyos"
+      ],
+      "next": [
+        "enrol",
+        "unknown",
+        "who-for"
+      ],
+      "source": "What we don't know yet"
+    },
+    {
+      "id": "faq/certificate",
+      "lang": "en",
+      "title": "Will students get a recognised certificate?",
+      "url": "/the-school#certificate",
+      "text": "We plan to use NIOS (the National Institute of Open Schooling), so students earn a nationally recognised certificate. NIOS lets students appear for recognised Class 10 and 12 exams while learning at their own pace. It is the likely route.",
+      "ask": [
+        "ছাত্রছাত্রীরা কি স্বীকৃত সার্টিফিকেট পাবে?",
+        "NIOS",
+        "which board",
+        "CBSE ICSE Madhyamik",
+        "exams",
+        "class 10 and 12",
+        "কোন বোর্ড",
+        "মাধ্যমিক দিতে পারবে কি",
+        "পরীক্ষা হবে কি",
+        "kon board",
+        "certificate pabe"
+      ],
+      "next": [
+        "hands",
+        "learn-what",
+        "unknown"
+      ],
+      "source": "A recognised certificate"
+    },
+    {
+      "id": "faq/contact",
+      "lang": "en",
+      "title": "How do I contact you?",
+      "url": "/contact",
+      "text": "Email is the best way to reach us: prathamaalo2026@gmail.com. We're volunteers, so a reply may take a few days. No phone number is published.",
+      "ask": [
+        "আপনাদের সঙ্গে কীভাবে যোগাযোগ করব?",
+        "email address",
+        "phone number",
+        "write to you",
+        "talk to someone",
+        "WhatsApp",
+        "ফোন নম্বর দিন",
+        "ইমেল কী",
+        "jogajog kibhabe korbo",
+        "phone number din"
+      ],
+      "next": [
+        "volunteer",
+        "place-suggest",
+        "who"
+      ],
+      "source": "Contact"
+    },
+    {
+      "id": "faq/daily-life",
+      "lang": "en",
+      "title": "What would daily life at the school be like?",
+      "url": "/the-school#living-and-learning-together",
+      "text": "Children would run much of the place themselves: cooking, keeping accounts, looking after the garden and the buildings, taking turns. Local crafts, songs and stories belong in the timetable, with science, magic tricks explained by science, films and theatre. None of this exists yet.",
+      "ask": [
+        "স্কুলে রোজকার জীবন কেমন হবে?",
+        "a day at the school",
+        "will children cook and clean",
+        "student-run",
+        "routine",
+        "timetable",
+        "স্কুলের রুটিন কেমন",
+        "একটা দিন কেমন কাটবে",
+        "sara din ki korbe"
+      ],
+      "next": [
+        "hands",
+        "learn-what",
+        "residential"
+      ],
+      "source": "Living and learning together"
+    },
+    {
+      "id": "faq/decided",
+      "lang": "en",
+      "title": "What is decided and what is still open?",
+      "url": "/roadmap#decisions",
+      "text": "Decided: our name, meeting every week, West Bengal as the region, and NIOS as the likely certificate route. Still deciding: the place, the first pilot, trust or society, who the first children will be, and the age of entry.",
+      "ask": [
+        "কী কী ঠিক হয়েছে, আর কী বাকি?",
+        "কী কী স্থির হয়েছে আর কী এখনও বাকি?",
+        "decisions",
+        "what have you decided",
+        "কী ঠিক হয়েছে",
+        "ki ki thik hoyeche"
+      ],
+      "next": [
+        "unknown",
+        "phases",
+        "legal-help"
+      ],
+      "source": "The road ahead"
+    },
+    {
+      "id": "faq/different",
+      "lang": "en",
+      "title": "What will be different in Bengal?",
+      "url": "/notes#other-schools-to-bengal",
+      "text": "Bengal's heat, monsoon, floods and river erosion set a very different test. Our children will be younger, we will work in Bengali and home languages, and we have ruled out high-fee models.",
+      "ask": [
+        "বাংলায় কী কী আলাদা হবে?",
+        "বাংলায় কী আলাদা হবে?",
+        "how are you different from other schools",
+        "how is this like other models",
+        "why not copy another school",
+        "অন্য স্কুলের থেকে কী আলাদা",
+        "onno school theke alada"
+      ],
+      "next": [
+        "inspirations",
+        "language",
+        "place-criteria"
+      ],
+      "source": "Field notes"
+    },
+    {
       "id": "faq/donate",
       "lang": "en",
       "title": "Can I donate?",
       "url": "/join",
-      "text": "Question: Can I donate?\nAnswer: Not yet. We don't accept money until we're a registered organisation. You can help with time instead — see Join us."
+      "text": "Not yet. We don't accept money until we're a registered organisation. You can help with time instead — see Join us.",
+      "ask": [
+        "আমি কি টাকা দিয়ে সাহায্য করতে পারি?",
+        "Do you take donations",
+        "how to send money",
+        "bank account",
+        "UPI",
+        "fund you",
+        "CSR funding",
+        "আমি কিছু টাকা দিতে চাই",
+        "দান করতে চাই",
+        "taka dite chai",
+        "donation"
+      ],
+      "next": [
+        "volunteer",
+        "roles",
+        "ngo"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/earning",
+      "lang": "en",
+      "title": "Will students earn while they learn?",
+      "url": "/the-school#hands-first",
+      "text": "Older students would practise real crafts and trades and can earn from them. Younger children learn by making first. A practical path is not a lesser path.",
+      "ask": [
+        "ছাত্রছাত্রীরা কি শিখতে শিখতে আয় করবে?",
+        "vocational training",
+        "trades and crafts",
+        "jobs after school",
+        "is it child labour",
+        "শিখতে শিখতে রোজগার",
+        "হাতের কাজ শেখানো হবে কি",
+        "rojgar",
+        "kaj shekhano hobe"
+      ],
+      "next": [
+        "hands",
+        "certificate",
+        "daily-life"
+      ],
+      "source": "Hands first, then skills, then earning"
     },
     {
       "id": "faq/enrol",
       "lang": "en",
       "title": "Can I enrol my child?",
       "url": "/contact",
-      "text": "Question: Can I enrol my child?\nAnswer: Not yet — there's no school to enrol in. Please write to us so we can stay in touch."
+      "text": "Not yet — there's no school to enrol in. Please write to us so we can stay in touch.",
+      "ask": [
+        "আমার সন্তানকে কি ভর্তি করাতে পারি?",
+        "admission",
+        "how to apply for admission",
+        "admission date",
+        "admission form",
+        "ভর্তি কবে শুরু",
+        "ভর্তি কীভাবে হবে",
+        "bhorti kobe",
+        "amar meye ke bhorti"
+      ],
+      "next": [
+        "when",
+        "age",
+        "contact"
+      ],
+      "source": "Contact"
+    },
+    {
+      "id": "faq/exists",
+      "lang": "en",
+      "title": "Does the school exist yet?",
+      "url": "/the-school",
+      "text": "No. There is no school, campus, staff or students yet. The site describes what we are working towards, so you can tell us where we're wrong.",
+      "ask": [
+        "স্কুলটা কি তৈরি হয়ে গেছে?",
+        "Is the school open",
+        "Is it running now",
+        "how many students do you have",
+        "স্কুল কি চালু",
+        "কতজন ছাত্রছাত্রী আছে",
+        "school ki khola"
+      ],
+      "next": [
+        "when",
+        "phases",
+        "unknown"
+      ],
+      "source": "The school we dream of"
+    },
+    {
+      "id": "faq/fees",
+      "lang": "en",
+      "title": "Will there be fees?",
+      "url": "/the-school#what-we-dont-know-yet",
+      "text": "Nothing about fees has been decided or published. What we can say is that we don't want a high-fee model, and that the school is meant for families for whom school has been unaffordable. How it will be funded is still an open question.",
+      "ask": [
+        "পড়ার খরচ কত হবে?",
+        "annual fees",
+        "how much does it cost",
+        "is it free",
+        "school fees",
+        "ভর্তির খরচ কত",
+        "বেতন কত",
+        "বিনামূল্যে কি",
+        "koto taka lagbe",
+        "fees koto"
+      ],
+      "next": [
+        "who-for",
+        "unknown",
+        "enrol"
+      ],
+      "source": "What we don't know yet"
+    },
+    {
+      "id": "faq/hands",
+      "lang": "en",
+      "title": "What do you mean by \"hands first\"?",
+      "url": "/the-school#hands-first",
+      "text": "Younger children learn by making (cooking, building, clay, simple science) before heavy reading and writing. Then come skills, with equal dignity: children move between more academic and more hands-on work by interest and pace. Older students practise real crafts and trades and can earn from them.",
+      "ask": [
+        "'আগে হাতের কাজ' মানে কী?",
+        "\"আগে হাত\" মানে কী?",
+        "hands first then skills then earning",
+        "learning by doing",
+        "how will children learn",
+        "teaching method",
+        "pedagogy",
+        "হাতে-কলমে শেখা কী",
+        "শিশুরা কীভাবে শিখবে",
+        "kibhabe shikhbe",
+        "hate kolome shekha"
+      ],
+      "next": [
+        "earning",
+        "certificate",
+        "daily-life"
+      ],
+      "source": "Hands first, then skills, then earning"
+    },
+    {
+      "id": "faq/inspirations",
+      "lang": "en",
+      "title": "Which schools inspire you?",
+      "url": "/learning-from",
+      "text": "Several, each for something different: Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Krishnamurti Foundation schools, Pathshala in Vadodara, Pathashaala (KFI) in Vallipuram, and SECMOL in Ladakh. We have no formal connection with any of them.",
+      "ask": [
+        "কোন কোন স্কুল দেখে শিখছেন?",
+        "কোন স্কুলগুলো আপনাদের অনুপ্রেরণা?",
+        "Who are you learning from",
+        "similar schools",
+        "models",
+        "role models",
+        "alternative schools",
+        "কাদের থেকে শিখছেন",
+        "অনুপ্রেরণা",
+        "kon school theke shikhchen"
+      ],
+      "next": [
+        "different",
+        "affiliated",
+        "hands"
+      ],
+      "source": "Who we're learning from"
+    },
+    {
+      "id": "faq/invisible",
+      "lang": "en",
+      "title": "What do you mean by \"nobody should feel invisible\"?",
+      "url": "/philosophy#our-story",
+      "text": "Many of us saw bright, curious and hardworking people slowly lose confidence, because they had no place where they felt seen and supported. We hope to create places that bring together learning, work, culture, nature and community, and that welcome different kinds of talent.",
+      "ask": [
+        "'কেউ যেন আড়ালে পড়ে না থাকে' মানে কী?",
+        "\"কেউ যেন অদৃশ্য না থাকে\" মানে কী?",
+        "feel invisible meaning",
+        "nobody invisible",
+        "অদৃশ্য মানে কী"
+      ],
+      "next": [
+        "values",
+        "who-for",
+        "why"
+      ],
+      "source": "Our story"
+    },
+    {
+      "id": "faq/join-form",
+      "lang": "en",
+      "title": "What does the Join us form ask?",
+      "url": "/join#form",
+      "text": "Your name, contact, city, the languages you read and speak, roughly how many hours a week you can give, and what you'd like to do. It takes about five minutes. Someone from the group will write back within 72 hours.",
+      "ask": [
+        "\"যুক্ত হোন\" ফর্মে কী জানতে চাওয়া হয়?",
+        "how long does the form take",
+        "form fields",
+        "when will I hear back",
+        "reply time",
+        "ফর্মে কী লিখতে হবে",
+        "কবে উত্তর পাব",
+        "form e ki likhte hobe"
+      ],
+      "next": [
+        "privacy",
+        "roles",
+        "time"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/jonaki",
+      "lang": "en",
+      "title": "Who is Jonaki?",
+      "url": "/privacy",
+      "text": "I'm Jonaki, an AI helper on this website, not a person. I answer from what is written here, and I can be wrong. You can ask me about the school we dream of, the road ahead, the schools we learn from, joining, or suggesting a place.",
+      "ask": [
+        "জোনাকি কে?",
+        "Are you a real person",
+        "Are you a human",
+        "Are you a bot",
+        "what can you do",
+        "What can I ask you",
+        "তুমি কে",
+        "তুমি কি মানুষ",
+        "tumi ke",
+        "tumi ki manush"
+      ],
+      "next": [
+        "what",
+        "privacy",
+        "contact"
+      ],
+      "source": "Privacy"
+    },
+    {
+      "id": "faq/language",
+      "lang": "en",
+      "title": "Which language will you teach in?",
+      "url": "/the-school#own-language",
+      "text": "In Bengali and the child's home language, with English taught well as a second language. How we support tribal home languages such as Santali alongside Bengali is still an open question.",
+      "ask": [
+        "স্কুলে কোন ভাষায় পড়ানো হবে?",
+        "Is it Bengali medium",
+        "English medium",
+        "will English be taught",
+        "mother tongue",
+        "Santali",
+        "বাংলা মাধ্যম না ইংরেজি",
+        "ইংরেজি শেখানো হবে কি",
+        "সাঁওতালি",
+        "kon bhashay porano hobe"
+      ],
+      "next": [
+        "learn-what",
+        "who-for",
+        "unknown"
+      ],
+      "source": "In their own language"
+    },
+    {
+      "id": "faq/learn-what",
+      "lang": "en",
+      "title": "What will children learn?",
+      "url": "/the-school#rooted-in-local-life",
+      "text": "Making things by hand, reading and writing, and simple science to begin with. Local crafts, songs and stories belong in the timetable as knowledge. Science, magic tricks explained by science, films and theatre too. Older students practise real crafts and trades.",
+      "ask": [
+        "শিশুরা কী কী শিখবে?",
+        "subjects",
+        "curriculum",
+        "syllabus",
+        "arts music theatre",
+        "science and magic",
+        "কী পড়ানো হবে",
+        "সিলেবাস কী",
+        "গান নাটক শেখানো হবে কি",
+        "ki ki shekhano hobe"
+      ],
+      "next": [
+        "hands",
+        "language",
+        "certificate"
+      ],
+      "source": "Rooted in local life"
+    },
+    {
+      "id": "faq/legal-help",
+      "lang": "en",
+      "title": "What legal help do you need?",
+      "url": "/join#roles",
+      "text": "We need someone who understands trusts and societies in West Bengal. This is the help we need most right now. Please tell us through the Join us form.",
+      "ask": [
+        "কী আইনি সাহায্য দরকার?",
+        "I am a lawyer",
+        "chartered accountant",
+        "trust registration help",
+        "আমি উকিল",
+        "আইনি সাহায্য",
+        "ami ukil",
+        "advocate"
+      ],
+      "next": [
+        "volunteer",
+        "ngo",
+        "join-form"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/makers",
+      "lang": "en",
+      "title": "I write, draw or make films. Is that useful?",
+      "url": "/join#roles",
+      "text": "Yes. We are looking for people to make learning material: illustrators, writers, film-makers, and people who can explain science with a trick. The form on the Join us page is the way in.",
+      "ask": [
+        "আমি লিখি, আঁকি বা ছবি বানাই। কাজে লাগবে কি?",
+        "illustrator",
+        "artist",
+        "designer",
+        "writer",
+        "film maker",
+        "magician",
+        "learning material",
+        "আমি আঁকতে পারি",
+        "শেখার উপকরণ",
+        "ami aanki",
+        "ami likhi"
+      ],
+      "next": [
+        "join-form",
+        "learn-what",
+        "time"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/meet",
+      "lang": "en",
+      "title": "How often do you meet?",
+      "url": "/people",
+      "text": "Every week, online, while everyone keeps their regular work.",
+      "ask": [
+        "আপনারা কত দিন পর পর বসেন?",
+        "আপনারা কত ঘন ঘন বসেন?",
+        "Do you have meetings",
+        "weekly meeting",
+        "when do you meet",
+        "আপনারা কবে বসেন",
+        "প্রতি সপ্তাহে মিটিং",
+        "meeting kobe hoy"
+      ],
+      "next": [
+        "volunteer",
+        "together",
+        "who"
+      ],
+      "source": "Who we are"
+    },
+    {
+      "id": "faq/name",
+      "lang": "en",
+      "title": "What does the name mean?",
+      "url": "/",
+      "text": "Pratham Aalo (প্রথম আলো) means \"first light\". In English we call it Dawn.",
+      "ask": [
+        "আপনাদের নামের মানে কী?",
+        "Why is it called Pratham Aalo",
+        "meaning of Pratham Aalo",
+        "Dawn meaning",
+        "প্রথম আলোর ইংরেজি মানে কী",
+        "নামের অর্থ",
+        "namer mane ki"
+      ],
+      "next": [
+        "prothom-alo",
+        "what",
+        "why"
+      ],
+      "source": "Pratham Aalo · প্রথম আলো"
     },
     {
       "id": "faq/ngo",
       "lang": "en",
       "title": "Are you an NGO?",
-      "url": "/philosophy",
-      "text": "Question: Are you an NGO?\nAnswer: Not yet. We're a group of volunteers planning to register as a trust or society."
+      "url": "/roadmap#decisions",
+      "text": "Not yet. We're a group of volunteers planning to register as a trust or society. Which of the two is still being decided.",
+      "ask": [
+        "আপনারা কি এনজিও?",
+        "Are you registered",
+        "Is it a trust or society",
+        "legal status",
+        "registration number",
+        "80G certificate",
+        "আপনারা কি নথিভুক্ত",
+        "ট্রাস্ট না সোসাইটি",
+        "apnara ki ngo",
+        "registered kina"
+      ],
+      "next": [
+        "legal-help",
+        "decided",
+        "donate"
+      ],
+      "source": "The road ahead"
+    },
+    {
+      "id": "faq/now",
+      "lang": "en",
+      "title": "Where are you right now?",
+      "url": "/roadmap",
+      "text": "Phase 1 of 4: finding our people. That means building a core group, meeting regularly, reading and visiting, and writing down what we learn.",
+      "ask": [
+        "আপনারা এখন কোন ধাপে আছেন?",
+        "How far along are you",
+        "current status",
+        "progress so far",
+        "what is happening now",
+        "কাজ কতদূর এগোল",
+        "এখন কী চলছে",
+        "ekhon ki cholche",
+        "kotodur"
+      ],
+      "next": [
+        "phases",
+        "decided",
+        "volunteer"
+      ],
+      "source": "The road ahead"
+    },
+    {
+      "id": "faq/people-first",
+      "lang": "en",
+      "title": "Why start with people and not a building?",
+      "url": "/notes#people-before-buildings",
+      "text": "A school does not begin when walls go up. Before we ask any family to trust us with their children's schooling, we need teachers, field contacts, illustrators, and legal help. We are not trying to build something quickly. We are trying to build something that lasts.",
+      "ask": [
+        "বাড়ি নয়, আগে মানুষ খুঁজছেন কেন?",
+        "বাড়ির আগে মানুষ খুঁজছেন কেন?",
+        "why not build now",
+        "why does it take so long",
+        "why so slow",
+        "এত সময় লাগছে কেন",
+        "ইট-কাঠের আগে মানুষ",
+        "eto somoy keno"
+      ],
+      "next": [
+        "phases",
+        "volunteer",
+        "start-small"
+      ],
+      "source": "Field notes"
+    },
+    {
+      "id": "faq/phases",
+      "lang": "en",
+      "title": "What are the phases on your roadmap?",
+      "url": "/roadmap",
+      "text": "There are four. Year 0–1, finding our people (we are here). Years 1–3, small projects with villages, schools and youth groups. Years 3–5, learning camps and pilot classes. Years 5–10, a campus, if and when it's needed, run with the community.",
+      "ask": [
+        "সামনের পথে কোন কোন ধাপ আছে?",
+        "আপনাদের পথচলায় কোন কোন ধাপ আছে?",
+        "the plan",
+        "roadmap",
+        "next steps",
+        "four phases",
+        "চার ধাপ",
+        "পরিকল্পনা কী",
+        "porikolpona ki",
+        "kon kon dhap"
+      ],
+      "next": [
+        "now",
+        "start-small",
+        "decided"
+      ],
+      "source": "The road ahead"
+    },
+    {
+      "id": "faq/photos",
+      "lang": "en",
+      "title": "Will you publish photos of children?",
+      "url": "/philosophy#what-we-will-not-do",
+      "text": "Not without written permission from their families.",
+      "ask": [
+        "শিশুদের ছবি কি প্রকাশ করবেন?",
+        "children's pictures",
+        "photo permission",
+        "why are there no photos",
+        "শিশুদের ছবি",
+        "bachhader chobi"
+      ],
+      "next": [
+        "will-not",
+        "privacy",
+        "who-for"
+      ],
+      "source": "What we will not do"
+    },
+    {
+      "id": "faq/place-criteria",
+      "lang": "en",
+      "title": "What kind of place are you looking for?",
+      "url": "/find-a-place#criteria",
+      "text": "Land, an old building, or a place we could share with an existing school, in rural West Bengal. It should be in or near a village where families would want this, safe from river erosion and flooding, with water and a road that's usable in the monsoon. Lease or long-term use is fine.",
+      "ask": [
+        "কেমন জায়গা খুঁজছেন?",
+        "land requirements",
+        "how much land do you need",
+        "old building",
+        "lease",
+        "জমি কতটা লাগবে",
+        "কেমন জমি দরকার",
+        "লিজ চলবে কি",
+        "kemon jayga chai",
+        "jomi"
+      ],
+      "next": [
+        "place-suggest",
+        "place-next",
+        "where"
+      ],
+      "source": "Help us find a place"
+    },
+    {
+      "id": "faq/place-next",
+      "lang": "en",
+      "title": "What happens after I suggest a place?",
+      "url": "/find-a-place#next",
+      "text": "We'll write or call to understand more, and if it fits, two or three of us will visit. We can't promise anything yet; we're still a group of volunteers.",
+      "ask": [
+        "জায়গার খবর দিলে তারপর কী হবে?",
+        "জায়গার খবর দেওয়ার পরে কী হবে?",
+        "will you visit",
+        "after the place form",
+        "What happens after I tell you about a place",
+        "আপনারা কি দেখতে আসবেন",
+        "tarpor ki hobe"
+      ],
+      "next": [
+        "place-criteria",
+        "contact",
+        "where"
+      ],
+      "source": "What happens next"
+    },
+    {
+      "id": "faq/place-suggest",
+      "lang": "en",
+      "title": "I know a place. How do I tell you?",
+      "url": "/find-a-place#form",
+      "text": "Use the form on the Find a place page. It asks for the district, block and village, what the place is, who owns it, your relation to it, and how to reach you.",
+      "ask": [
+        "আমার একটা জায়গা জানা আছে। কীভাবে জানাব?",
+        "suggest a place",
+        "suggest land",
+        "what does the place form ask",
+        "I have land",
+        "my family has land",
+        "কীভাবে জায়গার খবর দেব",
+        "আমার জমি আছে",
+        "jaygar khobor debo",
+        "amar jomi ache"
+      ],
+      "next": [
+        "place-next",
+        "place-criteria",
+        "privacy"
+      ],
+      "source": "What the form asks"
+    },
+    {
+      "id": "faq/privacy",
+      "lang": "en",
+      "title": "What happens to what I type or send?",
+      "url": "/privacy",
+      "text": "This site sets no cookies and uses no tracking. Form answers are saved to our group's Google Sheet, and only our group can see them. When you talk to Jonaki, your message is sent to Groq, the company that runs the AI model, to produce a reply. We don't store your messages.",
+      "ask": [
+        "আমার লেখা কথা বা তথ্যের কী হয়?",
+        "আমার লেখা বা পাঠানো তথ্যের কী হয়?",
+        "Do you store my messages",
+        "is my data safe",
+        "cookies",
+        "tracking",
+        "privacy policy",
+        "জোনাকি কি আমার কথা মনে রাখে",
+        "আমার তথ্য কে দেখবে",
+        "amar kotha ki rekhe den"
+      ],
+      "next": [
+        "jonaki",
+        "contact",
+        "volunteer"
+      ],
+      "source": "Privacy"
     },
     {
       "id": "faq/prothom-alo",
       "lang": "en",
       "title": "Is this connected to the newspaper Prothom Alo?",
       "url": "/philosophy",
-      "text": "Question: Is this connected to the newspaper Prothom Alo?\nAnswer: No. We're an unrelated volunteer group; our name means \"first light\"."
+      "text": "No. We're an unrelated volunteer group; our name means \"first light\".",
+      "ask": [
+        "প্রথম আলো পত্রিকার সঙ্গে কি কোনো সম্পর্ক আছে?",
+        "Are you the newspaper",
+        "Prothom Alo Bangladesh",
+        "news paper",
+        "এটা কি খবরের কাগজ",
+        "khoborer kagoj",
+        "potrika"
+      ],
+      "next": [
+        "what",
+        "name",
+        "who"
+      ],
+      "source": "What we believe"
     },
     {
       "id": "faq/religious",
       "lang": "en",
       "title": "Is it religious?",
-      "url": "/philosophy",
-      "text": "Question: Is it religious?\nAnswer: No. The school will be secular and science-minded."
+      "url": "/philosophy#what-we-will-not-do",
+      "text": "No. The school will be secular and science-minded.",
+      "ask": [
+        "স্কুলটা কি কোনো ধর্মের সঙ্গে যুক্ত?",
+        "স্কুলটা কি কোনো ধর্মের?",
+        "Is the school secular",
+        "Hindu Muslim Christian",
+        "which religion",
+        "এটা কি ধর্মীয় প্রতিষ্ঠান",
+        "ধর্ম শেখানো হবে কি",
+        "dhormiyo school naki"
+      ],
+      "next": [
+        "will-not",
+        "learn-what",
+        "language"
+      ],
+      "source": "What we will not do"
+    },
+    {
+      "id": "faq/residential",
+      "lang": "en",
+      "title": "Will children live at the school?",
+      "url": "/the-school#living-and-learning-together",
+      "text": "Yes, that is the plan: a residential school, because a child needs steady time, food, and a calm place to grow. Children can run much of the place themselves, taking turns at cooking, keeping accounts, and looking after the garden and the buildings.",
+      "ask": [
+        "শিশুরা কি স্কুলেই থাকবে?",
+        "Is it a boarding school",
+        "hostel",
+        "why residential",
+        "আবাসিক স্কুল কেন",
+        "হোস্টেল আছে কি",
+        "bachhara ki okhanei thakbe"
+      ],
+      "next": [
+        "daily-life",
+        "hands",
+        "who-for"
+      ],
+      "source": "Living and learning together"
+    },
+    {
+      "id": "faq/roles",
+      "lang": "en",
+      "title": "What kind of help do you need?",
+      "url": "/join#roles",
+      "text": "Five kinds: legal and registration help (most needed right now), teachers and education people, field contacts in rural Bengal, makers of learning material such as illustrators, writers and film-makers, and college students for short projects.",
+      "ask": [
+        "কী ধরনের সাহায্য দরকার?",
+        "volunteer roles",
+        "what skills do you need",
+        "who are you looking for",
+        "what is most needed",
+        "কেমন মানুষ দরকার",
+        "কী কাজ করতে হবে",
+        "ki rokom sahajjo dorkar"
+      ],
+      "next": [
+        "volunteer",
+        "legal-help",
+        "students"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/roots",
+      "lang": "en",
+      "title": "Will children be taken away from their villages?",
+      "url": "/philosophy#what-we-will-not-do",
+      "text": "We won't take children away from their roots. Children should be free to stay in their village or go to the city.",
+      "ask": [
+        "শিশুদের কি গ্রাম থেকে সরিয়ে নেওয়া হবে?",
+        "leave the village",
+        "family contact",
+        "roots",
+        "গ্রাম ছাড়তে হবে কি",
+        "শিকড়",
+        "gram charte hobe"
+      ],
+      "next": [
+        "residential",
+        "learn-what",
+        "will-not"
+      ],
+      "source": "What we will not do"
+    },
+    {
+      "id": "faq/start-small",
+      "lang": "en",
+      "title": "How will you start?",
+      "url": "/the-school#what-we-dont-know-yet",
+      "text": "Small. Perhaps with evening classes run by local young people before any building exists. The first pilot is still being decided.",
+      "ask": [
+        "কীভাবে শুরু করবেন?",
+        "first pilot",
+        "evening classes",
+        "evening learning circles",
+        "before the building",
+        "সন্ধ্যার ক্লাস",
+        "ছোট করে শুরু",
+        "kibhabe shuru korben"
+      ],
+      "next": [
+        "people-first",
+        "phases",
+        "volunteer"
+      ],
+      "source": "What we don't know yet"
+    },
+    {
+      "id": "faq/students",
+      "lang": "en",
+      "title": "Can college students take part?",
+      "url": "/join#roles",
+      "text": "Yes. There are short projects that can count towards social-service credits or a winter internship. Start with the form on the Join us page.",
+      "ask": [
+        "কলেজ পড়ুয়ারা কি যুক্ত হতে পারে?",
+        "internship",
+        "winter internship",
+        "social service credits",
+        "student projects",
+        "ইন্টার্নশিপ আছে কি",
+        "আমি কলেজে পড়ি",
+        "internship ache ki"
+      ],
+      "next": [
+        "join-form",
+        "time",
+        "roles"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/teacher",
+      "lang": "en",
+      "title": "I'm a teacher. How can I help?",
+      "url": "/join#roles",
+      "text": "Tell us what works in real classrooms. You can do that through the form on the Join us page. There is no school yet, so there are no teaching jobs; everyone here is a volunteer.",
+      "ask": [
+        "আমি একজন শিক্ষক। কীভাবে সাহায্য করতে পারি?",
+        "I am a teacher",
+        "teaching jobs",
+        "do you hire teachers",
+        "teacher vacancy",
+        "আমি শিক্ষক কীভাবে যুক্ত হব",
+        "শিক্ষকের চাকরি আছে কি",
+        "ami teacher"
+      ],
+      "next": [
+        "time",
+        "join-form",
+        "hands"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/time",
+      "lang": "en",
+      "title": "How much time would it take?",
+      "url": "/join",
+      "text": "A few focused hours a month is enough. You don't need to give up your job or move anywhere; most of us have full-time work and we meet online.",
+      "ask": [
+        "কতটা সময় দিতে হবে?",
+        "how many hours",
+        "can I help while working",
+        "do I have to quit my job",
+        "remote volunteering",
+        "can I help from another city",
+        "কত ঘণ্টা দিতে হবে",
+        "চাকরি ছাড়তে হবে কি",
+        "দূর থেকে সাহায্য",
+        "koto somoy dite hobe"
+      ],
+      "next": [
+        "roles",
+        "join-form",
+        "volunteer"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/together",
+      "lang": "en",
+      "title": "How do you work together?",
+      "url": "/philosophy#how-we-work-together",
+      "text": "We hold to ten simple norms. Among them: we value questions as much as answers, disagreement is welcome but disrespect is not, small sincere steps matter more than grand plans, and it's safe to try, fail, and try again. This belongs to everyone who contributes.",
+      "ask": [
+        "আপনারা কীভাবে একসঙ্গে কাজ করেন?",
+        "group norms",
+        "how do you make decisions",
+        "working principles",
+        "how is the team organised",
+        "দলের নিয়ম কী",
+        "kibhabe kaj koren"
+      ],
+      "next": [
+        "meet",
+        "values",
+        "volunteer"
+      ],
+      "source": "How we work together"
+    },
+    {
+      "id": "faq/unknown",
+      "lang": "en",
+      "title": "What don't you know yet?",
+      "url": "/the-school#what-we-dont-know-yet",
+      "text": "Where the school will be, at what age children will join, how it will be funded, whether it will be a trust or a society, and how we will start small. If you have a view on any of these, please write to us.",
+      "ask": [
+        "আপনারা এখনও কী জানেন না?",
+        "open questions",
+        "what is uncertain",
+        "what do you not know yet about the school",
+        "যা এখনও অজানা",
+        "ki janen na"
+      ],
+      "next": [
+        "decided",
+        "start-small",
+        "contact"
+      ],
+      "source": "What we don't know yet"
+    },
+    {
+      "id": "faq/values",
+      "lang": "en",
+      "title": "What do you believe in?",
+      "url": "/philosophy#what-we-believe",
+      "text": "Nobody should feel invisible. Sometimes all a child needs is a chance, a community, and a place to begin. We dream of a future where learning is connected to life and where people are encouraged to discover who they are rather than merely fit into paths decided for them.",
+      "ask": [
+        "আপনারা কী বিশ্বাস করেন?",
+        "What are your values",
+        "your principles",
+        "your philosophy",
+        "আপনাদের মূল্যবোধ কী",
+        "apnader bhabna ki"
+      ],
+      "next": [
+        "together",
+        "will-not",
+        "why"
+      ],
+      "source": "What we believe"
     },
     {
       "id": "faq/volunteer",
       "lang": "en",
-      "title": "How do I volunteer?",
+      "title": "How can I help?",
       "url": "/join",
-      "text": "Question: How do I volunteer?\nAnswer: Fill in the form on the Join us page; someone from the group will write back within 72 hours."
+      "text": "Fill in the form on the Join us page; someone from the group will write back within 72 hours. You don't need to give up your job or move anywhere. What helps most is a few focused hours on something specific. Legal and registration help is most needed right now.",
+      "ask": [
+        "কীভাবে যুক্ত হতে পারি?",
+        "How do I volunteer",
+        "how do I join",
+        "I want to join",
+        "I want to volunteer",
+        "membership form",
+        "কীভাবে সাহায্য করতে পারি",
+        "আমি যুক্ত হতে চাই",
+        "kibhabe jukto hobo",
+        "ami help korte chai"
+      ],
+      "next": [
+        "roles",
+        "time",
+        "join-form"
+      ],
+      "source": "Join us"
+    },
+    {
+      "id": "faq/what",
+      "lang": "en",
+      "title": "What is Pratham Aalo?",
+      "url": "/",
+      "text": "We are a small group of friends and family working towards a school in rural Bengal where children learn with their hands, in their own language, and grow up confident in who they are. There is no school yet. We are in the first of four phases: finding our people.",
+      "ask": [
+        "প্রথম আলো কী?",
+        "What is this website about",
+        "Tell me about Pratham Aalo",
+        "What do you do",
+        "about you",
+        "এটা কী",
+        "তোমরা কী করো",
+        "আপনারা কী করেন",
+        "pratham aalo ki",
+        "apnara ki koren"
+      ],
+      "next": [
+        "why",
+        "who-for",
+        "volunteer"
+      ],
+      "source": "Pratham Aalo · প্রথম আলো"
     },
     {
       "id": "faq/when",
       "lang": "en",
       "title": "When will it open?",
       "url": "/roadmap",
-      "text": "Question: When will it open?\nAnswer: We're aiming for about five years from 2026, starting with small pilots before that."
+      "text": "We're aiming for about five years from 2026, starting with small pilots before that.",
+      "ask": [
+        "স্কুল কবে খুলবে?",
+        "opening date",
+        "how long will it take",
+        "timeline",
+        "কবে শুরু হবে",
+        "কত বছর লাগবে",
+        "school kobe khulbe",
+        "kobe shuru hobe"
+      ],
+      "next": [
+        "phases",
+        "start-small",
+        "now"
+      ],
+      "source": "The road ahead"
     },
     {
       "id": "faq/where",
       "lang": "en",
       "title": "Where is the school?",
-      "url": "/the-school",
-      "text": "Question: Where is the school?\nAnswer: There isn't one yet. We're looking for a place in rural West Bengal."
+      "url": "/find-a-place",
+      "text": "There isn't one yet. We're looking for a place in rural West Bengal, and the place is not chosen.",
+      "ask": [
+        "স্কুলটা কোথায়?",
+        "location of the school",
+        "Which district",
+        "school address",
+        "where will the school be",
+        "স্কুলের ঠিকানা কী",
+        "কোন জেলায় হবে",
+        "school ta kothay"
+      ],
+      "next": [
+        "place-criteria",
+        "place-suggest",
+        "when"
+      ],
+      "source": "Help us find a place"
+    },
+    {
+      "id": "faq/who",
+      "lang": "en",
+      "title": "Who are you?",
+      "url": "/people",
+      "text": "We are a group of volunteers, started by family and friends between Chennai and West Bengal. We live in Chennai, Kolkata, Murshidabad and elsewhere. Most of us have full-time work, and we meet online every week.",
+      "ask": [
+        "আপনারা কারা?",
+        "Who is behind this",
+        "Who runs Pratham Aalo",
+        "Who started it",
+        "team members",
+        "founders",
+        "Where do you live",
+        "আপনারা কোথায় থাকেন",
+        "কে শুরু করেছে",
+        "apnara kara",
+        "apnara kothay thaken"
+      ],
+      "next": [
+        "why",
+        "meet",
+        "volunteer"
+      ],
+      "source": "Who we are"
+    },
+    {
+      "id": "faq/who-for",
+      "lang": "en",
+      "title": "Who is the school for?",
+      "url": "/the-school#who-is-it-for",
+      "text": "Children from the most marginalised communities of rural West Bengal: families for whom school has been far away, unaffordable, or in a language that isn't theirs. We will start where the need is greatest. Who the first children will be is still being decided.",
+      "ask": [
+        "স্কুলটা কাদের জন্য?",
+        "Which children",
+        "who can study there",
+        "marginalised children",
+        "tribal children",
+        "poor children",
+        "কোন শিশুরা পড়বে",
+        "কাদের জন্য এই স্কুল",
+        "kader jonno school"
+      ],
+      "next": [
+        "residential",
+        "age",
+        "language"
+      ],
+      "source": "Who is it for?"
+    },
+    {
+      "id": "faq/why",
+      "lang": "en",
+      "title": "Why are you doing this?",
+      "url": "/philosophy#our-story",
+      "text": "Growing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. They lacked opportunities, guidance, encouragement, or simply a place where they felt seen and supported. Then we came across people and schools that chose to build such places for others. That idea stayed with us.",
+      "ask": [
+        "আপনারা এটা কেন করছেন?",
+        "What is your story",
+        "How did it begin",
+        "What is the motivation",
+        "your vision",
+        "your dream",
+        "আপনাদের গল্প কী",
+        "আপনাদের স্বপ্ন কী",
+        "keno korchen",
+        "apnader swapno ki"
+      ],
+      "next": [
+        "invisible",
+        "values",
+        "who-for"
+      ],
+      "source": "Our story"
+    },
+    {
+      "id": "faq/will-not",
+      "lang": "en",
+      "title": "What will you not do?",
+      "url": "/philosophy#what-we-will-not-do",
+      "text": "Three things. We won't teach any religion as the truth. We won't take children away from their roots: they should be free to stay in their village or go to the city. We won't publish photos of children without written permission from their families.",
+      "ask": [
+        "আপনারা কী করবেন না?",
+        "your limits",
+        "your promises",
+        "child safety policy",
+        "what are your red lines",
+        "ki korben na"
+      ],
+      "next": [
+        "religious",
+        "photos",
+        "values"
+      ],
+      "source": "What we will not do"
     },
     {
       "id": "find-a-place/form",
@@ -646,20 +2986,18 @@
       "lang": "bn",
       "title": "মূল তথ্য",
       "url": "/bn/",
-      "text": "নাম: প্রথম আলো (Pratham Aalo); অর্থ \"প্রথম আলো\"; ইংরেজি প্রতিশব্দ \"Dawn\".\nঅবস্থা: স্বেচ্ছাসেবীদের একটি দল, নথিভুক্ত সংস্থা নয়। এখনও কোনো স্কুল, ক্যাম্পাস, কর্মী বা ছাত্রছাত্রী নেই।\nটাকা: নথিভুক্ত না হওয়া পর্যন্ত কোনো দান নেওয়া হয় না।\nজায়গা: এখনও ঠিক হয়নি; পশ্চিমবঙ্গের গ্রামে খোঁজা হচ্ছে।\nসময়সীমা: ২০২৬ থেকে মোটামুটি পাঁচ বছরের লক্ষ্য; এখন ৪টি ধাপের মধ্যে ১ম ধাপে আছি।\nযোগাযোগ: prathamaalo2026@gmail.com। কোনো ফোন নম্বর প্রকাশ করা নেই।\nপ্রথম আলো পত্রিকার সঙ্গে এর কোনো সম্পর্ক নেই।"
+      "text": "নাম: প্রথম আলো (Pratham Aalo); অর্থ \"প্রথম আলো\"; ইংরেজি প্রতিশব্দ \"Dawn\"।\nঅবস্থা: স্বেচ্ছাসেবীদের একটি দল, নথিভুক্ত সংস্থা নয়। এখনও কোনো স্কুল, ক্যাম্পাস, কর্মী বা ছাত্রছাত্রী নেই।\nটাকা: নথিভুক্ত না হওয়া পর্যন্ত কোনো দান নেওয়া হয় না।\nজায়গা: এখনও ঠিক হয়নি; পশ্চিমবঙ্গের গ্রামে খোঁজা হচ্ছে।\nসময়সীমা: ২০২৬ থেকে মোটামুটি পাঁচ বছরের লক্ষ্য; এখন ৪টি ধাপের মধ্যে ১ম ধাপে আছি।\nযোগাযোগ: prathamaalo2026@gmail.com। কোনো ফোন নম্বর প্রকাশ করা নেই।\nপ্রথম আলো পত্রিকার সঙ্গে এর কোনো সম্পর্ক নেই।"
     }
   },
   "stats": {
     "tokens": {
-      "en": 3331,
-      "bn": 5454
+      "en": 5863,
+      "bn": 10083
     },
     "chunkCount": {
-      "en": 45,
-      "bn": 45
+      "en": 89,
+      "bn": 89
     },
-    "mode": "all",
-    "tokenLimitForAll": 6000,
     "faqIncluded": true
   }
 }

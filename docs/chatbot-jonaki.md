@@ -20,7 +20,7 @@ Personality:
 
 | Can | Can't |
 |---|---|
-| Explain anything on this website (philosophy, the school idea, SECMOL and other models as described here, roadmap, how to join, how to suggest a place) | Answer anything not on this website (it says so and points to email) |
+| Explain anything on this website (philosophy, the school idea, the schools we learn from as described here, roadmap, how to join, how to suggest a place) | Answer anything not on this website (it says so and points to email) |
 | Point to the right page and the right form | Take personal details, sign people up, or promise replies |
 | Answer in English or Bengali | Give legal, medical, financial, or admissions advice |
 | Say what's undecided | Make up dates, places, numbers, names, partnerships, or registration status |
@@ -38,8 +38,9 @@ Browser widget ──POST /api/jonaki──▶ Vercel function (Astro API route)
                                      3. crisis screen  ──▶ fixed safety reply (no LLM)
                                      4. injection screen (regex + Prompt Guard 2)
                                      5. topic/safety policy check (gpt-oss-safeguard-20b, optional)
-                                     6. retrieve from knowledge base (built at deploy time)
-                                     7. answer (gpt-oss-120b, JSON schema)
+                                     6. known question, word for word? ──▶ its approved answer (no LLM)
+                                        otherwise retrieve from knowledge base (built at deploy time)
+                                     7. answer (gpt-oss-120b, else gpt-oss-20b; JSON schema)
                                      8. validate output (citations, links, canary, language, length)
                                      ◀── JSON { status, reply, citations[] }
 ```
@@ -54,7 +55,8 @@ answer arrives in about a second.
 
 | Step | Model id | Status on Groq (Dec 2026) | If it disappears |
 |---|---|---|---|
-| Answer | `openai/gpt-oss-120b` | Production | Switch to `openai/gpt-oss-20b`, re-run evals |
+| Answer | `openai/gpt-oss-120b` | Production | `openai/gpt-oss-20b` answers instead |
+| Answer, when the first is over its limit or down | `openai/gpt-oss-20b` | Production | The question bank answers close matches; otherwise a calm error |
 | Injection screen | `meta-llama/llama-prompt-guard-2-86m` | Preview | Skip this step; regex + output checks still apply |
 | Policy check | `openai/gpt-oss-safeguard-20b` | Preview | Skip this step; crisis keywords + output checks still apply |
 
@@ -67,8 +69,8 @@ Check `https://api.groq.com/openai/v1/models` in CI weekly and open an issue if 
 ## 4. Knowledge base (built at deploy time)
 
 `scripts/build-kb.mjs` runs before `astro build`:
-1. Reads every page in both languages from the content collections, plus the FAQ table from `docs/content.md`
-   (copied into `src/content/faq/`).
+1. Reads every page in both languages from the content collections, plus the question bank in
+   `src/content/faq/faq.yaml` (it began as the FAQ table in `docs/content.md`; every answer restates the site).
 2. **Skips any block containing `TODO(team)`.** Unconfirmed content must never reach the bot.
 3. Splits by heading into chunks of ~120–300 words. Each chunk gets an id like `the-school/who-is-it-for`, a `lang`,
    a `title`, and a `url` (`/the-school#who-is-it-for` or `/bn/the-school#who-is-it-for`). EN and BN chunks share
@@ -83,10 +85,19 @@ Check `https://api.groq.com/openai/v1/models` in CI weekly and open an issue if 
    - Contact: prathamaalo2026@gmail.com. No phone number is published.
    - Not connected to the newspaper Prothom Alo, to SECMOL, or to Sonam Wangchuk.
 
-Retrieval: the whole KB is small. Use **MiniSearch** (BM25) over the chunks in the question's language, take the top
-6, add their paired chunks in the other language, plus core facts. If the KB stays under ~6,000 tokens per language,
-it's fine to send all of that language's chunks instead of retrieving — simpler and more reliable. Decide by
-measuring at build time and log the choice.
+**Question bank.** Each entry has the question and answer in both languages, other ways of asking it (`ask`: English,
+Bengali, Bengali typed in English letters) and follow-ups (`next`). `ask` lines help search only; they are never sent
+to the model or shown.
+
+Retrieval (`src/lib/jonaki/kb.ts`): **MiniSearch** (BM25) over the chunks in the question's language, best first, up to
+7 chunks or 1,100 estimated tokens (`LIMITS`), plus core facts. A short follow-up ("why?") is searched together with
+the visitor's previous question. This replaced sending the whole language: at ~5,000 tokens a question, the free
+tier's 8,000 tokens a minute ran out on the second one.
+
+The question bank also answers without the model, always **after** the rate limit, crisis, injection and policy steps:
+- **Word for word.** A question that matches an entry exactly (case and punctuation aside) gets its approved answer.
+- **No model reachable.** If both answer models fail, the closest entry is shown with its question above it, but only
+  when at least half of the visitor's topic words match that entry. Otherwise: the calm error, with two related links.
 
 ## 5. Request pipeline in detail
 
@@ -183,7 +194,7 @@ them. If you'd like to reach us, email prathamaalo2026@gmail.com." then answer t
 6. Ban-list: if the reply states a specific place, date, fee, number of students, or registration status that isn't
    in the provided chunks — checked with a regex for digits/month names/currency + a lookup against chunk text —
    fall back. (This is the cheap hallucination net; evals are the real one.)
-7. Render as plain text in the widget (escape HTML), with citations as "From: *The school we dream of*" links.
+7. Render as plain text in the widget (escape HTML), with citations as "Read more *The school we dream of*" links.
 
 Fallback reply (EN): "I'm not sure about that — it isn't on this website yet. You can write to the team at
 prathamaalo2026@gmail.com." (BN: "এ বিষয়ে আমি নিশ্চিত নই — এই ওয়েবসাইটে এখনও এ নিয়ে কিছু লেখা নেই। দলের সঙ্গে যোগাযোগ করতে
@@ -249,8 +260,8 @@ plain assistant messages.
   fill. Not a floating purple bubble.
 - Panel (`role="dialog"`, labelled, focus trapped, `Esc` closes, focus returns to launcher):
   - Header: "Jonaki · জোনাকি" + one line: "I answer questions from this website. I'm an AI and I can be wrong."
-  - Three suggested questions in the page language (e.g. "What is Pratham Aalo?", "How is this like SECMOL?",
-    "How can I help?").
+  - Five or six first questions in the page language, chosen by the page being read (`STARTERS` in `Jonaki.astro`).
+    After an answer, up to two follow-ups from the question bank. After an error, a "Try again" button.
   - Messages in an `aria-live="polite"` region. Waiting state: the lamp flame flickers (static if reduced motion),
     text "Jonaki is thinking…".
   - Input with a 600-character counter. Note under it: "Please don't share personal details."

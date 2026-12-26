@@ -1,42 +1,436 @@
-# Copied from docs/content.md — FAQ table, which feeds Jonaki's knowledge base only.
+# Jonaki's question bank. It feeds the chatbot only; these answers are not printed on a page.
+#
+# Rules: every answer restates something already on the site (`page` says where). Nothing new is claimed here.
+# A visitor whose question matches `q_*` or an `ask` line exactly gets the answer below word for word.
+# `ask` holds other ways people put the question: English, Bengali and Bengali typed in English letters.
+# `next` lists the questions offered after this one.
 items:
-  - id: donate
-    q: "Can I donate?"
-    a_en: "Not yet. We don't accept money until we're a registered organisation. You can help with time instead — see Join us."
-    a_bn: "এখনই নয়। নথিভুক্ত না হওয়া পর্যন্ত আমরা টাকা নিই না। সময় দিয়ে সাহায্য করতে পারেন — \"যুক্ত হোন\" দেখুন।"
-    page: join
-  - id: where
-    q: "Where is the school?"
-    a_en: "There isn't one yet. We're looking for a place in rural West Bengal."
-    a_bn: "এখনও স্কুল তৈরি হয়নি। পশ্চিমবঙ্গের গ্রামে জায়গা খুঁজছি।"
-    page: the-school
-  - id: when
-    q: "When will it open?"
-    a_en: "We're aiming for about five years from 2026, starting with small pilots before that."
-    a_bn: "২০২৬ থেকে মোটামুটি পাঁচ বছরের মধ্যে, তার আগে ছোট ছোট পরীক্ষামূলক কাজ।"
-    page: roadmap
-  - id: enrol
-    q: "Can I enrol my child?"
-    a_en: "Not yet — there's no school to enrol in. Please write to us so we can stay in touch."
-    a_bn: "এখনও নয় — ভর্তি হওয়ার মতো স্কুল এখনও নেই। যোগাযোগ রাখতে আমাদের লিখুন।"
-    page: contact
-  - id: ngo
-    q: "Are you an NGO?"
-    a_en: "Not yet. We're a group of volunteers planning to register as a trust or society."
-    a_bn: "এখনও নয়। আমরা স্বেচ্ছাসেবীদের দল; ট্রাস্ট বা সোসাইটি হিসেবে নথিভুক্ত হওয়ার পরিকল্পনা আছে।"
-    page: philosophy
+  # ---------- who we are ----------
+  - id: what
+    q_en: "What is Pratham Aalo?"
+    q_bn: "প্রথম আলো কী?"
+    ask: ["What is this website about", "Tell me about Pratham Aalo", "What do you do", "about you", "এটা কী", "তোমরা কী করো", "আপনারা কী করেন", "pratham aalo ki", "apnara ki koren"]
+    a_en: "We are a small group of friends and family working towards a school in rural Bengal where children learn with their hands, in their own language, and grow up confident in who they are. There is no school yet. We are in the first of four phases: finding our people."
+    a_bn: "আমরা কয়েকজন বন্ধু আর আত্মীয় মিলে গ্রামবাংলায় একটা স্কুল গড়তে চাই। সেখানে ছেলেমেয়েরা পড়বে নিজের ভাষায়, শিখবে হাতে-কলমে, আর বড় হবে মাথা উঁচু করে। স্কুল এখনও তৈরি হয়নি। চার ধাপের প্রথমটায় আছি: নিজেদের মানুষ খুঁজছি।"
+    page: home
+    next: [why, who-for, volunteer]
+  - id: who
+    q_en: "Who are you?"
+    q_bn: "আপনারা কারা?"
+    ask: ["Who is behind this", "Who runs Pratham Aalo", "Who started it", "team members", "founders", "Where do you live", "আপনারা কোথায় থাকেন", "কে শুরু করেছে", "apnara kara", "apnara kothay thaken"]
+    a_en: "We are a group of volunteers, started by family and friends between Chennai and West Bengal. We live in Chennai, Kolkata, Murshidabad and elsewhere. Most of us have full-time work, and we meet online every week."
+    a_bn: "আমরা কয়েকজন স্বেচ্ছাসেবী। শুরুটা চেন্নাই আর পশ্চিমবঙ্গের কয়েকজন বন্ধু ও আত্মীয়ের হাতে। থাকি চেন্নাই, কলকাতা, মুর্শিদাবাদ আর আরও নানা জায়গায়। বেশির ভাগই পুরো সময়ের চাকরি করি, আর প্রতি সপ্তাহে অনলাইনে একসঙ্গে বসি।"
+    page: people
+    next: [why, meet, volunteer]
+  - id: why
+    q_en: "Why are you doing this?"
+    q_bn: "আপনারা এটা কেন করছেন?"
+    ask: ["What is your story", "How did it begin", "What is the motivation", "your vision", "your dream", "আপনাদের গল্প কী", "আপনাদের স্বপ্ন কী", "keno korchen", "apnader swapno ki"]
+    a_en: "Growing up, many of us saw bright, curious and hardworking people slowly lose confidence in themselves. They lacked opportunities, guidance, encouragement, or simply a place where they felt seen and supported. Then we came across people and schools that chose to build such places for others. That idea stayed with us."
+    a_bn: "বড় হতে হতে আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ একটু একটু করে নিজের ওপর ভরসা হারিয়ে ফেলেন। তাঁদের ছিল না সুযোগ, পথ দেখানোর মানুষ, একটু উৎসাহ, কিংবা এমন একটা জায়গা যেখানে কেউ পাশে দাঁড়ায়। তারপর আমরা এমন কিছু মানুষ আর স্কুলের কথা জানলাম, যাঁরা অন্যদের জন্য ঠিক এই রকম জায়গাই গড়ে তুলেছেন। সেই থেকে ভাবনাটা আমাদের সঙ্গে রয়ে গেছে।"
+    page: philosophy#our-story
+    next: [invisible, values, who-for]
+  - id: name
+    q_en: "What does the name mean?"
+    q_bn: "আপনাদের নামের মানে কী?"
+    ask: ["Why is it called Pratham Aalo", "meaning of Pratham Aalo", "Dawn meaning", "প্রথম আলোর ইংরেজি মানে কী", "নামের অর্থ", "namer mane ki"]
+    a_en: "Pratham Aalo (প্রথম আলো) means \"first light\". In English we call it Dawn."
+    a_bn: "ভোরের প্রথম আলো। ইংরেজিতে আমরা বলি 'Dawn'।"
+    page: home
+    next: [prothom-alo, what, why]
   - id: prothom-alo
-    q: "Is this connected to the newspaper Prothom Alo?"
+    q_en: "Is this connected to the newspaper Prothom Alo?"
+    q_bn: "প্রথম আলো পত্রিকার সঙ্গে কি কোনো সম্পর্ক আছে?"
+    ask: ["Are you the newspaper", "Prothom Alo Bangladesh", "news paper", "এটা কি খবরের কাগজ", "khoborer kagoj", "potrika"]
     a_en: "No. We're an unrelated volunteer group; our name means \"first light\"."
-    a_bn: "না। আমরা একেবারে আলাদা একটা স্বেচ্ছাসেবী দল; আমাদের নামের মানে \"প্রথম আলো\"।"
+    a_bn: "না। প্রথম আলো পত্রিকার সঙ্গে আমাদের কোনো সম্পর্ক নেই। আমরা আলাদা একটা স্বেচ্ছাসেবী দল। আমাদের নামের মানে ভোরের প্রথম আলো।"
     page: philosophy
+    next: [what, name, who]
+  - id: ngo
+    q_en: "Are you an NGO?"
+    q_bn: "আপনারা কি এনজিও?"
+    ask: ["Are you registered", "Is it a trust or society", "legal status", "registration number", "80G certificate", "আপনারা কি নথিভুক্ত", "ট্রাস্ট না সোসাইটি", "apnara ki ngo", "registered kina"]
+    a_en: "Not yet. We're a group of volunteers planning to register as a trust or society. Which of the two is still being decided."
+    a_bn: "এখনও নয়। আমরা স্বেচ্ছাসেবীদের একটা দল। ট্রাস্ট বা সোসাইটি হিসেবে নথিভুক্ত হওয়ার পরিকল্পনা আছে। দুটোর মধ্যে কোনটা, তা এখনও ঠিক হয়নি।"
+    page: roadmap#decisions
+    next: [legal-help, decided, donate]
+  - id: values
+    q_en: "What do you believe in?"
+    q_bn: "আপনারা কী বিশ্বাস করেন?"
+    ask: ["What are your values", "your principles", "your philosophy", "আপনাদের মূল্যবোধ কী", "apnader bhabna ki"]
+    a_en: "Nobody should feel invisible. Sometimes all a child needs is a chance, a community, and a place to begin. We dream of a future where learning is connected to life and where people are encouraged to discover who they are rather than merely fit into paths decided for them."
+    a_bn: "কেউ যেন আড়ালে পড়ে না থাকে। কখনও কখনও একটা শিশুর দরকার হয় শুধু একটু সুযোগ, পাশে কয়েকজন মানুষ, আর শুরু করার মতো একটা জায়গা। আমরা এমন দিনের স্বপ্ন দেখি, যখন লেখাপড়া আর জীবন আলাদা থাকবে না, আর কাউকে অন্যের বেঁধে দেওয়া পথে হাঁটতে হবে না।"
+    page: philosophy#what-we-believe
+    next: [together, will-not, why]
+  - id: invisible
+    q_en: "What do you mean by \"nobody should feel invisible\"?"
+    q_bn: "'কেউ যেন আড়ালে পড়ে না থাকে' মানে কী?"
+    ask: ["\"কেউ যেন অদৃশ্য না থাকে\" মানে কী?", "feel invisible meaning", "nobody invisible", "অদৃশ্য মানে কী"]
+    a_en: "Many of us saw bright, curious and hardworking people slowly lose confidence, because they had no place where they felt seen and supported. We hope to create places that bring together learning, work, culture, nature and community, and that welcome different kinds of talent."
+    a_bn: "আমরা অনেকেই দেখেছি, কত বুদ্ধিমান, কৌতূহলী, পরিশ্রমী মানুষ একটু একটু করে নিজের ওপর ভরসা হারিয়ে ফেলেন, কারণ তাঁদের কথা ভাবার, পাশে দাঁড়ানোর কেউ ছিল না। আমরা এমন জায়গা গড়তে চাই, যেখানে শেখা, কাজ, সংস্কৃতি, প্রকৃতি আর মানুষ মিলেমিশে থাকবে, আর নানা রকম গুণের কদর হবে।"
+    page: philosophy#our-story
+    next: [values, who-for, why]
+  - id: together
+    q_en: "How do you work together?"
+    q_bn: "আপনারা কীভাবে একসঙ্গে কাজ করেন?"
+    ask: ["group norms", "how do you make decisions", "working principles", "how is the team organised", "দলের নিয়ম কী", "kibhabe kaj koren"]
+    a_en: "We hold to ten simple norms. Among them: we value questions as much as answers, disagreement is welcome but disrespect is not, small sincere steps matter more than grand plans, and it's safe to try, fail, and try again. This belongs to everyone who contributes."
+    a_bn: "আমাদের দশটা সহজ নিয়ম আছে। যেমন: উত্তরের যত দাম, প্রশ্নেরও ততটাই। মতের অমিল হতেই পারে, অসম্মান নয়। মস্ত পরিকল্পনার চেয়ে মন দিয়ে নেওয়া ছোট পা ভালো। ভুল হলে আবার চেষ্টা করুন, ভয় নেই। আর যে হাত লাগায়, এ কাজ তারও।"
+    page: philosophy#how-we-work-together
+    next: [meet, values, volunteer]
+  - id: meet
+    q_en: "How often do you meet?"
+    q_bn: "আপনারা কত দিন পর পর বসেন?"
+    ask: ["আপনারা কত ঘন ঘন বসেন?", "Do you have meetings", "weekly meeting", "when do you meet", "আপনারা কবে বসেন", "প্রতি সপ্তাহে মিটিং", "meeting kobe hoy"]
+    a_en: "Every week, online, while everyone keeps their regular work."
+    a_bn: "প্রতি সপ্তাহে একবার, অনলাইনে। সবাই যে যার কাজ সামলেই বসি।"
+    page: people
+    next: [volunteer, together, who]
+  - id: will-not
+    q_en: "What will you not do?"
+    q_bn: "আপনারা কী করবেন না?"
+    ask: ["your limits", "your promises", "child safety policy", "what are your red lines", "ki korben na"]
+    a_en: "Three things. We won't teach any religion as the truth. We won't take children away from their roots: they should be free to stay in their village or go to the city. We won't publish photos of children without written permission from their families."
+    a_bn: "তিনটে জিনিস। কোনো ধর্মকেই একমাত্র সত্য বলে শেখাব না। শিশুদের শিকড় থেকে উপড়ে আনব না; বড় হয়ে গ্রামে থাকবে না শহরে যাবে, সেটা যেন তারা নিজেরাই ঠিক করতে পারে। আর পরিবারের লিখিত অনুমতি ছাড়া শিশুদের ছবি ছাপব না।"
+    page: philosophy#what-we-will-not-do
+    next: [religious, photos, values]
   - id: religious
-    q: "Is it religious?"
+    q_en: "Is it religious?"
+    q_bn: "স্কুলটা কি কোনো ধর্মের সঙ্গে যুক্ত?"
+    ask: ["স্কুলটা কি কোনো ধর্মের?", "Is the school secular", "Hindu Muslim Christian", "which religion", "এটা কি ধর্মীয় প্রতিষ্ঠান", "ধর্ম শেখানো হবে কি", "dhormiyo school naki"]
     a_en: "No. The school will be secular and science-minded."
-    a_bn: "না। স্কুল হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।"
-    page: philosophy
+    a_bn: "না। স্কুলটা হবে ধর্মনিরপেক্ষ আর বিজ্ঞানমনস্ক।"
+    page: philosophy#what-we-will-not-do
+    next: [will-not, learn-what, language]
+  - id: photos
+    q_en: "Will you publish photos of children?"
+    q_bn: "শিশুদের ছবি কি প্রকাশ করবেন?"
+    ask: ["children's pictures", "photo permission", "why are there no photos", "শিশুদের ছবি", "bachhader chobi"]
+    a_en: "Not without written permission from their families."
+    a_bn: "পরিবারের লিখিত অনুমতি ছাড়া নয়।"
+    page: philosophy#what-we-will-not-do
+    next: [will-not, privacy, who-for]
+
+  # ---------- the school ----------
+  - id: who-for
+    q_en: "Who is the school for?"
+    q_bn: "স্কুলটা কাদের জন্য?"
+    ask: ["Which children", "who can study there", "marginalised children", "tribal children", "poor children", "কোন শিশুরা পড়বে", "কাদের জন্য এই স্কুল", "kader jonno school"]
+    a_en: "Children from the most marginalised communities of rural West Bengal: families for whom school has been far away, unaffordable, or in a language that isn't theirs. We will start where the need is greatest. Who the first children will be is still being decided."
+    a_bn: "পশ্চিমবঙ্গের গ্রামের সবচেয়ে পিছিয়ে রাখা পরিবারের ছেলেমেয়েদের জন্য। যাদের কাছে স্কুল ছিল অনেক দূরের, সাধ্যের বাইরের, কিংবা অন্যের ভাষার। যেখানে দরকার সবচেয়ে বেশি, শুরু করব সেখান থেকেই। প্রথম পড়ুয়া কারা হবে, তা এখনও ঠিক হয়নি।"
+    page: the-school#who-is-it-for
+    next: [residential, age, language]
+  - id: exists
+    q_en: "Does the school exist yet?"
+    q_bn: "স্কুলটা কি তৈরি হয়ে গেছে?"
+    ask: ["Is the school open", "Is it running now", "how many students do you have", "স্কুল কি চালু", "কতজন ছাত্রছাত্রী আছে", "school ki khola"]
+    a_en: "No. There is no school, campus, staff or students yet. The site describes what we are working towards, so you can tell us where we're wrong."
+    a_bn: "না। এখনও স্কুল নেই, ক্যাম্পাস নেই, কর্মী বা ছাত্রছাত্রীও নেই। আমরা কী গড়তে চাইছি, এই ওয়েবসাইটে সেটাই লেখা আছে। কোথাও ভুল ভাবছি মনে হলে আমাদের ধরিয়ে দিন।"
+    page: the-school
+    next: [when, phases, unknown]
+  - id: where
+    q_en: "Where is the school?"
+    q_bn: "স্কুলটা কোথায়?"
+    ask: ["location of the school", "Which district", "school address", "where will the school be", "স্কুলের ঠিকানা কী", "কোন জেলায় হবে", "school ta kothay"]
+    a_en: "There isn't one yet. We're looking for a place in rural West Bengal, and the place is not chosen."
+    a_bn: "স্কুল এখনও তৈরি হয়নি। পশ্চিমবঙ্গের গ্রামে জায়গা খুঁজছি, কোথায় হবে তা এখনও ঠিক হয়নি।"
+    page: find-a-place
+    next: [place-criteria, place-suggest, when]
+  - id: when
+    q_en: "When will it open?"
+    q_bn: "স্কুল কবে খুলবে?"
+    ask: ["opening date", "how long will it take", "timeline", "কবে শুরু হবে", "কত বছর লাগবে", "school kobe khulbe", "kobe shuru hobe"]
+    a_en: "We're aiming for about five years from 2026, starting with small pilots before that."
+    a_bn: "২০২৬ থেকে মোটামুটি পাঁচ বছরের মধ্যে, এটাই আমাদের লক্ষ্য। তার আগে ছোট ছোট পরীক্ষামূলক কাজ হবে।"
+    page: roadmap
+    next: [phases, start-small, now]
+  - id: residential
+    q_en: "Will children live at the school?"
+    q_bn: "শিশুরা কি স্কুলেই থাকবে?"
+    ask: ["Is it a boarding school", "hostel", "why residential", "আবাসিক স্কুল কেন", "হোস্টেল আছে কি", "bachhara ki okhanei thakbe"]
+    a_en: "Yes, that is the plan: a residential school, because a child needs steady time, food, and a calm place to grow. Children can run much of the place themselves, taking turns at cooking, keeping accounts, and looking after the garden and the buildings."
+    a_bn: "হ্যাঁ, ভাবনাটা তা-ই। বেড়ে ওঠার জন্য একটা শিশুর দরকার একটানা সময়, পেট ভরা খাবার আর একটা শান্ত জায়গা। তাই স্কুলটা হবে আবাসিক। রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখভাল পড়ুয়ারাই পালা করে করবে।"
+    page: the-school#living-and-learning-together
+    next: [daily-life, hands, who-for]
+  - id: daily-life
+    q_en: "What would daily life at the school be like?"
+    q_bn: "স্কুলে রোজকার জীবন কেমন হবে?"
+    ask: ["a day at the school", "will children cook and clean", "student-run", "routine", "timetable", "স্কুলের রুটিন কেমন", "একটা দিন কেমন কাটবে", "sara din ki korbe"]
+    a_en: "Children would run much of the place themselves: cooking, keeping accounts, looking after the garden and the buildings, taking turns. Local crafts, songs and stories belong in the timetable, with science, magic tricks explained by science, films and theatre. None of this exists yet."
+    a_bn: "রান্না, হিসেব রাখা, বাগান আর ঘরবাড়ির দেখভাল পড়ুয়ারাই পালা করে করবে। এলাকার হাতের কাজ, গান আর গল্প রোজকার রুটিনেই থাকবে। সঙ্গে থাকবে বিজ্ঞান, ম্যাজিক আর তার পেছনের বিজ্ঞান, সিনেমা, নাটক। তবে এর কিছুই এখনও তৈরি হয়নি।"
+    page: the-school#living-and-learning-together
+    next: [hands, learn-what, residential]
+  - id: hands
+    q_en: "What do you mean by \"hands first\"?"
+    q_bn: "'আগে হাতের কাজ' মানে কী?"
+    ask: ["\"আগে হাত\" মানে কী?", "hands first then skills then earning", "learning by doing", "how will children learn", "teaching method", "pedagogy", "হাতে-কলমে শেখা কী", "শিশুরা কীভাবে শিখবে", "kibhabe shikhbe", "hate kolome shekha"]
+    a_en: "Younger children learn by making (cooking, building, clay, simple science) before heavy reading and writing. Then come skills, with equal dignity: children move between more academic and more hands-on work by interest and pace. Older students practise real crafts and trades and can earn from them."
+    a_bn: "ছোটরা শুরু করবে নিজের হাতে কিছু বানিয়ে: রান্না, এটা-ওটা গড়া, মাটির কাজ, সহজ বিজ্ঞান। বেশি করে পড়া-লেখা আসবে তার পরে। তারপর দক্ষতা, সমান সম্মানে; কে কোনটায় বেশি মন দেবে, তা ঠিক হবে তার আগ্রহ আর নিজের গতি দেখে। বড়রা সত্যিকারের কারিগরি আর নানা পেশার কাজ শিখবে, তা থেকে রোজগারও করতে পারবে।"
+    page: the-school#hands-first
+    next: [earning, certificate, daily-life]
+  - id: earning
+    q_en: "Will students earn while they learn?"
+    q_bn: "ছাত্রছাত্রীরা কি শিখতে শিখতে আয় করবে?"
+    ask: ["vocational training", "trades and crafts", "jobs after school", "is it child labour", "শিখতে শিখতে রোজগার", "হাতের কাজ শেখানো হবে কি", "rojgar", "kaj shekhano hobe"]
+    a_en: "Older students would practise real crafts and trades and can earn from them. Younger children learn by making first. A practical path is not a lesser path."
+    a_bn: "বড়রা পারবে। তারা সত্যিকারের কারিগরি আর নানা পেশার কাজ শিখবে, তা থেকে রোজগারও করতে পারবে। ছোটরা শুরু করবে নিজের হাতে কিছু বানিয়ে। হাতের কাজ লেখাপড়ার চেয়ে ছোট নয়।"
+    page: the-school#hands-first
+    next: [hands, certificate, daily-life]
+  - id: learn-what
+    q_en: "What will children learn?"
+    q_bn: "শিশুরা কী কী শিখবে?"
+    ask: ["subjects", "curriculum", "syllabus", "arts music theatre", "science and magic", "কী পড়ানো হবে", "সিলেবাস কী", "গান নাটক শেখানো হবে কি", "ki ki shekhano hobe"]
+    a_en: "Making things by hand, reading and writing, and simple science to begin with. Local crafts, songs and stories belong in the timetable as knowledge. Science, magic tricks explained by science, films and theatre too. Older students practise real crafts and trades."
+    a_bn: "শুরুতে হাতের কাজ, পড়া-লেখা আর সহজ বিজ্ঞান। এলাকার হাতের কাজ, গান আর গল্প রুটিনেই থাকবে, শেখার জিনিস হিসেবে। সঙ্গে থাকবে ম্যাজিক আর তার পেছনের বিজ্ঞান, সিনেমা, নাটক। বড়রা শিখবে সত্যিকারের কারিগরি আর নানা পেশার কাজ।"
+    page: the-school#rooted-in-local-life
+    next: [hands, language, certificate]
+  - id: language
+    q_en: "Which language will you teach in?"
+    q_bn: "স্কুলে কোন ভাষায় পড়ানো হবে?"
+    ask: ["Is it Bengali medium", "English medium", "will English be taught", "mother tongue", "Santali", "বাংলা মাধ্যম না ইংরেজি", "ইংরেজি শেখানো হবে কি", "সাঁওতালি", "kon bhashay porano hobe"]
+    a_en: "In Bengali and the child's home language, with English taught well as a second language. How we support tribal home languages such as Santali alongside Bengali is still an open question."
+    a_bn: "পড়ানো হবে বাংলায় আর শিশুর ঘরের ভাষায়। ইংরেজিও শেখানো হবে যত্ন করে, দ্বিতীয় ভাষা হিসেবে। বাংলার পাশাপাশি সাঁওতালির মতো ঘরের ভাষাকে কীভাবে জায়গা দেব, তা এখনও ঠিক হয়নি।"
+    page: the-school#own-language
+    next: [learn-what, who-for, unknown]
+  - id: certificate
+    q_en: "Will students get a recognised certificate?"
+    q_bn: "ছাত্রছাত্রীরা কি স্বীকৃত সার্টিফিকেট পাবে?"
+    ask: ["NIOS", "which board", "CBSE ICSE Madhyamik", "exams", "class 10 and 12", "কোন বোর্ড", "মাধ্যমিক দিতে পারবে কি", "পরীক্ষা হবে কি", "kon board", "certificate pabe"]
+    a_en: "We plan to use NIOS (the National Institute of Open Schooling), so students earn a nationally recognised certificate. NIOS lets students appear for recognised Class 10 and 12 exams while learning at their own pace. It is the likely route."
+    a_bn: "আমাদের ভাবনা, পড়ুয়ারা পরীক্ষা দেবে NIOS (ন্যাশনাল ইনস্টিটিউট অফ ওপেন স্কুলিং) থেকে। তাতে তারা সারা দেশে স্বীকৃত সার্টিফিকেট পাবে। NIOS-এ নিজের গতিতে শিখে দশম ও দ্বাদশ শ্রেণির স্বীকৃত পরীক্ষা দেওয়া যায়। সম্ভবত এই পথেই যাব।"
+    page: the-school#certificate
+    next: [hands, learn-what, unknown]
+  - id: age
+    q_en: "At what age can children join?"
+    q_bn: "কত বছর বয়সে শিশুরা আসবে?"
+    ask: ["age limit", "age of entry", "which classes", "ভর্তির বয়স কত", "কোন ক্লাস থেকে", "koto bochor boyos"]
+    a_en: "We don't know yet. The age of entry is one of the things still being decided."
+    a_bn: "এখনও জানি না। ভর্তির বয়স ঠিক করা বাকি আছে।"
+    page: the-school#what-we-dont-know-yet
+    next: [enrol, unknown, who-for]
+  - id: enrol
+    q_en: "Can I enrol my child?"
+    q_bn: "আমার সন্তানকে কি ভর্তি করাতে পারি?"
+    ask: ["admission", "how to apply for admission", "admission date", "admission form", "ভর্তি কবে শুরু", "ভর্তি কীভাবে হবে", "bhorti kobe", "amar meye ke bhorti"]
+    a_en: "Not yet — there's no school to enrol in. Please write to us so we can stay in touch."
+    a_bn: "এখনও নয়। ভর্তি হওয়ার মতো স্কুলই এখনও তৈরি হয়নি। আমাদের লিখুন, যোগাযোগ থাকবে।"
+    page: contact
+    next: [when, age, contact]
+  - id: fees
+    q_en: "Will there be fees?"
+    q_bn: "পড়ার খরচ কত হবে?"
+    ask: ["annual fees", "how much does it cost", "is it free", "school fees", "ভর্তির খরচ কত", "বেতন কত", "বিনামূল্যে কি", "koto taka lagbe", "fees koto"]
+    a_en: "Nothing about fees has been decided or published. What we can say is that we don't want a high-fee model, and that the school is meant for families for whom school has been unaffordable. How it will be funded is still an open question."
+    a_bn: "পড়ার খরচ নিয়ে এখনও কিছু ঠিক হয়নি। এটুকু বলতে পারি, বেশি মাইনের স্কুল আমরা চাই না। স্কুলটা তো সেই পরিবারগুলোর জন্যই, যাদের কাছে স্কুল ছিল সাধ্যের বাইরে। স্কুল চালানোর টাকা কোথা থেকে আসবে, তা এখনও জানি না।"
+    page: the-school#what-we-dont-know-yet
+    next: [who-for, unknown, enrol]
+  - id: roots
+    q_en: "Will children be taken away from their villages?"
+    q_bn: "শিশুদের কি গ্রাম থেকে সরিয়ে নেওয়া হবে?"
+    ask: ["leave the village", "family contact", "roots", "গ্রাম ছাড়তে হবে কি", "শিকড়", "gram charte hobe"]
+    a_en: "We won't take children away from their roots. Children should be free to stay in their village or go to the city."
+    a_bn: "না, শিশুদের শিকড় থেকে উপড়ে আনব না। বড় হয়ে গ্রামে থাকবে না শহরে যাবে, সেটা যেন তারা নিজেরাই ঠিক করতে পারে।"
+    page: philosophy#what-we-will-not-do
+    next: [residential, learn-what, will-not]
+
+  # ---------- the road ----------
+  - id: now
+    q_en: "Where are you right now?"
+    q_bn: "আপনারা এখন কোন ধাপে আছেন?"
+    ask: ["How far along are you", "current status", "progress so far", "what is happening now", "কাজ কতদূর এগোল", "এখন কী চলছে", "ekhon ki cholche", "kotodur"]
+    a_en: "Phase 1 of 4: finding our people. That means building a core group, meeting regularly, reading and visiting, and writing down what we learn."
+    a_bn: "চার ধাপের প্রথমটায়: নিজেদের মানুষ খোঁজা। মানে মূল দলটা গড়া, নিয়মিত বসা, বই পড়া, নানা জায়গা ঘুরে দেখা, আর যা শিখছি লিখে রাখা।"
+    page: roadmap
+    next: [phases, decided, volunteer]
+  - id: phases
+    q_en: "What are the phases on your roadmap?"
+    q_bn: "সামনের পথে কোন কোন ধাপ আছে?"
+    ask: ["আপনাদের পথচলায় কোন কোন ধাপ আছে?", "the plan", "roadmap", "next steps", "four phases", "চার ধাপ", "পরিকল্পনা কী", "porikolpona ki", "kon kon dhap"]
+    a_en: "There are four. Year 0–1, finding our people (we are here). Years 1–3, small projects with villages, schools and youth groups. Years 3–5, learning camps and pilot classes. Years 5–10, a campus, if and when it's needed, run with the community."
+    a_bn: "চারটে। ০–১ বছর: নিজেদের মানুষ খোঁজা (আমরা এখন এখানে)। ১–৩ বছর: গ্রাম, স্কুল আর তরুণদের দলের সঙ্গে ছোট ছোট কাজ। ৩–৫ বছর: শেখার শিবির আর পরীক্ষামূলক ক্লাস। ৫–১০ বছর: দরকার হলে, সময় হলে, একটা ক্যাম্পাস, যা চলবে এলাকার মানুষের সঙ্গে মিলে।"
+    page: roadmap
+    next: [now, start-small, decided]
+  - id: decided
+    q_en: "What is decided and what is still open?"
+    q_bn: "কী কী ঠিক হয়েছে, আর কী বাকি?"
+    ask: ["কী কী স্থির হয়েছে আর কী এখনও বাকি?", "decisions", "what have you decided", "কী ঠিক হয়েছে", "ki ki thik hoyeche"]
+    a_en: "Decided: our name, meeting every week, West Bengal as the region, and NIOS as the likely certificate route. Still deciding: the place, the first pilot, trust or society, who the first children will be, and the age of entry."
+    a_bn: "ঠিক হয়েছে: আমাদের নাম, প্রতি সপ্তাহে বসা, কাজের এলাকা পশ্চিমবঙ্গ, আর সার্টিফিকেট সম্ভবত NIOS থেকে। এখনও ঠিক হয়নি: কোন জায়গায়, প্রথম পরীক্ষামূলক কাজ কী হবে, ট্রাস্ট না সোসাইটি, প্রথম পড়ুয়া কারা হবে, আর ভর্তির বয়স।"
+    page: roadmap#decisions
+    next: [unknown, phases, legal-help]
+  - id: unknown
+    q_en: "What don't you know yet?"
+    q_bn: "আপনারা এখনও কী জানেন না?"
+    ask: ["open questions", "what is uncertain", "what do you not know yet about the school", "যা এখনও অজানা", "ki janen na"]
+    a_en: "Where the school will be, at what age children will join, how it will be funded, whether it will be a trust or a society, and how we will start small. If you have a view on any of these, please write to us."
+    a_bn: "স্কুলটা কোথায় হবে, কত বছর বয়সে ছেলেমেয়েরা আসবে, টাকা আসবে কোথা থেকে, ট্রাস্ট হবে না সোসাইটি, আর ছোট করে শুরুটা কীভাবে হবে। এর কোনোটা নিয়ে আপনার মত থাকলে আমাদের লিখুন।"
+    page: the-school#what-we-dont-know-yet
+    next: [decided, start-small, contact]
+  - id: start-small
+    q_en: "How will you start?"
+    q_bn: "কীভাবে শুরু করবেন?"
+    ask: ["first pilot", "evening classes", "evening learning circles", "before the building", "সন্ধ্যার ক্লাস", "ছোট করে শুরু", "kibhabe shuru korben"]
+    a_en: "Small. Perhaps with evening classes run by local young people before any building exists. The first pilot is still being decided."
+    a_bn: "ছোট করে। হয়তো বাড়ি তৈরির আগেই এলাকার তরুণ-তরুণীরা সন্ধেবেলা ক্লাস নেবেন। প্রথম পরীক্ষামূলক কাজটা কী হবে, তা এখনও ঠিক হয়নি।"
+    page: the-school#what-we-dont-know-yet
+    next: [people-first, phases, volunteer]
+  - id: people-first
+    q_en: "Why start with people and not a building?"
+    q_bn: "বাড়ি নয়, আগে মানুষ খুঁজছেন কেন?"
+    ask: ["বাড়ির আগে মানুষ খুঁজছেন কেন?", "why not build now", "why does it take so long", "why so slow", "এত সময় লাগছে কেন", "ইট-কাঠের আগে মানুষ", "eto somoy keno"]
+    a_en: "A school does not begin when walls go up. Before we ask any family to trust us with their children's schooling, we need teachers, field contacts, illustrators, and legal help. We are not trying to build something quickly. We are trying to build something that lasts."
+    a_bn: "দেয়াল উঠলেই স্কুল হয় না। কোনো পরিবারকে বলার আগে যে ছেলেমেয়ের লেখাপড়ার ভার আমাদের দিন, আমাদের চাই শিক্ষক, গ্রামে চেনাজানা মানুষ, আঁকিয়ে আর আইনি সাহায্য। আমরা তাড়াহুড়ো করে কিছু বানাতে চাই না। এমন কিছু গড়তে চাই, যা টিকে থাকবে।"
+    page: notes#people-before-buildings
+    next: [phases, volunteer, start-small]
+
+  # ---------- schools we learn from ----------
+  - id: inspirations
+    q_en: "Which schools inspire you?"
+    q_bn: "কোন কোন স্কুল দেখে শিখছেন?"
+    ask: ["কোন স্কুলগুলো আপনাদের অনুপ্রেরণা?", "Who are you learning from", "similar schools", "models", "role models", "alternative schools", "কাদের থেকে শিখছেন", "অনুপ্রেরণা", "kon school theke shikhchen"]
+    a_en: "Several, each for something different: Barefoot College in Tilonia, Vigyan Ashram in Pabal, KISS in Bhubaneswar, Krishnamurti Foundation schools, Pathshala in Vadodara, Pathashaala (KFI) in Vallipuram, and SECMOL in Ladakh. We have no formal connection with any of them."
+    a_bn: "বেশ কয়েকটা, এক-একটার কাছ থেকে এক-এক রকম শেখা: তিলোনিয়ার বেয়ারফুট কলেজ, পাবালের বিজ্ঞান আশ্রম, ভুবনেশ্বরের KISS, কৃষ্ণমূর্তি ফাউন্ডেশনের স্কুল, ভদোদরার পাঠশালা, বল্লিপুরমের পাঠশালা (KFI) আর লাদাখের SECMOL। এদের কারও সঙ্গে আমাদের আনুষ্ঠানিক কোনো সম্পর্ক নেই।"
+    page: learning-from
+    next: [different, affiliated, hands]
+  - id: affiliated
+    q_en: "Are you connected to any of those schools?"
+    q_bn: "ওই স্কুলগুলোর সঙ্গে কি আপনাদের সম্পর্ক আছে?"
+    ask: ["Are you part of SECMOL", "partners", "partnership", "affiliated with", "Sonam Wangchuk", "আপনারা কি SECMOL এর", "কোনো অংশীদার আছে কি", "secmol er songe somporko"]
+    a_en: "No. These schools inspire our thinking; we have no formal connection with any of them."
+    a_bn: "না। এই স্কুলগুলোর কাছ থেকে আমরা ভাবনার রসদ পাই। এদের কারও সঙ্গে আমাদের আনুষ্ঠানিক কোনো সম্পর্ক নেই।"
+    page: notes#other-schools-to-bengal
+    next: [inspirations, different, who]
+  - id: different
+    q_en: "What will be different in Bengal?"
+    q_bn: "বাংলায় কী কী আলাদা হবে?"
+    ask: ["বাংলায় কী আলাদা হবে?", "how are you different from other schools", "how is this like other models", "why not copy another school", "অন্য স্কুলের থেকে কী আলাদা", "onno school theke alada"]
+    a_en: "Bengal's heat, monsoon, floods and river erosion set a very different test. Our children will be younger, we will work in Bengali and home languages, and we have ruled out high-fee models."
+    a_bn: "বাংলার গরম, বর্ষা, বন্যা আর নদীভাঙনের পরীক্ষাটা একেবারে অন্য রকম। আমাদের পড়ুয়ারা হবে বয়সে আরও ছোট, পড়ানো হবে বাংলায় আর ঘরের ভাষায়, আর বেশি মাইনের স্কুল আমরা করব না।"
+    page: notes#other-schools-to-bengal
+    next: [inspirations, language, place-criteria]
+
+  # ---------- helping ----------
   - id: volunteer
-    q: "How do I volunteer?"
-    a_en: "Fill in the form on the Join us page; someone from the group will write back within 72 hours."
-    a_bn: "\"যুক্ত হোন\" পাতার ফর্মটি পূরণ করুন; ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
+    q_en: "How can I help?"
+    q_bn: "কীভাবে যুক্ত হতে পারি?"
+    ask: ["How do I volunteer", "how do I join", "I want to join", "I want to volunteer", "membership form", "কীভাবে সাহায্য করতে পারি", "আমি যুক্ত হতে চাই", "kibhabe jukto hobo", "ami help korte chai"]
+    a_en: "Fill in the form on the Join us page; someone from the group will write back within 72 hours. You don't need to give up your job or move anywhere. What helps most is a few focused hours on something specific. Legal and registration help is most needed right now."
+    a_bn: "'যুক্ত হোন' পাতার ফর্মটা ভরে দিন। ৭২ ঘণ্টার মধ্যে দলের কেউ উত্তর দেবেন। চাকরি ছাড়তে হবে না, অন্য কোথাও গিয়ে থাকতেও হবে না। একটা নির্দিষ্ট কাজে মন দিয়ে কয়েক ঘণ্টা দিলেই অনেক। আইন আর রেজিস্ট্রেশনের কাজে সাহায্য এখন সবচেয়ে জরুরি।"
     page: join
+    next: [roles, time, join-form]
+  - id: roles
+    q_en: "What kind of help do you need?"
+    q_bn: "কী ধরনের সাহায্য দরকার?"
+    ask: ["volunteer roles", "what skills do you need", "who are you looking for", "what is most needed", "কেমন মানুষ দরকার", "কী কাজ করতে হবে", "ki rokom sahajjo dorkar"]
+    a_en: "Five kinds: legal and registration help (most needed right now), teachers and education people, field contacts in rural Bengal, makers of learning material such as illustrators, writers and film-makers, and college students for short projects."
+    a_bn: "পাঁচ রকমের মানুষ খুঁজছি: আইন আর রেজিস্ট্রেশনের কাজ বোঝেন (এখন সবচেয়ে জরুরি); পড়ান বা শিক্ষা নিয়ে কাজ করেন; গ্রামবাংলায় চেনাজানা আছে; আঁকা, লেখা বা ছবি তৈরি করে শেখার উপকরণ বানাতে পারেন; আর কলেজের ছাত্রছাত্রী, ছোট ছোট প্রকল্পের জন্য।"
+    page: join#roles
+    next: [volunteer, legal-help, students]
+  - id: time
+    q_en: "How much time would it take?"
+    q_bn: "কতটা সময় দিতে হবে?"
+    ask: ["how many hours", "can I help while working", "do I have to quit my job", "remote volunteering", "can I help from another city", "কত ঘণ্টা দিতে হবে", "চাকরি ছাড়তে হবে কি", "দূর থেকে সাহায্য", "koto somoy dite hobe"]
+    a_en: "A few focused hours a month is enough. You don't need to give up your job or move anywhere; most of us have full-time work and we meet online."
+    a_bn: "মাসে মন দিয়ে কয়েক ঘণ্টাই যথেষ্ট। চাকরি ছাড়তে হবে না, অন্য কোথাও গিয়ে থাকতেও হবে না। আমরাও বেশির ভাগ পুরো সময়ের চাকরি করি, বসি অনলাইনে।"
+    page: join
+    next: [roles, join-form, volunteer]
+  - id: join-form
+    q_en: "What does the Join us form ask?"
+    q_bn: "\"যুক্ত হোন\" ফর্মে কী জানতে চাওয়া হয়?"
+    ask: ["how long does the form take", "form fields", "when will I hear back", "reply time", "ফর্মে কী লিখতে হবে", "কবে উত্তর পাব", "form e ki likhte hobe"]
+    a_en: "Your name, contact, city, the languages you read and speak, roughly how many hours a week you can give, and what you'd like to do. It takes about five minutes. Someone from the group will write back within 72 hours."
+    a_bn: "আপনার নাম, যোগাযোগের উপায়, শহর, কোন কোন ভাষা পড়তে ও বলতে পারেন, সপ্তাহে মোটামুটি কত ঘণ্টা দিতে পারবেন, আর কী করতে চান। মিনিট পাঁচেক লাগবে। ৭২ ঘণ্টার মধ্যে দলের কেউ আপনাকে উত্তর দেবেন।"
+    page: join#form
+    next: [privacy, roles, time]
+  - id: teacher
+    q_en: "I'm a teacher. How can I help?"
+    q_bn: "আমি একজন শিক্ষক। কীভাবে সাহায্য করতে পারি?"
+    ask: ["I am a teacher", "teaching jobs", "do you hire teachers", "teacher vacancy", "আমি শিক্ষক কীভাবে যুক্ত হব", "শিক্ষকের চাকরি আছে কি", "ami teacher"]
+    a_en: "Tell us what works in real classrooms. You can do that through the form on the Join us page. There is no school yet, so there are no teaching jobs; everyone here is a volunteer."
+    a_bn: "ক্লাসে পড়াতে গিয়ে সত্যিই কী কাজে দেয়, আমাদের বলুন। 'যুক্ত হোন' পাতার ফর্মে লিখে জানাতে পারেন। স্কুল এখনও তৈরি হয়নি, তাই পড়ানোর চাকরিও নেই। আমরা সবাই স্বেচ্ছাসেবী।"
+    page: join#roles
+    next: [time, join-form, hands]
+  - id: legal-help
+    q_en: "What legal help do you need?"
+    q_bn: "কী আইনি সাহায্য দরকার?"
+    ask: ["I am a lawyer", "chartered accountant", "trust registration help", "আমি উকিল", "আইনি সাহায্য", "ami ukil", "advocate"]
+    a_en: "We need someone who understands trusts and societies in West Bengal. This is the help we need most right now. Please tell us through the Join us form."
+    a_bn: "পশ্চিমবঙ্গে ট্রাস্ট আর সোসাইটির নিয়মকানুন বোঝেন, এমন কাউকে দরকার। এখন এটাই সবচেয়ে জরুরি। 'যুক্ত হোন' পাতার ফর্মে আমাদের জানান।"
+    page: join#roles
+    next: [volunteer, ngo, join-form]
+  - id: students
+    q_en: "Can college students take part?"
+    q_bn: "কলেজ পড়ুয়ারা কি যুক্ত হতে পারে?"
+    ask: ["internship", "winter internship", "social service credits", "student projects", "ইন্টার্নশিপ আছে কি", "আমি কলেজে পড়ি", "internship ache ki"]
+    a_en: "Yes. There are short projects that can count towards social-service credits or a winter internship. Start with the form on the Join us page."
+    a_bn: "হ্যাঁ। ছোট ছোট প্রকল্প আছে, যা সোশ্যাল সার্ভিস ক্রেডিট বা শীতের ইন্টার্নশিপ হিসেবে ধরা হতে পারে। 'যুক্ত হোন' পাতার ফর্মটা দিয়ে শুরু করুন।"
+    page: join#roles
+    next: [join-form, time, roles]
+  - id: makers
+    q_en: "I write, draw or make films. Is that useful?"
+    q_bn: "আমি লিখি, আঁকি বা ছবি বানাই। কাজে লাগবে কি?"
+    ask: ["illustrator", "artist", "designer", "writer", "film maker", "magician", "learning material", "আমি আঁকতে পারি", "শেখার উপকরণ", "ami aanki", "ami likhi"]
+    a_en: "Yes. We are looking for people to make learning material: illustrators, writers, film-makers, and people who can explain science with a trick. The form on the Join us page is the way in."
+    a_bn: "নিশ্চয়ই। শেখার উপকরণ বানাতে এমন মানুষই খুঁজছি: যাঁরা আঁকেন, লেখেন, ছবি তৈরি করেন, বা ম্যাজিক দেখিয়ে বিজ্ঞান বোঝাতে পারেন। 'যুক্ত হোন' পাতার ফর্মে জানান।"
+    page: join#roles
+    next: [join-form, learn-what, time]
+  - id: donate
+    q_en: "Can I donate?"
+    q_bn: "আমি কি টাকা দিয়ে সাহায্য করতে পারি?"
+    ask: ["Do you take donations", "how to send money", "bank account", "UPI", "fund you", "CSR funding", "আমি কিছু টাকা দিতে চাই", "দান করতে চাই", "taka dite chai", "donation"]
+    a_en: "Not yet. We don't accept money until we're a registered organisation. You can help with time instead — see Join us."
+    a_bn: "এখনই নয়। নথিভুক্ত না হওয়া পর্যন্ত আমরা টাকা নিই না। তবে সময় দিয়ে সাহায্য করতে পারেন। 'যুক্ত হোন' পাতাটা দেখুন।"
+    page: join
+    next: [volunteer, roles, ngo]
+
+  # ---------- a place ----------
+  - id: place-criteria
+    q_en: "What kind of place are you looking for?"
+    q_bn: "কেমন জায়গা খুঁজছেন?"
+    ask: ["land requirements", "how much land do you need", "old building", "lease", "জমি কতটা লাগবে", "কেমন জমি দরকার", "লিজ চলবে কি", "kemon jayga chai", "jomi"]
+    a_en: "Land, an old building, or a place we could share with an existing school, in rural West Bengal. It should be in or near a village where families would want this, safe from river erosion and flooding, with water and a road that's usable in the monsoon. Lease or long-term use is fine."
+    a_bn: "পশ্চিমবঙ্গের গ্রামে জমি, পুরনো বাড়ি, কিংবা কোনো চালু স্কুলের সঙ্গে ভাগ করে নেওয়া জায়গা। এমন গ্রামে বা তার কাছাকাছি, যেখানে পরিবারগুলো নিজেরাই স্কুলটা চাইবে। নদীভাঙন আর বন্যার ভয় নেই, জল আছে, বর্ষাতেও রাস্তা দিয়ে চলা যায়। লিজ বা অনেক দিনের জন্য ব্যবহার করতে পেলেই চলবে।"
+    page: find-a-place#criteria
+    next: [place-suggest, place-next, where]
+  - id: place-suggest
+    q_en: "I know a place. How do I tell you?"
+    q_bn: "আমার একটা জায়গা জানা আছে। কীভাবে জানাব?"
+    ask: ["suggest a place", "suggest land", "what does the place form ask", "I have land", "my family has land", "কীভাবে জায়গার খবর দেব", "আমার জমি আছে", "jaygar khobor debo", "amar jomi ache"]
+    a_en: "Use the form on the Find a place page. It asks for the district, block and village, what the place is, who owns it, your relation to it, and how to reach you."
+    a_bn: "'জায়গার খোঁজে' পাতার ফর্মে লিখে জানান। সেখানে জানতে চাইব জেলা, ব্লক আর গ্রামের নাম, জায়গাটা কী, মালিক কে, তার সঙ্গে আপনার সম্পর্ক কী, আর আপনার সঙ্গে যোগাযোগ করব কীভাবে।"
+    page: find-a-place#form
+    next: [place-next, place-criteria, privacy]
+  - id: place-next
+    q_en: "What happens after I suggest a place?"
+    q_bn: "জায়গার খবর দিলে তারপর কী হবে?"
+    ask: ["জায়গার খবর দেওয়ার পরে কী হবে?", "will you visit", "after the place form", "What happens after I tell you about a place", "আপনারা কি দেখতে আসবেন", "tarpor ki hobe"]
+    a_en: "We'll write or call to understand more, and if it fits, two or three of us will visit. We can't promise anything yet; we're still a group of volunteers."
+    a_bn: "আমরা লিখে বা ফোন করে আরও জেনে নেব। জায়গাটা মানানসই মনে হলে দু-তিনজন গিয়ে দেখে আসব। এখনই কথা দিতে পারছি না, আমরা এখনও স্বেচ্ছাসেবীদের একটা দল।"
+    page: find-a-place#next
+    next: [place-criteria, contact, where]
+
+  # ---------- contact and this site ----------
+  - id: contact
+    q_en: "How do I contact you?"
+    q_bn: "আপনাদের সঙ্গে কীভাবে যোগাযোগ করব?"
+    ask: ["email address", "phone number", "write to you", "talk to someone", "WhatsApp", "ফোন নম্বর দিন", "ইমেল কী", "jogajog kibhabe korbo", "phone number din"]
+    a_en: "Email is the best way to reach us: prathamaalo2026@gmail.com. We're volunteers, so a reply may take a few days. No phone number is published."
+    a_bn: "সবচেয়ে সহজ উপায় ইমেল: prathamaalo2026@gmail.com। নিজেদের কাজের ফাঁকে উত্তর দিই, তাই কয়েক দিন লাগতে পারে। আমাদের কোনো ফোন নম্বর দেওয়া নেই।"
+    page: contact
+    next: [volunteer, place-suggest, who]
+  - id: privacy
+    q_en: "What happens to what I type or send?"
+    q_bn: "আমার লেখা কথা বা তথ্যের কী হয়?"
+    ask: ["আমার লেখা বা পাঠানো তথ্যের কী হয়?", "Do you store my messages", "is my data safe", "cookies", "tracking", "privacy policy", "জোনাকি কি আমার কথা মনে রাখে", "আমার তথ্য কে দেখবে", "amar kotha ki rekhe den"]
+    a_en: "This site sets no cookies and uses no tracking. Form answers are saved to our group's Google Sheet, and only our group can see them. When you talk to Jonaki, your message is sent to Groq, the company that runs the AI model, to produce a reply. We don't store your messages."
+    a_bn: "এই ওয়েবসাইট কোনো কুকি রাখে না, আপনার ওপর নজরদারিও করে না। ফর্মে যা লেখেন, তা আমাদের দলের গুগল শিটে জমা হয়; দলের বাইরে কেউ তা দেখতে পায় না। জোনাকিকে কিছু জিজ্ঞেস করলে উত্তর তৈরির জন্য আপনার লেখাটা Groq নামের একটি সংস্থার কাছে যায়; এআই মডেলটা তারাই চালায়। আমরা সেই লেখা জমিয়ে রাখি না।"
+    page: privacy
+    next: [jonaki, contact, volunteer]
+  - id: jonaki
+    q_en: "Who is Jonaki?"
+    q_bn: "জোনাকি কে?"
+    ask: ["Are you a real person", "Are you a human", "Are you a bot", "what can you do", "What can I ask you", "তুমি কে", "তুমি কি মানুষ", "tumi ke", "tumi ki manush"]
+    a_en: "I'm Jonaki, an AI helper on this website, not a person. I answer from what is written here, and I can be wrong. You can ask me about the school we dream of, the road ahead, the schools we learn from, joining, or suggesting a place."
+    a_bn: "আমি জোনাকি, এই ওয়েবসাইটের একটা এআই, মানুষ নই। এখানে যা লেখা আছে, তা দেখেই উত্তর দিই, ভুলও হতে পারে। কেমন স্কুলের স্বপ্ন দেখছি, সামনের পথ, কাদের কাছ থেকে শিখছি, কীভাবে যুক্ত হবেন, জায়গার খোঁজ কীভাবে দেবেন, এসব জিজ্ঞেস করতে পারেন।"
+    page: privacy
+    next: [what, privacy, contact]

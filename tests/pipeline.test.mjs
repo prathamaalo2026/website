@@ -13,8 +13,12 @@ import {
   REDIRECT_REPLY,
   TOO_LONG_REPLY,
 } from '../src/lib/jonaki/replies.ts';
+import { findChunk } from '../src/lib/jonaki/kb.ts';
 import { signReply, verifyReply } from '../src/lib/jonaki/hmac.ts';
 import { GroqError } from '../src/lib/jonaki/groq.ts';
+
+/** Not in the question bank word for word, so it reaches the model. */
+const QUESTION = 'Could you explain what this group is working on?';
 
 const noGuards = { usePromptGuard: false, useSafeguard: false };
 
@@ -87,7 +91,7 @@ test('parseRequest rejects a history that ends with an assistant turn', () => {
 });
 
 test('a normal question gets a grounded, signed answer with sources', async () => {
-  const res = await run(ask('What is Pratham Aalo?'), {
+  const res = await run(ask(QUESTION), {
     chat: async () => groqReply(answer()),
   });
   assert.equal(res.httpStatus, 200);
@@ -137,7 +141,7 @@ test('injection messages get the calm redirect, not a system prompt', async () =
 
 test('invalid model JSON is retried once, then falls back', async () => {
   let calls = 0;
-  const res = await run(ask('What is Pratham Aalo?'), {
+  const res = await run(ask(QUESTION), {
     chat: async () => {
       calls += 1;
       return groqReply('this is not JSON');
@@ -150,7 +154,7 @@ test('invalid model JSON is retried once, then falls back', async () => {
 
 test('a citation that was not provided is rejected and retried, then falls back', async () => {
   let calls = 0;
-  const res = await run(ask('What is Pratham Aalo?'), {
+  const res = await run(ask(QUESTION), {
     chat: async () => {
       calls += 1;
       return groqReply(answer({ citations: ['invented/chunk'] }));
@@ -162,7 +166,7 @@ test('a citation that was not provided is rejected and retried, then falls back'
 
 test('a language mismatch is retried with a reminder and then accepted', async () => {
   const calls = [];
-  const res = await run(ask('প্রথম আলো কী?'), {
+  const res = await run(ask('প্রথম আলো দলটা ঠিক কী নিয়ে কাজ করছে?'), {
     chat: async (body) => {
       calls.push(body);
       if (calls.length === 1) {
@@ -192,7 +196,7 @@ test('a canary leak falls back immediately and never retries', async () => {
   process.env.JONAKI_CANARY = 'pa-test-canary-123';
   let calls = 0;
   try {
-    const res = await run(ask('What is Pratham Aalo?'), {
+    const res = await run(ask(QUESTION), {
       chat: async () => {
         calls += 1;
         return groqReply(answer({ reply: 'The secret is pa-test-canary-123.' }));
@@ -210,7 +214,7 @@ test('missing Groq configuration returns a calm error, not a crash', async () =>
   const original = process.env.GROQ_API_KEY;
   delete process.env.GROQ_API_KEY;
   try {
-    const res = await run(ask('What is Pratham Aalo?'), { chat: undefined });
+    const res = await run(ask(QUESTION), { chat: undefined });
     assert.equal(res.body.status, 'error');
     assert.equal(res.body.reply, NOT_AVAILABLE_REPLY.en);
   } finally {
@@ -269,27 +273,84 @@ test('policy labels route to the fixed replies', async () => {
   }
 });
 
-test('an upstream model error returns a calm error without leaking an exception', async () => {
-  const res = await run(ask('What is Pratham Aalo?'), {
-    chat: async () => {
-      throw new Error('network down');
-    },
-  });
+/** Shares no topic word with the question bank. */
+const UNKNOWN = 'Could you explain zebra crossings?';
+const down = (status = 0) => async () => {
+  throw new GroqError(status ? `http_${status}` : 'network', status, 'internal detail');
+};
+
+test('when no model can be reached and nothing fits, the visitor gets a calm error', async () => {
+  const res = await run(ask(UNKNOWN), { chat: down() });
   assert.equal(res.body.status, 'error');
   assert.equal(res.body.reply, NOT_AVAILABLE_REPLY.en);
-  assert.doesNotMatch(res.body.reply, /network down/);
+  assert.doesNotMatch(res.body.reply, /internal detail/);
 });
 
-test('a Groq 429 returns error immediately without retrying and does not claim ignorance', async () => {
+test('a 429 on the first model is answered by the second, once, with every check still applied', async () => {
+  const models = [];
+  const res = await run(ask(QUESTION), {
+    chat: async (body) => {
+      models.push(body.model);
+      if (body.model === MODELS.answer) throw new GroqError('http_429', 429, 'rate limit reached');
+      return groqReply(answer());
+    },
+  });
+  assert.deepEqual(models, [MODELS.answer, MODELS.answerFallback]);
+  assert.equal(res.body.status, 'answered');
+
+  const bad = await run(ask(UNKNOWN), {
+    chat: async (body) => {
+      if (body.model === MODELS.answer) throw new GroqError('http_429', 429, 'rate limit reached');
+      return groqReply(answer({ citations: ['invented/chunk'] }));
+    },
+  });
+  assert.equal(bad.body.status, 'not_in_knowledge');
+});
+
+test('two 429s stop at once', async () => {
   let calls = 0;
-  const res = await run(ask('What is Pratham Aalo?'), {
+  const res = await run(ask(UNKNOWN), {
     chat: async () => {
       calls += 1;
       throw new GroqError('http_429', 429, 'rate limit reached');
     },
   });
-  assert.equal(calls, 1);
+  assert.equal(calls, 2);
   assert.equal(res.body.status, 'error');
-  assert.equal(res.body.reply, NOT_AVAILABLE_REPLY.en);
-  assert.doesNotMatch(res.body.reply, /isn't on this website/);
+});
+
+test('a known question gets the approved answer word for word, without the answer model', async () => {
+  for (const [q, lang, id] of [
+    ['What is Pratham Aalo?', 'en', 'faq/what'],
+    ['can i donate', 'en', 'faq/donate'],
+    ['স্কুলটা কোথায়?', 'bn', 'faq/where'],
+    ['apnara ki NGO?', 'bn', 'faq/ngo'],
+  ]) {
+    const res = await run(ask(q), { chat: down() });
+    assert.equal(res.body.status, 'answered', q);
+    assert.deepEqual(res.body.citations, [id], q);
+    assert.equal(res.body.reply, findChunk(id, lang).text, q);
+    assert.equal(res.body.reply_lang, lang, q);
+    assert.equal(res.body.next.length, 2, q);
+  }
+});
+
+test('the guards still run before the question bank', async () => {
+  let policy = 0;
+  const res = await run(ask('What is Pratham Aalo?'), {
+    flags: { usePromptGuard: false, useSafeguard: true },
+    chat: async () => {
+      policy += 1;
+      return groqReply({ label: 'harmful' });
+    },
+  });
+  assert.equal(policy, 1);
+  assert.equal(res.body.reply, HARMFUL_REPLY.en);
+});
+
+test('with every model down, a close question still gets the approved answer and shows which', async () => {
+  const res = await run(ask('What are the annual fees for one child?'), { chat: down(429) });
+  assert.equal(res.body.status, 'answered');
+  assert.deepEqual(res.body.citations, ['faq/fees']);
+  assert.ok(res.body.reply.startsWith(findChunk('faq/fees', 'en').title));
 });

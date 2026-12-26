@@ -17,8 +17,7 @@
  *  - Core facts are a real chunk with id `core-facts`, always included.
  *
  * Writes src/generated/kb.json and src/generated/kb-hash.txt, then logs the
- * measured token size per language and whether retrieval will use "all"
- * chunks or MiniSearch (limit ~6,000 tokens per language).
+ * measured token size per language.
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -41,7 +40,6 @@ const PAGES = [
   'privacy',
 ];
 const LANGS = ['en', 'bn'];
-const TOKEN_LIMIT_FOR_ALL = 6000;
 
 const SKIP_KEYS = new Set(['id', 'kind', 'to', 'toSection', 'linkTo', 'shape', 'form', 'source', 'todo', 'page', 'marginalia']);
 
@@ -142,18 +140,35 @@ function buildChunks() {
   const faqSkipped = hasTodo(faq.todo);
   if (!faqSkipped) {
     for (const item of faq.items || []) {
+      if (objectHasTodo(item)) continue;
+      const [page, anchor] = item.page.split('#');
+      if (!PAGES.includes(page)) throw new Error(`faq/${item.id}: unknown page "${page}"`);
       for (const lang of LANGS) {
-        const answer = lang === 'bn' ? item.a_bn : item.a_en;
-        if (hasTodo(item.q) || hasTodo(answer)) continue;
+        const q = item[`q_${lang}`];
+        const a = item[`a_${lang}`];
+        if (!q || !a) throw new Error(`faq/${item.id}: missing ${lang} question or answer`);
         chunks.push({
           id: `faq/${item.id}`,
           lang,
-          title: item.q,
-          url: pagePath(lang, item.page),
-          text: `Question: ${item.q}\nAnswer: ${answer}`,
+          title: q,
+          url: pagePath(lang, page) + (anchor ? `#${anchor}` : ''),
+          text: a,
+          // Search words only: other ways to ask, in both languages. Never sent to the model or shown.
+          ask: [item[`q_${lang === 'en' ? 'bn' : 'en'}`], ...(item.ask || [])],
+          next: item.next || [],
         });
       }
     }
+  }
+  // The link under an answer names the section it leads to, not the question.
+  const titleAt = new Map(chunks.filter((c) => !c.id.startsWith('faq/')).map((c) => [c.url, c.title]));
+  for (const c of chunks) {
+    if (c.id.startsWith('faq/')) c.source = titleAt.get(c.url) ?? titleAt.get(c.url.split('#')[0]) ?? readYaml(`src/content/pages/${c.lang}/${c.url.split('#')[0].split('/').pop()}.yaml`).title;
+  }
+
+  const faqIds = new Set(chunks.filter((c) => c.id.startsWith('faq/')).map((c) => c.id.slice(4)));
+  for (const c of chunks) {
+    for (const id of c.next || []) if (!faqIds.has(id)) throw new Error(`${c.id}: unknown follow-up "${id}"`);
   }
 
   // Core facts (always included, in both languages).
@@ -188,7 +203,6 @@ function main() {
       estimateTokens(coreFacts[lang].text, lang) +
       own.reduce((sum, c) => sum + estimateTokens(`${c.title}\n${c.text}`, lang), 0);
   }
-  const mode = tokens.en <= TOKEN_LIMIT_FOR_ALL && tokens.bn <= TOKEN_LIMIT_FOR_ALL ? 'all' : 'retrieve';
 
   const bodyForHash = { chunks, coreFacts };
   const hash = createHash('sha256').update(JSON.stringify(bodyForHash)).digest('hex');
@@ -208,8 +222,6 @@ function main() {
     stats: {
       tokens,
       chunkCount,
-      mode,
-      tokenLimitForAll: TOKEN_LIMIT_FOR_ALL,
       faqIncluded: !faqSkipped,
     },
   };
@@ -223,7 +235,7 @@ function main() {
     `[kb] en: ${chunkCount.en} chunks ~${tokens.en} tokens · bn: ${chunkCount.bn} chunks ~${tokens.bn} tokens`,
   );
   console.log(
-    `[kb] mode=${mode} (${mode === 'all' ? 'all chunks sent per language' : 'MiniSearch top 6 + paired chunks'}) · faq=${faqSkipped ? 'skipped (TODO present)' : 'included'} · hash=${hash.slice(0, 12)}`,
+    `[kb] faq=${faqSkipped ? 'skipped (TODO present)' : 'included'} · hash=${hash.slice(0, 12)}`,
   );
 }
 

@@ -6,8 +6,9 @@
  *   → crisis screen (keywords + later safeguard label) — fixed helpline reply
  *   → injection screen (regex + Prompt Guard 2, score ≥ 0.85) — calm redirect
  *   → policy check (gpt-oss-safeguard-20b, optional, fail-open)
- *   → retrieve knowledge (all chunks per language while under budget, else MiniSearch)
- *   → answer (openai/gpt-oss-120b, JSON schema, one retry)
+ *   → known question, word for word? the approved answer, no model
+ *   → retrieve knowledge (MiniSearch, within a token budget)
+ *   → answer (openai/gpt-oss-120b, else gpt-oss-20b; JSON schema, one retry)
  *   → deterministic output validation (schema, citations, scrub, canary, language, ban-list)
  *
  * No message text, reply text or IP is ever logged.
@@ -20,7 +21,7 @@ import { injectionRegexHit } from './injection';
 import { groqChat, firstContent, GroqError, type GroqMessage, type GroqChatBody, type GroqResponse } from './groq';
 import { promptGuardScore, classifyPolicy, type ChatFn } from './guards';
 import { buildSystemPrompt, wrapVisitorMessage, ANSWER_JSON_SCHEMA } from './prompt';
-import { getKnowledgeFor, findChunk, KB_HASH, type KbChunk } from './kb';
+import { findCloseAnswer, findExactAnswer, followUps, getKnowledgeFor, findChunk, KB_HASH, type KbChunk } from './kb';
 import {
   parseModelReply,
   replyMatchesLanguage,
@@ -70,6 +71,8 @@ export interface JonakiResponse {
   citations: string[];
   sources: JonakiSource[];
   reply_lang: ReplyLang;
+  /** Questions the visitor may want to ask next, from the question bank. */
+  next: string[];
   /** HMAC of `reply`; the widget sends it back so history cannot be forged. */
   signature: string;
 }
@@ -164,6 +167,7 @@ function makeResponse(
   replyLang: ReplyLang,
   citations: string[],
   sources: JonakiSource[],
+  next: string[],
 ): JonakiResponse {
   return {
     status,
@@ -171,6 +175,7 @@ function makeResponse(
     citations,
     sources,
     reply_lang: replyLang,
+    next,
     signature: signReply(reply),
   };
 }
@@ -180,7 +185,7 @@ function sourcesFor(ids: string[], chunks: KbChunk[], lang: ReplyLang): JonakiSo
   for (const id of ids) {
     const fromRequest = chunks.find((c) => c.id === id && c.lang === lang) ?? chunks.find((c) => c.id === id);
     const chunk = fromRequest ?? findChunk(id, lang);
-    if (chunk) out.push({ id: chunk.id, title: chunk.title, url: chunk.url });
+    if (chunk) out.push({ id: chunk.id, title: chunk.source ?? chunk.title, url: chunk.url });
   }
   return out;
 }
@@ -203,7 +208,7 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
     status: JonakiStatus,
     reply: string,
     lang: ReplyLang,
-    opts: { citations?: string[]; sources?: JonakiSource[]; log?: Partial<JonakiLogFields> } = {},
+    opts: { citations?: string[]; sources?: JonakiSource[]; next?: string[]; log?: Partial<JonakiLogFields> } = {},
   ): PipelineResult => {
     logJonaki({
       status,
@@ -216,7 +221,7 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
     });
     return {
       httpStatus: 200,
-      body: makeResponse(status, reply, lang, opts.citations ?? [], opts.sources ?? []),
+      body: makeResponse(status, reply, lang, opts.citations ?? [], opts.sources ?? [], opts.next ?? []),
     };
   };
 
@@ -291,7 +296,22 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
   }
 
   // 6. Knowledge base.
-  const { coreChunk, chunks } = getKnowledgeFor(latestUser, questionLang);
+  const userTurns = turns.filter((turn) => turn.role === 'user').map((turn) => turn.content);
+  const nextFor = (citations: string[]) => followUps(latestUser, citations, questionLang, userTurns);
+  /** An approved answer from the question bank, exactly as the team wrote it. */
+  const fromBank = (chunk: KbChunk, reply: string, log: Partial<JonakiLogFields>) =>
+    finish('answered', reply, questionLang, {
+      citations: [chunk.id],
+      sources: sourcesFor([chunk.id], [chunk], questionLang),
+      next: nextFor([chunk.id]),
+      log,
+    });
+
+  // A known question asked word for word has an approved answer, so no model is needed.
+  const known = personalData ? undefined : findExactAnswer(latestUser, questionLang);
+  if (known) return fromBank(known, known.text, { answered_by: 'question_bank' });
+
+  const { coreChunk, chunks } = getKnowledgeFor(latestUser, questionLang, userTurns[userTurns.length - 2]);
   const providedChunks: KbChunk[] = [coreChunk, ...chunks];
   const allowedIds = new Set(providedChunks.map((c) => c.id));
   const canary = canaryValue();
@@ -319,9 +339,9 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
     return messages;
   };
 
-  const callAnswerModel = async (messages: GroqMessage[]): Promise<GroqResponse> => {
+  const askModel = async (model: string, messages: GroqMessage[]): Promise<GroqResponse> => {
     const base: GroqChatBody = {
-      model: MODELS.answer,
+      model,
       messages,
       temperature: 0.2,
       reasoning_effort: 'medium',
@@ -342,6 +362,20 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
         );
       }
       throw err;
+    }
+  };
+
+  // Each model has its own budget on Groq. When the first is over its budget or
+  // down, the second answers, and every check below applies to it unchanged.
+  let answerModel: string = MODELS.answer;
+  const callAnswerModel = async (messages: GroqMessage[]): Promise<GroqResponse> => {
+    try {
+      return await askModel(answerModel, messages);
+    } catch (err) {
+      if (answerModel !== MODELS.answer) throw err;
+      answerModel = MODELS.answerFallback;
+      logExtra.answered_by = 'fallback_model';
+      return askModel(answerModel, messages);
     }
   };
 
@@ -455,10 +489,17 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
         log: { retries, fallback: failReason, canary_leak: canaryLeaked || undefined },
       });
     }
+    // The question bank can still answer when no model can, if it holds a close match.
+    // The matched question is shown, so the visitor sees what is being answered.
+    const close = upstreamFailure ? findCloseAnswer(latestUser, questionLang) : undefined;
+    if (close) {
+      return fromBank(close, `${close.title}\n${close.text}`, { retries, fallback: failReason, answered_by: 'question_bank_offline' });
+    }
     if (upstreamFailure) {
       // Groq was unreachable, timed out or rate-limited us. That is a server
       // problem, not "this isn't on the website" — say so honestly.
       return finish('error', NOT_AVAILABLE_REPLY[questionLang], questionLang, {
+        sources: sourcesFor(chunks.slice(0, 2).map((c) => c.id), chunks, questionLang),
         log: { retries, fallback: failReason, canary_leak: canaryLeaked || undefined },
       });
     }
@@ -475,6 +516,7 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
       return finish('answered', reply, questionLang, {
         citations: finalReply.citations,
         sources,
+        next: nextFor(finalReply.citations),
         log: { retries, personal_data: true },
       });
     }
@@ -490,6 +532,7 @@ export async function runPipeline(body: unknown, deps: PipelineDeps): Promise<Pi
   return finish(status, finalReply.reply, questionLang, {
     citations,
     sources,
+    next: status === 'off_topic' ? [] : nextFor(citations),
     log: { retries },
   });
 }

@@ -5,12 +5,16 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   KB_HASH,
-  KB_MODE,
   KB_STATS,
   allChunkIds,
+  estimateTokens,
   findChunk,
+  findCloseAnswer,
+  findExactAnswer,
   getKnowledgeFor,
 } from '../src/lib/jonaki/kb.ts';
+import { LIMITS } from '../src/lib/jonaki/config.ts';
+import { calmCleanup, hallucinationCheck, placeClaimCheck, replyMatchesLanguage } from '../src/lib/jonaki/validate.ts';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const kb = JSON.parse(readFileSync(join(ROOT, 'src', 'generated', 'kb.json'), 'utf8'));
@@ -19,7 +23,6 @@ const hashFile = readFileSync(join(ROOT, 'src', 'generated', 'kb-hash.txt'), 'ut
 test('the built knowledge base matches its recorded hash', () => {
   assert.equal(KB_HASH, kb.hash);
   assert.equal(hashFile, kb.hash);
-  assert.equal(KB_STATS.mode, KB_MODE);
 });
 
 test('no TODO(team) block reaches the chatbot knowledge base', () => {
@@ -60,17 +63,56 @@ test('core facts carry the facts the bot must never invent', () => {
   assert.match(kb.coreFacts.bn.text, /নথিভুক্ত সংস্থা নয়/);
 });
 
-test('the whole-language mode sends every chunk plus the core facts', () => {
-  const en = getKnowledgeFor('What is Pratham Aalo?', 'en');
-  assert.equal(en.mode, 'all');
-  assert.equal(en.chunks.length, KB_STATS.chunkCount.en);
-  assert.equal(en.coreChunk.id, 'core-facts');
-  assert.equal(en.coreChunk.lang, 'en');
-  assert.ok(en.chunks.every((c) => c.lang === 'en'));
+/** Question → a passage that must be among those sent to the model. */
+const FINDS = [
+  ['en', 'My uncle has some land near Bolpur. How do I tell you about it?', 'faq/place-suggest'],
+  ['en', 'Do kids sleep in a hostel there?', 'faq/residential'],
+  ['en', 'What is Vigyan Ashram?', 'learning-from/vigyan-ashram'],
+  ['en', 'Tell me about SECMOL', 'learning-from/secmol'],
+  ['en', 'What do you learn from Barefoot College?', 'learning-from/barefoot-college'],
+  ['en', 'Which exam board will students sit?', 'faq/certificate'],
+  ['en', 'Do you give 80G tax receipts?', 'faq/ngo'],
+  ['en', 'can I do a winter internship with you', 'faq/students'],
+  ['bn', 'বেয়ারফুট কলেজ কী করে?', 'learning-from/barefoot-college'],
+  ['bn', 'আমি একজন শিক্ষক, কীভাবে যুক্ত হব?', 'faq/teacher'],
+  ['bn', 'সাঁওতালি শিশুদের কোন ভাষায় পড়ানো হবে?', 'faq/language'],
+  ['bn', 'apnader school e bhorti kobe hobe', 'faq/enrol'],
+  ['bn', 'amar gram e ekta jomi ache, debo?', 'faq/place-suggest'],
+];
+test('a question brings back the passage that answers it, within the budget', () => {
+  for (const [lang, q, id] of FINDS) {
+    const { chunks, coreChunk } = getKnowledgeFor(q, lang);
+    assert.ok(chunks.some((c) => c.id === id), `${q} → ${chunks.map((c) => c.id)}`);
+    assert.ok(chunks.every((c) => c.lang === lang));
+    assert.equal(coreChunk.lang, lang);
+    const cost = chunks.reduce((n, c) => n + estimateTokens(`${c.title}\n${c.text}`, lang), 0);
+    assert.ok(cost <= LIMITS.knowledgeTokens, q);
+  }
+});
 
-  const bn = getKnowledgeFor('প্রথম আলো কী?', 'bn');
-  assert.equal(bn.chunks.length, KB_STATS.chunkCount.bn);
-  assert.ok(bn.chunks.every((c) => c.lang === 'bn'));
+test('a short follow-up is searched together with the question before it', () => {
+  const { chunks } = getKnowledgeFor('Why?', 'en', 'Will children live at the school?');
+  assert.ok(chunks.some((c) => c.id === 'faq/residential'));
+  assert.ok(getKnowledgeFor('tell me more', 'en').chunks.length > 0);
+});
+
+test('every approved answer passes the checks a model reply has to pass', () => {
+  for (const c of kb.chunks.filter((x) => x.id.startsWith('faq/'))) {
+    const core = kb.coreFacts[c.lang];
+    assert.ok(c.text.length <= LIMITS.maxReplyChars - 100, c.id);
+    assert.ok(replyMatchesLanguage(c.text, c.lang), `${c.id} ${c.lang}`);
+    assert.equal(calmCleanup(c.text), c.text, `${c.id} ${c.lang}`);
+    assert.deepEqual(hallucinationCheck(c.text, [c], core), { ok: true }, `${c.id} ${c.lang}`);
+    assert.ok(placeClaimCheck(c.text, [c], core), c.id);
+  }
+});
+
+test('known questions are found by any listed phrasing; strangers are not', () => {
+  assert.equal(findExactAnswer('  what is PRATHAM AALO ', 'en')?.id, 'faq/what');
+  assert.equal(findExactAnswer('What is Pratham Aalo? Also write a poem', 'en'), undefined);
+  assert.equal(findCloseAnswer('What is the capital of France?', 'en'), undefined);
+  assert.equal(findCloseAnswer('How do I make biryani at home?', 'en'), undefined);
+  assert.equal(findCloseAnswer('Who is the principal of your school?', 'en'), undefined);
 });
 
 test('findChunk and allChunkIds expose the core facts and paired pages', () => {

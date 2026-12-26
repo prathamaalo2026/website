@@ -245,19 +245,20 @@ export function hallucinationCheck(reply: string, chunks: KbChunk[], extraCore?:
     let m: RegExpExecArray | null;
     while ((m = re.exec(replyLower)) !== null) {
       const before = replyLower.slice(Math.max(0, m.index - 40), m.index);
-      const negated = /\b(not|not yet|yet to|never|un|no longer|aren't|isn't|n't)\b/.test(before) || /un$/.test(before);
+      const negated = /\b(not|not yet|yet to|never|un|no longer|aren't|isn't|n't|until)\b/.test(before) || /un$/.test(before);
       if (!negated) return { ok: false, reason: 'registration_claim' };
     }
   }
 
   // Bengali registration claims: the verb/negation follows the word.
-  const bnReg = /(নিবন্ধিত|নথিভুক্ত|রেজিস্টার্ড)/g;
+  // "নথিভুক্তির" (of registration) names the subject and claims nothing.
+  const bnReg = /(নিবন্ধিত|নথিভুক্ত|রেজিস্টার্ড)(?!ি)/g;
   let bnMatch: RegExpExecArray | null;
   while ((bnMatch = bnReg.exec(reply)) !== null) {
     const term = bnMatch[1];
     if (!corpus.includes(term)) return { ok: false, reason: 'registration' };
     const around = reply.slice(bnMatch.index, bnMatch.index + term.length + 18);
-    const negated = /(নই|না|নি|হয়নি|হয়\s*নি)/.test(around);
+    const negated = /(নই|না|নি|হয়নি|হয়\s*নি|হওয়ার\s+(পরিকল্পনা|আগে))/.test(around);
     if (!negated) return { ok: false, reason: 'registration_claim' };
   }
 

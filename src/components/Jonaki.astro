@@ -5,14 +5,35 @@
  * only on launcher click or 5 s after page load (see loader script below).
  * UI strings follow the page language.
  */
-import { ui, type Lang } from '../i18n/ui';
+import { getEntry } from 'astro:content';
+import { ui, type Lang, type PageSlug } from '../i18n/ui';
 import Lamp from './motifs/Lamp.astro';
 
 interface Props {
   lang: Lang;
+  slug?: PageSlug;
 }
 
-const { lang } = Astro.props;
+const { lang, slug } = Astro.props;
+
+/** First questions, by the page the visitor is reading. Ids are from src/content/faq/faq.yaml. */
+const ALWAYS = ['what', 'why', 'who-for', 'when', 'inspirations', 'volunteer'];
+const STARTERS: Partial<Record<PageSlug, string[]>> = {
+  philosophy: ['why', 'values', 'together', 'will-not', 'religious'],
+  'the-school': ['who-for', 'daily-life', 'hands', 'language', 'certificate'],
+  'learning-from': ['inspirations', 'different', 'affiliated', 'hands', 'start-small'],
+  roadmap: ['now', 'phases', 'decided', 'when', 'people-first'],
+  join: ['roles', 'time', 'join-form', 'students', 'legal-help'],
+  'find-a-place': ['place-criteria', 'place-suggest', 'place-next', 'where', 'start-small'],
+  people: ['who', 'meet', 'together', 'volunteer', 'why'],
+};
+const bank = (await getEntry('faq', 'faq'))?.data.items ?? [];
+const starters = ((slug && STARTERS[slug]) || ALWAYS).map((id) => {
+  const item = bank.find((entry) => entry.id === id);
+  if (!item) throw new Error(`Jonaki: no question "${id}" in faq.yaml`);
+  return lang === 'bn' ? item.q_bn : item.q_en;
+});
+
 const t = ui[lang].jonaki;
 const config = JSON.stringify({
   lang,
@@ -23,6 +44,8 @@ const config = JSON.stringify({
     from: t.from,
     you: t.you,
     assistantName: t.assistantName,
+    next: t.nextLabel,
+    retry: t.retry,
   },
 });
 ---
@@ -52,6 +75,12 @@ const config = JSON.stringify({
     hidden
   >
     <div class="jonaki__header">
+      <svg class="jonaki__dawn" viewBox="0 0 200 100" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="112" r="100" fill="var(--dawn-clay)"></circle>
+        <circle cx="100" cy="112" r="76" fill="var(--dawn-apricot)"></circle>
+        <circle cx="100" cy="112" r="52" fill="var(--dawn-gold)"></circle>
+      </svg>
+      <Lamp class="jonaki__lamp" />
       <div class="jonaki__heading">
         <h2 class="jonaki__title" id="jonaki-title">{t.dialogTitle}</h2>
         <p class="jonaki__disclaimer">{t.disclaimer}</p>
@@ -79,7 +108,7 @@ const config = JSON.stringify({
       <p class="jonaki__suggest-label" id="jonaki-suggest-label">{t.suggestionsLabel}</p>
       <div class="jonaki__chips" role="group" aria-labelledby="jonaki-suggest-label">
         {
-          t.suggested.map((question) => (
+          starters.map((question) => (
             <button type="button" class="jonaki__chip" data-jonaki-suggest={question}>
               {question}
             </button>
@@ -90,23 +119,27 @@ const config = JSON.stringify({
 
     <form class="jonaki__form" data-jonaki-form novalidate>
       <label class="visually-hidden" for="jonaki-input">{t.inputLabel}</label>
+      <div class="jonaki__field">
       <textarea
         class="jonaki__input"
         id="jonaki-input"
         name="message"
-        rows="2"
+        rows="1"
         inputmode="text"
         autocomplete="off"
         spellcheck="false"
         placeholder={t.placeholder}
         data-jonaki-input></textarea>
-      <div class="jonaki__form-row">
-        <span class="jonaki__counter" data-jonaki-counter aria-live="off">0/600</span>
-        <button class="btn btn--primary jonaki__send" type="submit" data-jonaki-send>
-          {t.send}
+        <button class="jonaki__send" type="submit" aria-label={t.send} data-jonaki-send>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 19 V5.5 M6 11.2 C 8.4 9.6, 10.6 7.6, 12 5.2 C 13.4 7.6, 15.6 9.6, 18 11.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
         </button>
       </div>
-      <p class="jonaki__privacy">{t.privacyNote}</p>
+      <div class="jonaki__form-row">
+        <p class="jonaki__privacy">{t.privacyNote}</p>
+        <span class="jonaki__counter" data-jonaki-counter aria-live="off" hidden>0/600</span>
+      </div>
       <p class="jonaki__error" data-jonaki-error role="alert" hidden></p>
     </form>
   </div>
@@ -129,23 +162,20 @@ const config = JSON.stringify({
     max-width: var(--jonaki-msg-max);
   }
 
-  .jonaki__msg {
-    padding: var(--space-3) var(--space-4);
-    background: var(--paper);
-    border: var(--border-hairline) solid var(--rule-soft);
-    border-radius: var(--radius-2) var(--radius-2) var(--radius-2) var(--space-1);
-  }
-
+  /* An answer reads as text on the page; only the visitor's words sit in a bubble. */
   .jonaki__msg--user {
     align-self: flex-end;
-    align-items: flex-end;
-    background: var(--red);
-    border-color: var(--red);
-    color: var(--on-red);
-    border-radius: var(--radius-2) var(--radius-2) var(--space-1) var(--radius-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--night);
+    color: var(--on-night);
+    border-radius: var(--jonaki-bubble) var(--jonaki-bubble) var(--space-1) var(--jonaki-bubble);
   }
   .jonaki__msg--user .jonaki__who {
-    color: var(--on-red);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .jonaki__who {
@@ -167,8 +197,6 @@ const config = JSON.stringify({
   }
 
   .jonaki__msg--notice {
-    background: transparent;
-    border-style: dashed;
     color: var(--graphite-soft);
   }
 
@@ -186,8 +214,8 @@ const config = JSON.stringify({
     flex: none;
     width: var(--space-3);
     height: var(--space-4);
-    background: var(--red-line);
-    border-radius: var(--radius-round);
+    background: var(--dawn-gold);
+    border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
     transform-origin: 50% 100%;
     animation: jonaki-flicker var(--jonaki-flame-duration) ease-in-out infinite alternate;
   }
@@ -210,6 +238,9 @@ const config = JSON.stringify({
   }
 
   .jonaki__sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
     margin: 0;
     font-family: var(--font-text);
     font-size: var(--step--1);
@@ -225,6 +256,40 @@ const config = JSON.stringify({
 
   .jonaki__sources a:hover {
     text-decoration-thickness: var(--underline-thickness-hover);
+  }
+
+  .jonaki__chips {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .jonaki__chip {
+    min-height: var(--touch-min);
+    padding: var(--space-2) var(--space-4);
+    background: var(--morning);
+    color: var(--graphite);
+    border: 0;
+    border-radius: var(--jonaki-bubble);
+    font-family: var(--font-text);
+    font-size: var(--step-0);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-tight);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--motion-fast) var(--ease-calm);
+  }
+  .jonaki__chip:hover {
+    background: var(--rule-soft);
+  }
+  .jonaki__suggest-label {
+    margin: 0 0 var(--space-2);
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-semibold);
+    color: var(--graphite-soft);
+  }
+  .jonaki__next {
+    margin-top: var(--space-2);
   }
 </style>
 
@@ -303,7 +368,7 @@ const config = JSON.stringify({
     height: var(--jonaki-panel-height);
     background: var(--paper);
     color: var(--graphite);
-    border-radius: var(--radius-2);
+    border-radius: var(--jonaki-radius);
     box-shadow: var(--shadow-float);
     overflow: hidden;
   }
@@ -316,24 +381,46 @@ const config = JSON.stringify({
     align-items: flex-start;
     justify-content: space-between;
     gap: var(--space-3);
-    padding: var(--space-4) var(--jonaki-panel-pad);
-    background: var(--board);
-    color: var(--on-board);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: var(--space-4) var(--jonaki-panel-pad) var(--space-5);
+    background: var(--night);
+    color: var(--on-night);
+    /* A low hill rather than a straight bar. */
+    border-radius: 0 0 50% 50% / 0 0 1.25rem 1.25rem;
+  }
+  .jonaki__dawn {
+    position: absolute;
+    z-index: -1;
+    left: calc(var(--jonaki-panel-pad) + 1.25rem);
+    bottom: 0;
+    width: 7rem;
+    transform: translateX(-50%);
+  }
+  .jonaki__lamp {
+    flex: none;
+    align-self: flex-end;
+    width: 2.5rem;
+    height: auto;
+    color: var(--graphite);
   }
   .jonaki__heading {
+    flex: 1;
     min-width: 0;
+    padding-inline-start: var(--space-4);
   }
   .jonaki__title {
     font-family: var(--font-display);
     font-size: var(--step-2);
     line-height: var(--leading-heading);
-    color: var(--on-board);
+    color: var(--on-night);
   }
   .jonaki__disclaimer {
     margin-top: var(--space-1);
     font-size: var(--step--1);
     line-height: var(--leading-body);
-    color: var(--on-board-soft);
+    color: var(--on-night-soft);
   }
   .jonaki__close {
     flex: none;
@@ -368,70 +455,54 @@ const config = JSON.stringify({
     gap: var(--jonaki-gap);
     padding: var(--jonaki-panel-pad);
     overflow-y: auto;
-    background: var(--tint);
   }
   .jonaki__log:empty {
     display: none;
   }
 
   .jonaki__suggestions {
-    padding: var(--jonaki-gap) var(--jonaki-panel-pad);
-    background: var(--tint);
+    flex: 1;
+    padding: var(--space-5) var(--jonaki-panel-pad);
+    overflow-y: auto;
   }
-  .jonaki__suggest-label {
-    margin: 0 0 var(--space-2);
-    font-size: var(--step--1);
-    font-weight: var(--font-weight-semibold);
-    letter-spacing: var(--tracking-label);
-    color: var(--graphite-soft);
-  }
-  .jonaki__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-  }
-  .jonaki__chip {
-    min-height: var(--touch-min);
-    padding: var(--space-2) var(--space-4);
-    background: var(--paper);
-    color: var(--graphite);
-    border: var(--border-hairline) solid var(--rule);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-text);
-    font-size: var(--step--1);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--leading-tight);
-    text-align: start;
-    cursor: pointer;
-    transition: border-color var(--motion-fast) var(--ease-calm);
-  }
-  .jonaki__chip:hover {
-    border-color: var(--graphite);
+  .jonaki__suggestions[hidden] {
+    display: none;
   }
 
   .jonaki__form {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    padding: var(--jonaki-panel-pad);
-    border-top: var(--border-hairline) solid var(--rule-soft);
-    background: var(--paper);
+    padding: var(--space-2) var(--jonaki-panel-pad) var(--space-4);
+  }
+  .jonaki__field {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border: var(--border-hairline) solid var(--graphite-soft);
+    border-radius: var(--jonaki-bubble);
+  }
+  .jonaki__field:focus-within {
+    border-color: var(--graphite);
+    box-shadow: 0 0 0 1px var(--graphite);
   }
   .jonaki__input {
-    width: 100%;
-    min-height: var(--input-min-h);
-    padding: var(--space-3);
-    resize: vertical;
-    background: var(--paper);
+    flex: 1;
+    min-width: 0;
+    min-height: var(--touch-min);
+    max-height: 9rem;
+    padding: var(--space-2) var(--space-3);
+    resize: none;
+    field-sizing: content;
+    background: transparent;
     color: var(--graphite);
-    border: var(--border-hairline) solid var(--rule);
-    border-radius: var(--radius-1);
+    border: 0;
+    outline: 0;
+    box-shadow: none;
     font-family: var(--font-text);
     font-size: var(--step-1);
     line-height: var(--leading-body);
-  }
-  .jonaki__input:focus-visible {
-    border-color: var(--graphite);
   }
   .jonaki__input::placeholder {
     color: var(--graphite-soft);
@@ -439,7 +510,7 @@ const config = JSON.stringify({
   }
   .jonaki__form-row {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
     gap: var(--space-3);
   }
@@ -453,9 +524,25 @@ const config = JSON.stringify({
     font-weight: var(--font-weight-semibold);
   }
   .jonaki__send {
-    min-height: var(--touch-min);
-    padding: var(--space-2) var(--space-5);
-    font-size: var(--step-0);
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    background: var(--red);
+    color: var(--on-red);
+    border: 0;
+    border-radius: var(--radius-round);
+    cursor: pointer;
+  }
+  .jonaki__send:hover {
+    background: var(--red-deep);
+  }
+  .jonaki__send svg {
+    width: 1.4rem;
+    height: 1.4rem;
   }
   .jonaki__send[disabled] {
     opacity: 0.6;
@@ -516,6 +603,13 @@ const config = JSON.stringify({
     launcher?.addEventListener('click', () => {
       void start().then((api) => api.open());
     });
+
+    document.querySelectorAll('[data-ask-jonaki]').forEach((el) =>
+      el.addEventListener('click', () => {
+        const question = el.getAttribute('data-ask-jonaki') || '';
+        void start().then((api) => (question ? api.ask(question) : api.open()));
+      }),
+    );
 
     window.addEventListener('pa:ask-jonaki', (event) => {
       const detail = (event as CustomEvent<{ question?: string }>).detail;
